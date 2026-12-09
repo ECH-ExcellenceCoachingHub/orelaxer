@@ -132,16 +132,21 @@ export type Photo = {
 
 const creditMap = credits as Record<string, Credit>;
 
+const warned = new Set<string>();
+function warnOnce(key: string) {
+  if (warned.has(key)) return;
+  warned.add(key);
+  console.warn(`[images] No photo yet for "${key}"; showing placeholder. Run: npm run check:images`);
+}
+
 export function photo(key: ImageKey): Photo {
   const c = creditMap[key];
   const m = meta[key];
   if (!c) {
-    // Production builds fail loudly so no page ships without a licensed photo.
-    if (process.env.NODE_ENV === "production") {
-      throw new Error(`Missing credit record for image "${key}". Run the image pipeline.`);
-    }
-    // In development, show a branded placeholder so pages stay browsable.
-    console.warn(`[images] No photo yet for "${key}"; showing placeholder.`);
+    // Never break a page or a deploy over a missing photo: show the branded
+    // placeholder and warn (visible in dev console and build logs).
+    // `npm run check:images` lists every missing photo.
+    warnOnce(key);
     return {
       key,
       src: "/images/placeholder.jpg",

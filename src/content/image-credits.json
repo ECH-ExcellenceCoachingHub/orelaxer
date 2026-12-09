@@ -826,5 +826,17 @@
   "source": "https://commons.wikimedia.org/wiki/File:Giraffe_Gathering_Akagera_National_Park.jpg",
   "description": "Giraffe group gathering Akagera National Park",
   "changes": "Resized; subtle colour grade (warmth, lifted shadows) per ORELAXER photo direction."
+ },
+ "kigali-convention-night": {
+  "file": "/images/photos/kigali-convention-night.jpg",
+  "width": 2400,
+  "height": 1602,
+  "title": "Kigali Convention Center.jpg",
+  "artist": "IGANZE",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Kigali_Convention_Center.jpg",
+  "description": "Radisson Blu Hotel &amp; Convention Centre, Kigali",
+  "changes": "Resized; subtle colour grade (warmth, lifted shadows) per ORELAXER photo direction."
  }
 }
