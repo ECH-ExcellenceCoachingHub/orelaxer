@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { allPhotos } from "@/content/images";
+import { SimpleHero } from "@/components/ui/PageHero";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Image credits & licences",
+  description: "Credits and licences for the photographs used on the ORELAXER website.",
+  path: "/credits",
+});
+
+export default function CreditsPage() {
+  const photos = allPhotos();
+  return (
+    <>
+      <SimpleHero
+        eyebrow="Credits"
+        title="The photographers behind these pages."
+        intro="Every photograph on this site was taken in Rwanda and is used under an open licence. Thank you to the photographers who share their work."
+        crumbs={[{ name: "Image credits", path: "/credits" }]}
+      />
+      <section className="section-y">
+        <div className="container-x">
+          <div className="max-w-3xl space-y-4 text-[0.9375rem] leading-relaxed text-stone">
+            <p>
+              Images are sourced from Wikimedia Commons under CC0, CC BY or CC BY-SA licences. We resized each one and applied a light, consistent colour grade (slight warmth and softened shadows). Where the licence is CC BY-SA, the adapted version is shared under the same licence.
+            </p>
+            <p>Brand patterns, icons and the logo are original ORELAXER artwork. Typefaces: Cormorant Garamond and Manrope, both under the SIL Open Font License 1.1.</p>
+          </div>
+          <ul className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {photos.map((p) => (
+              <li key={p.key} className="text-[0.8125rem] leading-relaxed">
+                <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+                  <Image src={p.src} alt={p.alt} fill sizes="(min-width:1280px) 22vw, (min-width:640px) 45vw, 100vw" quality={60} className="object-cover" />
+                </div>
+                <p className="mt-3 font-semibold text-ink">{p.caption}</p>
+                <p className="text-stone">
+                  {p.credit ? <>Photo: {p.credit}. </> : null}
+                  {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2">{p.licence}</a> : p.licence}
+                  {" · "}
+                  <a href={p.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source</a>
+                  {" · Resized and colour graded"}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   ORELAXER DESIGN SYSTEM
+   Source: ORELAXER Brand Guidelines v1.0 (colour p.11-12, type p.13-14,
+   graphic language p.15-16, photography p.17). See docs/02-design-system.md
+   ===================================================================== */
+
+@theme {
+  /* Brand palette: exact official values */
+  --color-kivu: #2f5f73; /* Kivu Blue: primary, 20% */
+  --color-kivu-deep: #264f60; /* tonal shade for hover only (same hue) */
+  --color-teal: #5b8a84; /* Kivu Teal: secondary, 6% */
+  --color-tan: #b4875a; /* Virunga Tan: warm accent, 4% */
+  --color-sand: #e6d7bf; /* Warm Sand: 15% */
+  --color-mist: #f7f3ec; /* Mist White: background, 45% */
+  --color-ink: #16282f; /* Volcanic Ink: text and evening sections, 10% */
+  --color-stone: #5e6b6f; /* Stone Grey: secondary text */
+  --color-sand-soft: #efe5d4; /* Sand tint, used for tonal panels */
+  --color-line: #ddd0b9; /* Hairlines on light backgrounds (sand family) */
+
+  /* Typography */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", Arial, sans-serif;
+
+  /* Breakpoints: mobile-first */
+  --breakpoint-xs: 26rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tide: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --header-h: 4.75rem;
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "lnum";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--color-sand); color: var(--color-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--color-kivu);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sand); }
+
+img { user-select: none; }
+
+/* ---------- Typographic scale (Brand guidelines p.13) ---------- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-y { padding-block: var(--section); }
+
+  /* Display: Cormorant 500, 64/1.05, -0.5% (fluid) */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* Heading: Cormorant 500, 40/1.1 */
+  .t-heading {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  .t-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  /* Subheading / quote: Cormorant 400 italic, 26/1.3. Never below 20px */
+  .t-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  /* Label: Manrope 600 capitals, 11-13px, +22 to +28% tracking */
+  .t-label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  /* Body: Manrope 400, 15-17/1.6 */
+  .t-body { font-size: clamp(0.975rem, 0.94rem + 0.15vw, 1.0625rem); line-height: 1.65; text-wrap: pretty; }
+  .t-lead { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; text-wrap: pretty; }
+  /* Caption: Manrope 400, 12-13/1.5, +2% */
+  .t-caption { font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.02em; }
+
+  .measure { max-width: 34rem; }
+  .measure-wide { max-width: 42rem; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.35s var(--ease-calm), color 0.35s var(--ease-calm),
+      border-color 0.35s var(--ease-calm), transform 0.35s var(--ease-calm);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: 0.45; pointer-events: none; }
+  .btn-primary { background: var(--color-kivu); color: var(--color-mist); }
+  .btn-primary:hover { background: var(--color-ink); }
+  .btn-light { background: var(--color-mist); color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-sand); }
+  .btn-outline { border: 1px solid currentColor; color: inherit; background: transparent; }
+  .btn-outline:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-mist); }
+  .on-dark .btn-outline:hover { background: var(--color-mist); border-color: var(--color-mist); color: var(--color-ink); }
+  .btn-ghost-link {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding-block: 0.5rem;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-calm);
+  }
+  .btn-ghost-link:hover { background-size: 35% 1px; }
+
+  /* ---------- Form controls ---------- */
+  .field-label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.5rem; }
+  .field-hint { font-size: 0.8125rem; color: var(--color-stone); }
+  .field-error { font-size: 0.8125rem; color: #8a3b2e; margin-top: 0.4rem; }
+  .input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    background: #fffdf9;
+    border-radius: 0.25rem;
+    color: var(--color-ink);
+    font-size: 1rem; /* 16px prevents iOS zoom */
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .input::placeholder { color: #8a9497; }
+  .input:hover { border-color: #c9b99c; }
+  .input:focus { outline: none; border-color: var(--color-kivu); box-shadow: 0 0 0 3px rgb(47 95 115 / 0.15); }
+  .input[aria-invalid="true"] { border-color: #8a3b2e; }
+  textarea.input { min-height: 8rem; resize: vertical; line-height: 1.55; }
+  select.input { appearance: none; padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232F5F73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 1rem center; }
+
+  /* Selectable chips (checkbox / radio cards) */
+  .chip {
+    position: relative; display: flex; align-items: center; gap: 0.75rem;
+    min-height: 3.25rem; padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line); background: #fffdf9; border-radius: 0.25rem;
+    cursor: pointer; font-size: 0.9375rem; line-height: 1.35;
+    transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+  }
+  .chip:hover { border-color: var(--color-kivu); }
+  .chip:has(input:checked) { border-color: var(--color-kivu); background: var(--color-kivu); color: var(--color-mist); }
+  .chip:has(input:focus-visible) { outline: 2px solid var(--color-kivu); outline-offset: 2px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip-mark { flex: none; width: 1.125rem; height: 1.125rem; border: 1.5px solid currentColor; border-radius: 999px; display: grid; place-items: center; opacity: 0.7; }
+  .chip:has(input:checked) .chip-mark { opacity: 1; }
+  .chip:has(input:checked) .chip-mark::after { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; }
+}
+
+/* ---------- Graphic language (Brand guidelines p.15) ---------- */
+@layer utilities {
+  /* Imigongo patterns: always tone-on-tone, low contrast, never behind body text */
+  .pattern-chevron-sand { background-color: var(--color-mist); background-image: url("/brand/patterns/ORELAXER_Pattern_Chevron_Sand-on-Mist_tile.svg"); background-size: 72px 30px; }
+  .pattern-diamond-sand { background-color: var(--color-mist); background-image: url("/brand/patterns/ORELAXER_Pattern_Diamond_Sand-on-Mist_tile.svg"); background-size: 64px 64px; }
+  .pattern-chevron-blue { background-color: var(--color-kivu); background-image: url("/brand/patterns/ORELAXER_Pattern_Chevron_Tonal-Blue_tile.svg"); background-size: 72px 30px; }
+  .pattern-diamond-blue { background-color: var(--color-kivu); background-image: url("/brand/patterns/ORELAXER_Pattern_Diamond_Tonal-Blue_tile.svg"); background-size: 64px 64px; }
+  .pattern-chevron-ink { background-color: var(--color-ink); background-image: url("/brand/patterns/ORELAXER_Pattern_Chevron_Teal-on-Ink_tile.svg"); background-size: 72px 30px; }
+
+  /* Arch frame: signature photo window echoing the sun arc */
+  .arch { border-radius: 999px 999px 0 0; overflow: hidden; isolation: isolate; }
+  .arch-soft { border-radius: 50% 50% 0 0 / 38% 38% 0 0; overflow: hidden; isolation: isolate; }
+
+  /* Photo text-safety overlays: Volcanic Ink 40-85%, top or bottom only (p.17) */
+  .scrim-bottom { background: linear-gradient(to top, rgb(22 40 47 / 0.82) 0%, rgb(22 40 47 / 0.45) 38%, rgb(22 40 47 / 0) 72%); }
+  .scrim-top { background: linear-gradient(to bottom, rgb(22 40 47 / 0.55) 0%, rgb(22 40 47 / 0) 100%); }
+
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- Motion: purposeful and calm ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes sunrise {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bar-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.anim-rise { animation: rise 1.1s var(--ease-calm) both; }
+.anim-sunrise { animation: sunrise 1.6s var(--ease-tide) both; }
+.anim-slow-zoom { animation: slow-zoom 2.8s var(--ease-calm) both; }
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+
+/* Leaflet: brand-tuned */
+.leaflet-container { font-family: var(--font-sans) !important; background: var(--color-sand-soft) !important; }
+.leaflet-popup-content-wrapper { border-radius: 0.25rem !important; box-shadow: 0 18px 40px -18px rgb(22 40 47 / 0.45) !important; }
+.leaflet-popup-content { margin: 1rem 1.1rem !important; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--color-stone) !important; }
+.leaflet-control-attribution { font-size: 10px !important; background: rgb(247 243 236 / 0.85) !important; }
+
+/* Print */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; }
+}
