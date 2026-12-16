@@ -53,13 +53,22 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
   );
 }
 
+/** Stable schema.org ids so other JSON-LD blocks can point at the business and the site. */
+export const ORG_ID = `${site.url}/#organization`;
+export const WEBSITE_ID = `${site.url}/#website`;
+
+/** Date the content was last reviewed (also used by the sitemap). Static so pages prerender. */
+export const CONTENT_UPDATED = process.env.NEXT_PUBLIC_CONTENT_UPDATED || "2026-12-09";
+
 export function organizationJsonLd() {
-  const contactPoint = site.contact.whatsappNumber
-    ? [{ "@type": "ContactPoint", telephone: `+${site.contact.whatsappNumber}`, contactType: "customer service", availableLanguage: ["English"] }]
+  const telephone = site.contact.whatsappNumber ? `+${site.contact.whatsappNumber}` : undefined;
+  const contactPoint = telephone
+    ? [{ "@type": "ContactPoint", telephone, contactType: "customer service", availableLanguage: ["English"], areaServed: "Worldwide" }]
     : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
+    "@id": ORG_ID,
     name: site.name,
     slogan: site.promise,
     description: site.description,
@@ -67,6 +76,17 @@ export function organizationJsonLd() {
     logo: `${site.url}/brand/android-chrome-512.png`,
     image: `${site.url}${photo("kivu-golden-canoe").src}`,
     areaServed: { "@type": "Country", name: "Rwanda" },
+    knowsAbout: [
+      "Gorilla trekking in Volcanoes National Park",
+      "Akagera National Park safaris",
+      "Nyungwe National Park chimpanzee and canopy walks",
+      "Lake Kivu holidays",
+      "Rwanda cultural tours",
+      "Kigali city tours",
+      "Rwanda accommodation",
+      "Kigali International Airport transfers",
+    ],
+    ...(telephone ? { telephone } : {}),
     address: {
       "@type": "PostalAddress",
       ...(site.contact.addressLine ? { streetAddress: site.contact.addressLine } : {}),
@@ -76,6 +96,20 @@ export function organizationJsonLd() {
     ...(site.contact.email ? { email: site.contact.email } : {}),
     ...(contactPoint ? { contactPoint } : {}),
     ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: site.name,
+    alternateName: "ORELAXER Rwanda",
+    url: site.url,
+    description: site.description,
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
   };
 }
 

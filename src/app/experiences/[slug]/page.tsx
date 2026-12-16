@@ -10,7 +10,7 @@ import { Eyebrow, ReflectionBars } from "@/components/ui/Brand";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FinalCta } from "@/components/home/FinalCta";
-import { JsonLd, absoluteUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
 
 /**
@@ -159,7 +159,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
           url: absoluteUrl(`/experiences/${e.slug}`),
           image: absoluteUrl(photo(e.hero).src),
           itinerary: e.where.map((w) => ({ "@type": "TouristDestination", name: destinationName(w) })),
-          provider: { "@type": "TravelAgency", name: "ORELAXER" },
+          provider: { "@id": ORG_ID },
         }}
       />
     </>

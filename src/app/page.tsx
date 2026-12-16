@@ -13,12 +13,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Rwanda travel, gorilla trekking, safaris & stays",
+    title: "Rwanda tour operator: gorilla trekking, safaris & stays",
     description:
       "Plan your Rwanda journey with ORELAXER, a Rwanda-based travel company arranging gorilla trekking, Akagera safaris, Lake Kivu escapes, cultural experiences, accommodation and airport transfers.",
     path: "/",
   }),
-  title: { absolute: "ORELAXER | Rwanda travel, gorilla trekking, safaris & stays" },
+  title: { absolute: "ORELAXER | Rwanda tour operator: gorilla trekking, safaris & stays" },
 };
 
 export default function HomePage() {

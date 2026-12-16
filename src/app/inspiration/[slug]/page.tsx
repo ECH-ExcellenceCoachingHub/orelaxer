@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/ui/PageHero";
 import { Photo, PhotoCredit } from "@/components/ui/Photo";
 import { HorizonRule, ReflectionBars } from "@/components/ui/Brand";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { JsonLd, absoluteUrl, pageMetadata } from "@/lib/seo";
+import { CONTENT_UPDATED, JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
 
 /**
@@ -137,8 +137,12 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
           description: a.dek,
           image: absoluteUrl(photo(a.hero).src),
           mainEntityOfPage: absoluteUrl(`/inspiration/${a.slug}`),
-          author: { "@type": "Organization", name: "ORELAXER" },
-          publisher: { "@type": "Organization", name: "ORELAXER", logo: { "@type": "ImageObject", url: absoluteUrl("/brand/android-chrome-512.png") } },
+          datePublished: CONTENT_UPDATED,
+          dateModified: CONTENT_UPDATED,
+          inLanguage: "en",
+          articleSection: a.category,
+          author: { "@type": "Organization", "@id": ORG_ID, name: "ORELAXER", url: absoluteUrl("/") },
+          publisher: { "@type": "Organization", "@id": ORG_ID, name: "ORELAXER", logo: { "@type": "ImageObject", url: absoluteUrl("/brand/android-chrome-512.png") } },
         }}
       />
     </article>

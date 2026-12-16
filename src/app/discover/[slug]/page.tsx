@@ -11,7 +11,7 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FinalCta } from "@/components/home/FinalCta";
-import { JsonLd, absoluteUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
 
 /**
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/discover/[slug]">
   const d = getDestination(slug);
   if (!d) return {};
   return pageMetadata({
-    title: `${d.name}: travel guide & trips`,
+    title: `${d.name}${/rwanda/i.test(d.name) ? "" : ", Rwanda"}: travel guide & tours`,
     description: `${d.summary} Best time to visit, highlights, activities and how ORELAXER can arrange your visit.`,
     path: `/discover/${d.slug}`,
     image: d.hero,
@@ -194,6 +194,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
           geo: { "@type": "GeoCoordinates", latitude: d.coords[0], longitude: d.coords[1] },
           containedInPlace: { "@type": "Country", name: "Rwanda" },
           touristType: d.activities,
+          provider: { "@id": ORG_ID },
         }}
       />
     </>
