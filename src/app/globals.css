@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Short viewports (e.g. 1366x657 laptops, landscape tablets) */
+@custom-variant short (@media (max-height: 760px));
+
 /* =====================================================================
    ORELAXER DESIGN SYSTEM
    Source: ORELAXER Brand Guidelines v1.0 (colour p.11-12, type p.13-14,
@@ -262,6 +265,52 @@ img { user-select: none; }
   from { transform: scale(1.08); }
   to { transform: scale(1); }
 }
+/* Hero headline: sized by height as well as width so the hero fits short, wide screens */
+.hero-display { font-size: clamp(2.5rem, min(1.6rem + 5.2vw, 9.5svh), 6.25rem); }
+
+/* Hero act 3: one set of measures for the arch window, the words across it and
+   the caption beneath, derived from the screen's height and width so the
+   composition holds on any screen and never runs under the header. */
+.hero-stage {
+  --ah: min(calc(100svh - var(--header-h) - 20svh), 44rem);
+  --aw: min(84vw, 34rem, calc(var(--ah) * 0.78));
+  --ab: max(12svh, calc((100svh - var(--header-h) - var(--ah)) / 2));
+}
+.hero-words {
+  position: absolute; inset-inline: 0; bottom: var(--ab); height: var(--ah);
+  display: flex; align-items: center; justify-content: center;
+  /* centre the words in the straight-sided part of the arch, below its curve */
+  padding-top: calc(var(--aw) * 0.38);
+}
+/* "a thousand" is ~3.8em wide: 0.21 × arch width keeps it inside with margin */
+.hero-words > p { font-size: calc(var(--aw) * 0.21); }
+.hero-words-caption { bottom: calc(var(--ab) / 2); transform: translateY(50%); }
+
+/* Hero film: mist veils and grain */
+@keyframes mist-drift {
+  from { transform: translate3d(-4%, 0, 0); }
+  to { transform: translate3d(4%, 0, 0); }
+}
+.hero-mist { will-change: transform; }
+.hero-mist::before {
+  content: ""; position: absolute; inset: 0;
+  animation: mist-drift 22s var(--ease-tide) infinite alternate;
+}
+.hero-mist-far::before {
+  background:
+    radial-gradient(22% 50% at 30% 55%, rgb(247 243 236 / 0.10), transparent 72%),
+    radial-gradient(20% 45% at 72% 45%, rgb(230 215 191 / 0.09), transparent 72%);
+}
+.hero-mist-near::before {
+  animation-duration: 16s; animation-direction: alternate-reverse;
+  background:
+    radial-gradient(24% 48% at 22% 50%, rgb(247 243 236 / 0.13), transparent 72%),
+    radial-gradient(20% 42% at 82% 60%, rgb(247 243 236 / 0.11), transparent 72%);
+}
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 .anim-rise { animation: rise 1.1s var(--ease-calm) both; }
 .anim-sunrise { animation: sunrise 1.6s var(--ease-tide) both; }
 .anim-slow-zoom { animation: slow-zoom 2.8s var(--ease-calm) both; }

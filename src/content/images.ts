@@ -84,7 +84,6 @@ const meta = {
   "kings-palace-basketry": { alt: "A woman in traditional dress demonstrating woven baskets on a mat", caption: "Basketry at the King's Palace Museum, Nyanza" },
   "culture-house-interior": { alt: "Inside a traditional Rwandan house with Imigongo-style black and white wall patterns", caption: "Traditional house interior, Ikirenge Culture Centre" },
   "culture-house": { alt: "A traditional thatched Rwandan house behind a woven fence", caption: "Traditional house, Ikirenge Culture Centre" },
-  "culture-woven-ceiling": { alt: "Concentric woven rings forming the ceiling of a traditional house", caption: "Woven ceiling, traditional Rwandan house" },
   // Hills & tea
   "hills-mist": { alt: "Mist filling the valleys between layered blue hills", caption: "The land of a thousand hills" },
   "hills-mist-wide": { alt: "Wide view of clouds settled in valleys among Rwanda's hills", caption: "Morning mist over Rwanda's hills" },

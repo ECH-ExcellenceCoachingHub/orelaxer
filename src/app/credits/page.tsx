@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { allPhotos } from "@/content/images";
+import { allPhotos, photo } from "@/content/images";
+import { heroFilm } from "@/content/videos";
 import { SimpleHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,7 +29,23 @@ export default function CreditsPage() {
             </p>
             <p>Brand patterns, icons and the logo are original ORELAXER artwork. Typefaces: Cormorant Garamond and Manrope, both under the SIL Open Font License 1.1.</p>
           </div>
-          <ul className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-14 max-w-3xl text-[0.9375rem] leading-relaxed text-stone">
+            <h2 className="t-label text-ink">Homepage film</h2>
+            <p className="mt-4">
+              The background film on the homepage is animated from six of the photographs below (slow camera moves, dissolves and a light colour grade):{" "}
+              {heroFilm.shots.map((k, i) => {
+                const p = photo(k);
+                return (
+                  <span key={k}>
+                    {p.caption} by {p.credit} ({p.licence}){i < heroFilm.shots.length - 1 ? "; " : "."}
+                  </span>
+                );
+              })}{" "}
+              Where a photograph is CC BY-SA, the film is shared under the same licence.
+            </p>
+          </div>
+          <h2 className="t-label mt-14 text-ink">Photographs</h2>
+          <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {photos.map((p) => (
               <li key={p.key} className="text-[0.8125rem] leading-relaxed">
                 <div className="relative aspect-[4/3] overflow-hidden bg-sand">

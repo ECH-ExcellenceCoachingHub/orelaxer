@@ -264,7 +264,7 @@ export const destinations: Destination[] = [
     gettingThere: "Around 2 hours by road south of Kigali.",
     experiences: ["cultural-experiences"],
     hero: "kings-palace-nyanza",
-    gallery: ["kings-palace-interior", "kings-palace-basketry", "culture-woven-ceiling", "culture-house", "imigongo-panels"],
+    gallery: ["kings-palace-interior", "kings-palace-basketry", "culture-house-interior", "culture-house", "imigongo-panels"],
     coords: [-2.3436, 29.7508],
     category: "Culture & heritage",
     icon: "culture",
