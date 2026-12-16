@@ -1,4 +1,5 @@
 import type { TransportService } from "./types";
+import type { ImageKey } from "./images";
 
 /**
  * Transport services ORELAXER arranges. No fleet size, vehicle models or
@@ -52,6 +53,31 @@ export const transportServices: TransportService[] = [
     details: ["Multi-day touring itineraries", "Group and event logistics", "Accessible-travel requests considered individually"],
     image: "tea-road-2",
     icon: "planning",
+  },
+];
+
+/**
+ * Vehicles shown on the transport page, from ORELAXER's own photos.
+ * `service` must match a transportServices name (it pre-fills the request form).
+ */
+export const vehicles: { name: string; use: string; image: ImageKey; service: string }[] = [
+  {
+    name: "Luxury SUV",
+    use: "Weddings, VIP guests and special occasions, with a professional chauffeur.",
+    image: "fleet-luxury-suv",
+    service: "Chauffeur services",
+  },
+  {
+    name: "Executive SUV",
+    use: "Airport pickups, business travel and comfortable days around Kigali.",
+    image: "fleet-executive-suv",
+    service: "Airport pickup & drop-off",
+  },
+  {
+    name: "High-roof minibus",
+    use: "Families and groups touring Rwanda together, with room for luggage.",
+    image: "fleet-minibus",
+    service: "Tourist transport & safari vehicles",
   },
 ];
 

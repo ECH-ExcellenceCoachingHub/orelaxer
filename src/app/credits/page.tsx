@@ -12,7 +12,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function CreditsPage() {
-  const photos = allPhotos();
+  // Open-licensed photos only; ORELAXER's own vehicle photos have no source to credit.
+  const photos = allPhotos().filter((p) => p.source);
   return (
     <>
       <SimpleHero

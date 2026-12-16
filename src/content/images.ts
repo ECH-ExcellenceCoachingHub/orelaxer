@@ -100,6 +100,10 @@ const meta = {
   "road-kivu-belt": { alt: "A curving paved road through green hills in Western Rwanda", caption: "The Kivu Belt road, Rutsiro" },
   "road-kivu-belt-aerial": { alt: "Aerial view of a road winding along steep green hillsides", caption: "The Kivu Belt road from above" },
   "kigali-airport": { alt: "The terminal building at Kigali International Airport under a blue sky", caption: "Kigali International Airport" },
+  // ORELAXER vehicles (own photos, not open-licensed: excluded from /credits)
+  "fleet-luxury-suv": { alt: "A black luxury SUV with a bouquet of white flowers on the bonnet, parked in a sunny tree-lined car park", caption: "Luxury SUV dressed for a wedding" },
+  "fleet-executive-suv": { alt: "A polished black SUV parked on a quiet residential street lined with trees", caption: "Executive SUV" },
+  "fleet-minibus": { alt: "A white Toyota high-roof minibus parked outside a stone-walled hotel", caption: "Toyota high-roof minibus" },
 } as const satisfies Record<string, { alt: string; caption: string }>;
 
 export type ImageKey = keyof typeof meta;

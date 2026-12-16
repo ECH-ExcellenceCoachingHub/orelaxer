@@ -994,5 +994,41 @@
   "source": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%93%D7%94_%D7%94%D7%AA%D7%A2%D7%95%D7%A4%D7%94_%D7%94%D7%91%D7%99%D7%A0%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%A7%D7%99%D7%92%D7%90%D7%9C%D7%99_%D7%91%D7%A8%D7%95%D7%90%D7%A0%D7%93%D7%94_01.jpg",
   "description": "שדה התעופה הבינלאומי קיגאלי נמצא בעיר הבירה קיגאלי ברואנדה באפריקה",
   "changes": "Resized; subtle colour grade (warmth, lifted shadows) per ORELAXER photo direction."
+ },
+ "fleet-luxury-suv": {
+  "file": "/images/photos/fleet-luxury-suv.jpg",
+  "width": 810,
+  "height": 1080,
+  "title": "Luxury SUV dressed for a wedding",
+  "artist": "ORELAXER",
+  "licence": "All rights reserved",
+  "licenceUrl": "",
+  "source": "",
+  "description": "Luxury SUV dressed for a wedding",
+  "changes": "None"
+ },
+ "fleet-executive-suv": {
+  "file": "/images/photos/fleet-executive-suv.jpg",
+  "width": 765,
+  "height": 1020,
+  "title": "Executive SUV",
+  "artist": "ORELAXER",
+  "licence": "All rights reserved",
+  "licenceUrl": "",
+  "source": "",
+  "description": "Executive SUV",
+  "changes": "None"
+ },
+ "fleet-minibus": {
+  "file": "/images/photos/fleet-minibus.jpg",
+  "width": 1040,
+  "height": 608,
+  "title": "Toyota high-roof minibus",
+  "artist": "ORELAXER",
+  "licence": "All rights reserved",
+  "licenceUrl": "",
+  "source": "",
+  "description": "Toyota high-roof minibus",
+  "changes": "Cropped black borders; number-plate scribble replaced with a blank plate."
  }
 }

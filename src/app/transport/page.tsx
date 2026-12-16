@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { transportServices, LUGGAGE_OPTIONS } from "@/content/transport";
+import { transportServices, vehicles, LUGGAGE_OPTIONS } from "@/content/transport";
 import { site } from "@/config/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Photo } from "@/components/ui/Photo";
@@ -79,6 +79,47 @@ export default function TransportPage() {
                       Request {s.name.toLowerCase()} <span aria-hidden="true">→</span>
                     </Link>
                   </div>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-sand-soft section-y" aria-labelledby="vehicles-heading">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <Eyebrow>Our vehicles</Eyebrow>
+              <h2 id="vehicles-heading" className="t-heading mt-6">Clean, comfortable and ready for the road.</h2>
+            </div>
+            <p className="t-body text-stone lg:col-span-5 lg:col-start-8">
+              A look at the vehicles we drive our guests in, from an elegant SUV for your big day to a spacious minibus for the whole group. We confirm the exact vehicle with your quote.
+            </p>
+          </div>
+          <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
+            {vehicles.map((v, i) => (
+              <Reveal
+                as="li"
+                key={v.image}
+                delay={i * 80}
+                className={cn("flex flex-col", i === 2 ? "md:col-span-2 lg:col-span-6" : "lg:col-span-3")}
+              >
+                <div className={cn("relative overflow-hidden bg-sand", i === 2 ? "aspect-[5/3] lg:aspect-[25/16]" : "aspect-[3/4]")}>
+                  <Photo
+                    image={v.image}
+                    fill
+                    sizes={i === 2 ? "(min-width:1024px) 48vw, 100vw" : "(min-width:1024px) 24vw, (min-width:768px) 48vw, 100vw"}
+                    quality={85}
+                    imgClassName="transition-transform duration-700 ease-out hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="pt-5">
+                  <h3 className="text-[1.125rem] font-semibold">{v.name}</h3>
+                  <p className="t-body mt-2 text-stone">{v.use}</p>
+                  <Link href={`/transport?service=${encodeURIComponent(v.service)}#request`} className="btn-ghost-link mt-4 inline-flex text-kivu">
+                    Request this vehicle <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
               </Reveal>
             ))}

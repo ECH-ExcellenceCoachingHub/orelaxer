@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 import { destinations } from "@/content/destinations";
 import { experiences } from "@/content/experiences";
 import { articles } from "@/content/articles";
+import { transportServices, vehicles } from "@/content/transport";
 import { photo, type ImageKey } from "@/content/images";
 import { CONTENT_UPDATED } from "@/lib/seo";
 
@@ -32,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...experiences.map((e) => entry(`/experiences/${e.slug}`, 0.9, "monthly", [e.hero, ...e.gallery])),
     ...destinations.map((d) => entry(`/discover/${d.slug}`, 0.8, "monthly", [d.hero, ...d.gallery])),
     entry("/accommodation", 0.8, "monthly", ["kivu-palms-view"]),
-    entry("/transport", 0.8, "monthly", ["road-kivu-belt"]),
+    entry("/transport", 0.8, "monthly", ["road-kivu-belt", ...vehicles.map((v) => v.image), ...transportServices.map((s) => s.image)]),
     entry("/services", 0.7, "monthly", ["kigali-city-hills"]),
     entry("/contact", 0.7),
     entry("/faq", 0.7),
