@@ -1,0 +1,65 @@
+{
+  "$comment": "Status vocabularies. Order, payment, delivery and booking status are SEPARATE fields: never combine them. Tones map to the approved status colours; every chip shows an icon and a word, never colour alone. Labels are English source strings; translated labels come from the reviewed language files (phase 7). The phase 2 database enums must match these ids.",
+  "tones": ["neutral", "info", "success", "warning", "error", "recurring"],
+  "icons": ["dot", "clock", "check", "alert", "cross", "truck", "repeat", "info", "edit"],
+  "kinds": {
+    "order": {
+      "description": "Where the order itself is. Says nothing about money or the van.",
+      "values": [
+        { "id": "placed", "label": "Placed", "tone": "info", "icon": "clock" },
+        { "id": "confirmed", "label": "Confirmed", "tone": "info", "icon": "check" },
+        { "id": "procuring", "label": "Being sourced", "tone": "info", "icon": "clock" },
+        { "id": "packed", "label": "Packed", "tone": "info", "icon": "check" },
+        { "id": "completed", "label": "Completed", "tone": "success", "icon": "check" },
+        { "id": "cancelled", "label": "Cancelled", "tone": "error", "icon": "cross" }
+      ]
+    },
+    "payment": {
+      "description": "Changed only by a verified payment-provider callback or an admin refund.",
+      "values": [
+        { "id": "unpaid", "label": "Not paid", "tone": "warning", "icon": "alert" },
+        { "id": "pending", "label": "Payment pending", "tone": "warning", "icon": "clock" },
+        { "id": "paid", "label": "Paid", "tone": "success", "icon": "check" },
+        { "id": "failed", "label": "Payment failed", "tone": "error", "icon": "cross" },
+        { "id": "expired", "label": "Payment expired", "tone": "neutral", "icon": "clock" },
+        { "id": "refunded", "label": "Refunded", "tone": "neutral", "icon": "repeat" },
+        { "id": "partially_refunded", "label": "Partly refunded", "tone": "neutral", "icon": "repeat" }
+      ]
+    },
+    "delivery": {
+      "description": "Where the goods are. Set by dispatch and the driver app.",
+      "values": [
+        { "id": "not_scheduled", "label": "Not scheduled", "tone": "neutral", "icon": "dot" },
+        { "id": "scheduled", "label": "Scheduled", "tone": "info", "icon": "clock" },
+        { "id": "assigned", "label": "Driver assigned", "tone": "info", "icon": "truck" },
+        { "id": "out_for_delivery", "label": "On the way", "tone": "info", "icon": "truck" },
+        { "id": "delivered", "label": "Delivered", "tone": "success", "icon": "check" },
+        { "id": "failed_attempt", "label": "Delivery missed", "tone": "error", "icon": "alert" },
+        { "id": "returned", "label": "Returned", "tone": "warning", "icon": "repeat" },
+        { "id": "cancelled", "label": "Cancelled", "tone": "neutral", "icon": "cross" }
+      ]
+    },
+    "booking": {
+      "description": "Travel bookings (stays, car hire, experiences). Payment status is separate.",
+      "values": [
+        { "id": "requested", "label": "Requested", "tone": "info", "icon": "clock" },
+        { "id": "quoted", "label": "Quote ready", "tone": "warning", "icon": "info" },
+        { "id": "accepted", "label": "Quote accepted", "tone": "info", "icon": "check" },
+        { "id": "confirmed", "label": "Confirmed", "tone": "success", "icon": "check" },
+        { "id": "completed", "label": "Completed", "tone": "success", "icon": "check" },
+        { "id": "declined", "label": "Declined", "tone": "error", "icon": "cross" },
+        { "id": "expired", "label": "Quote expired", "tone": "neutral", "icon": "clock" },
+        { "id": "cancelled", "label": "Cancelled", "tone": "error", "icon": "cross" }
+      ]
+    },
+    "translation": {
+      "description": "Review state of a French or Kinyarwanda string. Only approved text ships; otherwise English is shown.",
+      "values": [
+        { "id": "draft", "label": "Draft", "tone": "neutral", "icon": "edit" },
+        { "id": "machine_suggested", "label": "Machine-suggested", "tone": "warning", "icon": "alert" },
+        { "id": "pending_review", "label": "Pending review", "tone": "warning", "icon": "clock" },
+        { "id": "approved", "label": "Approved", "tone": "success", "icon": "check" }
+      ]
+    }
+  }
+}

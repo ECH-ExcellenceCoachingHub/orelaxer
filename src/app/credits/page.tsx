@@ -24,13 +24,13 @@ export default function CreditsPage() {
       />
       <section className="section-y">
         <div className="container-x">
-          <div className="max-w-3xl space-y-4 text-[0.9375rem] leading-relaxed text-stone">
+          <div className="max-w-3xl space-y-4 text-body leading-relaxed text-stone">
             <p>
               Images are sourced from Wikimedia Commons under CC0, CC BY or CC BY-SA licences. We resized each one and applied a light, consistent colour grade (slight warmth and softened shadows). Where the licence is CC BY-SA, the adapted version is shared under the same licence.
             </p>
             <p>Brand patterns, icons and the logo are original ORELAXER artwork. Typefaces: Cormorant Garamond and Manrope, both under the SIL Open Font License 1.1.</p>
           </div>
-          <div className="mt-14 max-w-3xl text-[0.9375rem] leading-relaxed text-stone">
+          <div className="mt-14 max-w-3xl text-body leading-relaxed text-stone">
             <h2 className="t-label text-ink">Homepage film</h2>
             <p className="mt-4">
               The background film on the homepage is animated from six of the photographs below (slow camera moves, dissolves and a light colour grade):{" "}
@@ -48,7 +48,7 @@ export default function CreditsPage() {
           <h2 className="t-label mt-14 text-ink">Photographs</h2>
           <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {photos.map((p) => (
-              <li key={p.key} className="text-[0.8125rem] leading-relaxed">
+              <li key={p.key} className="text-caption leading-relaxed">
                 <div className="relative aspect-[4/3] overflow-hidden bg-sand">
                   <Image src={p.src} alt={p.alt} fill sizes="(min-width:1280px) 22vw, (min-width:640px) 45vw, 100vw" quality={60} className="object-cover" />
                 </div>

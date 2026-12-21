@@ -30,7 +30,7 @@ export function TransportSection() {
           {transportServices.map((t, i) => (
             <Reveal as="li" key={t.slug} delay={(i % 3) * 120}>
               <BrandIcon name={t.icon} size={34} className="text-kivu" />
-              <h3 className="mt-5 text-[1.0625rem] font-semibold">{t.name}</h3>
+              <h3 className="mt-5 text-subtitle font-semibold">{t.name}</h3>
               <p className="t-body mt-2 text-stone">{t.summary}</p>
             </Reveal>
           ))}

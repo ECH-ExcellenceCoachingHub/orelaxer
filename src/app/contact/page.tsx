@@ -39,7 +39,7 @@ export default function ContactPage() {
                     <WhatsAppGlyph size={24} className="mt-0.5 text-kivu" />
                     <span>
                       <span className="t-label block text-teal">WhatsApp</span>
-                      <span className="mt-1 block text-[1.0625rem] group-hover:text-kivu">{c.phoneDisplay || "Chat with us"}</span>
+                      <span className="mt-1 block text-subtitle group-hover:text-kivu">{c.phoneDisplay || "Chat with us"}</span>
                     </span>
                   </a>
                 ) : (
@@ -47,7 +47,7 @@ export default function ContactPage() {
                     <WhatsAppGlyph size={24} className="mt-0.5 text-kivu" />
                     <span>
                       <span className="t-label block text-teal">Travel request</span>
-                      <span className="mt-1 block text-[1.0625rem] group-hover:text-kivu">Use the journey planner</span>
+                      <span className="mt-1 block text-subtitle group-hover:text-kivu">Use the journey planner</span>
                     </span>
                   </Link>
                 )}
@@ -58,7 +58,7 @@ export default function ContactPage() {
                     <BrandIcon name="mail" size={24} className="mt-0.5 text-kivu" />
                     <span>
                       <span className="t-label block text-teal">Email</span>
-                      <span className="mt-1 block break-all text-[1.0625rem] group-hover:text-kivu">{c.email}</span>
+                      <span className="mt-1 block break-all text-subtitle group-hover:text-kivu">{c.email}</span>
                     </span>
                   </a>
                 </li>
@@ -69,7 +69,7 @@ export default function ContactPage() {
                     <BrandIcon name="phone" size={24} className="mt-0.5 text-kivu" />
                     <span>
                       <span className="t-label block text-teal">Phone</span>
-                      <span className="mt-1 block text-[1.0625rem] group-hover:text-kivu">{c.phoneDisplay}</span>
+                      <span className="mt-1 block text-subtitle group-hover:text-kivu">{c.phoneDisplay}</span>
                     </span>
                   </a>
                 </li>
@@ -78,7 +78,7 @@ export default function ContactPage() {
                 <BrandIcon name="location" size={24} className="mt-0.5 text-kivu" />
                 <span>
                   <span className="t-label block text-teal">Based in</span>
-                  <span className="mt-1 block text-[1.0625rem]">{address}</span>
+                  <span className="mt-1 block text-subtitle">{address}</span>
                 </span>
               </li>
               {c.hours && (
@@ -86,7 +86,7 @@ export default function ContactPage() {
                   <BrandIcon name="calendar" size={24} className="mt-0.5 text-kivu" />
                   <span>
                     <span className="t-label block text-teal">Hours</span>
-                    <span className="mt-1 block text-[1.0625rem]">{c.hours}</span>
+                    <span className="mt-1 block text-subtitle">{c.hours}</span>
                   </span>
                 </li>
               )}
@@ -103,7 +103,7 @@ export default function ContactPage() {
             )}
             <div className="mt-12 bg-sand-soft p-6">
               <ReflectionBars tone="tan" />
-              <p className="mt-4 text-[0.9375rem] leading-relaxed">
+              <p className="mt-4 text-body leading-relaxed">
                 Planning a full trip? The <Link href="/plan" className="font-semibold text-kivu underline underline-offset-4">journey planner</Link> builds a complete brief in a few minutes.
               </p>
             </div>

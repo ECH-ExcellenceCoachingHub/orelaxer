@@ -67,7 +67,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
               {s.heading && <h2 className="t-title mb-5 text-kivu">{s.heading}</h2>}
               <div className="space-y-5">
                 {s.paragraphs.map((p, j) => (
-                  <p key={j} className={i === 0 && j === 0 ? "t-lead first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[4.5rem] first-letter:leading-[0.8] first-letter:text-tan" : "text-[1.0625rem] leading-[1.75] text-ink/90"}>
+                  <p key={j} className={i === 0 && j === 0 ? "t-lead first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-display first-letter:leading-[0.8] first-letter:text-tan" : "text-subtitle leading-[1.75] text-ink/90"}>
                     {p}
                   </p>
                 ))}
@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
             </section>
           ))}
           <div className="mt-16 border-t border-line pt-8">
-            <p className="text-[1rem]">Inspired? Tell us what you&rsquo;d love to do and we&rsquo;ll shape a journey around it.</p>
+            <p className="text-body">Inspired? Tell us what you&rsquo;d love to do and we&rsquo;ll shape a journey around it.</p>
             <div className="mt-6 flex flex-wrap gap-4">
               <Link href="/plan" className="btn btn-primary">Plan your journey</Link>
               <WhatsAppLink context={{ kind: "article", title: a.title }}>Ask on WhatsApp</WhatsAppLink>
@@ -89,7 +89,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
               <p className="t-label text-teal">Places in this story</p>
               <ul className="mt-4 space-y-3">
                 {dests.map((d) => (
-                  <li key={d.slug}><Link href={`/discover/${d.slug}`} className="text-[0.9375rem] underline-offset-4 hover:text-kivu hover:underline">{d.name}</Link></li>
+                  <li key={d.slug}><Link href={`/discover/${d.slug}`} className="text-body underline-offset-4 hover:text-kivu hover:underline">{d.name}</Link></li>
                 ))}
               </ul>
             </div>
@@ -99,7 +99,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
               <p className="t-label text-teal">Experiences</p>
               <ul className="mt-4 space-y-3">
                 {exps.map((e) => (
-                  <li key={e.slug}><Link href={`/experiences/${e.slug}`} className="text-[0.9375rem] underline-offset-4 hover:text-kivu hover:underline">{e.name}</Link></li>
+                  <li key={e.slug}><Link href={`/experiences/${e.slug}`} className="text-body underline-offset-4 hover:text-kivu hover:underline">{e.name}</Link></li>
                 ))}
               </ul>
             </div>

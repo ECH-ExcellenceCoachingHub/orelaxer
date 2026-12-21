@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "check:images": "node scripts/check-images.mjs"
+    "check:images": "node scripts/check-images.mjs",
+    "tokens": "node packages/tokens/build.mjs",
+    "tokens:check": "node packages/tokens/build.mjs --check",
+    "check:styles": "node scripts/check-hardcoded-styles.mjs",
+    "check": "npm run tokens:check && npm run check:styles && npm run lint && tsc --noEmit && npm test"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

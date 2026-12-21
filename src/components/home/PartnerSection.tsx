@@ -24,8 +24,8 @@ export function PartnerSection() {
               <Reveal as="li" key={s.slug} delay={(i % 2) * 120} className="bg-kivu">
                 <Link href={s.href} className="group flex h-full flex-col gap-4 p-7 transition-colors duration-500 hover:bg-kivu-deep sm:p-8">
                   <BrandIcon name={s.icon} size={34} className="text-sand" />
-                  <h3 className="text-[1.0625rem] font-semibold">{s.name}</h3>
-                  <p className="text-[0.9375rem] leading-relaxed text-mist/75">{s.summary}</p>
+                  <h3 className="text-subtitle font-semibold">{s.name}</h3>
+                  <p className="text-body leading-relaxed text-mist/75">{s.summary}</p>
                   <span className="t-label mt-auto pt-2 text-sand/80 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">→</span>
                 </Link>
               </Reveal>

@@ -1,0 +1,29 @@
+name: orx_ui
+description: ORELAXER design system for Flutter (customer app and driver app). Theme, tokens, status vocabularies and shared widgets.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # Self-hosted brand fonts (SIL OFL), converted from the website's subset WOFF2 files.
+  # Apps reference them through the theme; the family names are package-prefixed automatically.
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: fonts/Manrope-Variable.ttf
+    - family: CormorantGaramond
+      fonts:
+        - asset: fonts/CormorantGaramond-Variable.ttf
+        - asset: fonts/CormorantGaramond-Italic-Variable.ttf
+          style: italic

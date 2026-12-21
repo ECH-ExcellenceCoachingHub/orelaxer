@@ -45,7 +45,7 @@ export function Photo({ image, sizes, className, imgClassName, fill, priority, c
     return (
       <figure className={cn("relative", className)}>
         {img}
-        <figcaption className="pointer-events-none absolute right-3 bottom-3 max-w-[80%] text-right text-[11px] leading-tight tracking-wide text-mist/80 [text-shadow:0_1px_8px_rgb(22_40_47/0.6)]">
+        <figcaption className="pointer-events-none absolute right-3 bottom-3 max-w-[80%] text-right text-caption leading-tight tracking-wide text-mist/80 text-shadow-ink-sm">
           {p.caption} · Photo: {p.credit}
         </figcaption>
       </figure>
@@ -68,7 +68,7 @@ export function Photo({ image, sizes, className, imgClassName, fill, priority, c
 export function PhotoCredit({ image, className }: { image: ImageKey; className?: string }) {
   const p = photo(image);
   return (
-    <p className={cn("text-[11px] leading-snug tracking-wide", className)}>
+    <p className={cn("text-caption leading-snug tracking-wide", className)}>
       {p.caption} · Photo: {p.credit} ({p.licence})
     </p>
   );

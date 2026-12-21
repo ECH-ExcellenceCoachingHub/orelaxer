@@ -30,7 +30,7 @@ export function ExperiencesSection() {
                 {e.name}
               </Link>
             </h3>
-            <p className="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-mist/70">{e.tagline}</p>
+            <p className="mt-2 max-w-lg text-body leading-relaxed text-mist/70">{e.tagline}</p>
           </div>
           <div className="flex flex-col items-end gap-3 pt-2">
             <Link href={`/experiences/${e.slug}`} className="btn-ghost-link text-sand">
@@ -53,7 +53,7 @@ export function ExperiencesSection() {
               <h3 className="t-title mt-1.5 text-mist">{e.name}</h3>
             </div>
           </Link>
-          <p className="mt-4 text-[0.9375rem] leading-relaxed text-mist/75">{e.tagline}</p>
+          <p className="mt-4 text-body leading-relaxed text-mist/75">{e.tagline}</p>
           <div className="mt-4 flex items-center gap-5">
             <Link href={`/experiences/${e.slug}`} className="btn-ghost-link text-sand">
               Details

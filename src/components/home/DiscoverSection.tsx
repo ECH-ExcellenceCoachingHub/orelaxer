@@ -70,7 +70,7 @@ export function DiscoverSection() {
                       </h3>
                       <p className="t-body mt-3 max-w-md text-stone">{d.tagline} {d.summary}</p>
                       {exps.length > 0 && (
-                        <p className="mt-4 text-[0.8125rem] text-ink/80">
+                        <p className="mt-4 text-caption text-ink/80">
                           <span className="font-semibold">Suggested: </span>
                           {exps.join(" · ")}
                         </p>

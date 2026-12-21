@@ -119,11 +119,11 @@ export function HeroStage({ intro, aside, filmCredit }: { intro: ReactNode; asid
           </motion.div>
           {/* Grade: Kivu-blue wash, warm sand light from the horizon, film grain */}
           <div className="absolute inset-0 bg-kivu mix-blend-multiply opacity-20" />
-          <div className="absolute inset-0 bg-[radial-gradient(120%_70%_at_70%_38%,rgb(230_215_191/0.55),transparent_60%)] mix-blend-soft-light" />
+          <div className="absolute inset-0 veil-sand-glow mix-blend-soft-light" />
           <div className="hero-grain absolute inset-0 opacity-[0.09] mix-blend-overlay" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(22_40_47/0.55),rgb(22_40_47/0)_45%)]" />
+          <div className="absolute inset-0 veil-ink-top" />
           <div className="scrim-bottom absolute inset-0" />
-          <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(90deg,rgb(22_40_47/0.6),rgb(22_40_47/0)_65%)] md:w-2/3" />
+          <div className="absolute inset-y-0 left-0 w-full veil-ink-side md:w-2/3" />
         </motion.div>
 
         {/* Two mist veils drifting at different depths: the parallax illusion */}
@@ -136,7 +136,7 @@ export function HeroStage({ intro, aside, filmCredit }: { intro: ReactNode; asid
             <div className="hero-words">
             <motion.p
               style={{ opacity: wordsOpacity, scale: wordsScale, letterSpacing: wordsSpacing }}
-              className="font-display text-center leading-[0.92] font-light whitespace-nowrap text-mist italic [text-shadow:0_2px_28px_rgb(22_40_47/0.55)]"
+              className="font-display text-center leading-[0.92] font-light whitespace-nowrap text-mist italic text-shadow-ink"
             >
               a thousand
               <br />
@@ -171,7 +171,7 @@ export function HeroStage({ intro, aside, filmCredit }: { intro: ReactNode; asid
               <span className="t-label text-mist/60">Scroll to explore</span>
             </div>
             <div className="flex items-center gap-4">
-              <p className="max-w-[46ch] text-[11px] leading-snug tracking-wide text-mist/55 sm:text-right">
+              <p className="max-w-[46ch] text-caption leading-snug tracking-wide text-mist/55 sm:text-right">
                 {filmCredit}. <a href="/credits" className="underline underline-offset-2 hover:text-mist">Credits</a>
               </p>
               {!reduce && (

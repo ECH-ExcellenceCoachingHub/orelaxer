@@ -93,7 +93,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
             {d.whyVisit.map((w, i) => (
               <Reveal as="li" key={i} delay={(i % 2) * 120} className="border-t border-mist/20 pt-5">
                 <span className="t-label text-sand/80">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3 text-[1.0625rem] leading-relaxed">{w}</p>
+                <p className="mt-3 text-subtitle leading-relaxed">{w}</p>
               </Reveal>
             ))}
           </ol>
@@ -115,7 +115,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
             <ul className="mt-10 divide-y divide-line border-y border-line">
               {d.attractions.map((a) => (
                 <li key={a.name} className="py-6">
-                  <h3 className="text-[1.0625rem] font-semibold">{a.name}</h3>
+                  <h3 className="text-subtitle font-semibold">{a.name}</h3>
                   <p className="t-body mt-2 text-stone">{a.text}</p>
                 </li>
               ))}
@@ -123,7 +123,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
             <h3 className="t-label mt-12 text-teal">Activities</h3>
             <ul className="mt-5 flex flex-wrap gap-2">
               {d.activities.map((a) => (
-                <li key={a} className="rounded-full border border-line bg-[#fffdf9] px-4 py-2 text-[0.875rem]">{a}</li>
+                <li key={a} className="rounded-full border border-line bg-card px-4 py-2 text-body-small">{a}</li>
               ))}
             </ul>
           </div>
@@ -143,8 +143,8 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
                       <Photo image={e.hero} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 45vw, 100vw" imgClassName="transition-transform duration-[1600ms] group-hover:scale-[1.04]" />
                     </div>
                     <p className="t-label mt-4 text-teal">{e.category}</p>
-                    <h3 className="mt-2 text-[1.125rem] font-semibold group-hover:text-kivu">{e.name}</h3>
-                    <p className="mt-1.5 text-[0.9375rem] text-stone">{e.tagline}</p>
+                    <h3 className="mt-2 text-subtitle font-semibold group-hover:text-kivu">{e.name}</h3>
+                    <p className="mt-1.5 text-body text-stone">{e.tagline}</p>
                   </Link>
                 </li>
               ))}
@@ -207,7 +207,7 @@ function Fact({ icon, term, detail }: { icon: "calendar" | "planning" | "transpo
       <BrandIcon name={icon} size={26} className="mt-0.5 text-kivu" />
       <div>
         <dt className="t-label text-teal">{term}</dt>
-        <dd className="mt-2 text-[0.9375rem] leading-relaxed text-ink/85">{detail}</dd>
+        <dd className="mt-2 text-body leading-relaxed text-ink/85">{detail}</dd>
       </div>
     </div>
   );

@@ -66,10 +66,10 @@ export default function TransportPage() {
                 <div className="flex flex-1 flex-col p-7">
                   <div className="flex items-center gap-3">
                     <BrandIcon name={s.icon} size={26} className="text-kivu" />
-                    <h3 className="text-[1.125rem] font-semibold">{s.name}</h3>
+                    <h3 className="text-subtitle font-semibold">{s.name}</h3>
                   </div>
                   <p className="t-body mt-4 text-stone">{s.summary}</p>
-                  <ul className="mt-5 space-y-2 text-[0.875rem]">
+                  <ul className="mt-5 space-y-2 text-body-small">
                     {s.details.map((d) => (
                       <li key={d} className="flex gap-3"><span className="mt-2 h-px w-3 shrink-0 bg-tan" aria-hidden="true" />{d}</li>
                     ))}
@@ -115,7 +115,7 @@ export default function TransportPage() {
                   />
                 </div>
                 <div className="pt-5">
-                  <h3 className="text-[1.125rem] font-semibold">{v.name}</h3>
+                  <h3 className="text-subtitle font-semibold">{v.name}</h3>
                   <p className="t-body mt-2 text-stone">{v.use}</p>
                   <Link href={`/transport?service=${encodeURIComponent(v.service)}#request`} className="btn-ghost-link mt-4 inline-flex text-kivu">
                     Request this vehicle <span aria-hidden="true">→</span>
@@ -139,10 +139,10 @@ export default function TransportPage() {
           <ol className="lg:col-span-6 lg:col-start-7">
             {routes.map((r) => (
               <li key={r.to} className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-mist/15 py-5">
-                <span className="text-[1rem]">
+                <span className="text-body">
                   {r.from} <span className="text-sand" aria-hidden="true">→</span><span className="sr-only">to</span> {r.to}
                 </span>
-                <span className="font-display text-[1.375rem] italic text-sand">{r.time}</span>
+                <span className="font-display text-quote italic text-sand">{r.time}</span>
               </li>
             ))}
           </ol>

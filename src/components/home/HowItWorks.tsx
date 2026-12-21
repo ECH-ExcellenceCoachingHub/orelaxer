@@ -22,10 +22,10 @@ export function HowItWorks({ compact = false }: { compact?: boolean }) {
           <span className="absolute top-[1.9rem] right-0 left-0 hidden h-px bg-line lg:block" aria-hidden="true" />
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 140} className="relative">
-              <span className="relative z-10 grid h-[3.8rem] w-[3.8rem] place-items-center rounded-full border border-line bg-mist font-[family-name:var(--font-display)] text-[1.75rem] text-kivu">
+              <span className="relative z-10 grid h-[3.8rem] w-[3.8rem] place-items-center rounded-full border border-line bg-mist font-[family-name:var(--font-display)] text-headline text-kivu">
                 {i + 1}
               </span>
-              <h3 className="mt-7 text-[1.0625rem] font-semibold">{s.title}</h3>
+              <h3 className="mt-7 text-subtitle font-semibold">{s.title}</h3>
               <p className="t-body mt-3 text-stone">{s.text}</p>
             </Reveal>
           ))}

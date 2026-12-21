@@ -1,31 +1,40 @@
 @import "tailwindcss";
+/* Design tokens: generated from packages/tokens/src/orelaxer-tokens.json (npm run tokens). */
+@import "../../packages/tokens/dist/tokens.css";
+@import "../../packages/tokens/dist/tailwind-theme.css";
 
 /* Short viewports (e.g. 1366x657 laptops, landscape tablets) */
 @custom-variant short (@media (max-height: 760px));
 
 /* =====================================================================
    ORELAXER DESIGN SYSTEM
-   Source: ORELAXER Brand Guidelines v1.0 (colour p.11-12, type p.13-14,
-   graphic language p.15-16, photography p.17). See docs/02-design-system.md
+   Every colour, size, radius and shadow comes from the generated tokens.
+   No hex, rgb() or px font sizes below this line or in components:
+   `npm run check:styles` enforces it. See docs/02-design-system.md
    ===================================================================== */
 
+/* Website short names, kept so existing pages read naturally. All are token aliases. */
+@theme inline {
+  --color-kivu: var(--orx-kivu-blue);
+  --color-kivu-deep: var(--orx-kivu-blue-pressed);
+  --color-teal: var(--orx-kivu-teal);
+  --color-tan: var(--orx-virunga-tan);
+  --color-tan-deep: var(--orx-virunga-tan-deep);
+  --color-sand: var(--orx-warm-sand);
+  --color-mist: var(--orx-mist-white);
+  --color-ink: var(--orx-volcanic-ink);
+  --color-stone: var(--orx-stone-grey);
+  --color-line: var(--orx-hairline);
+  /* Derived tonal panel: halfway between warm-sand and mist-white */
+  --color-sand-soft: color-mix(in oklab, var(--orx-warm-sand) 50%, var(--orx-mist-white));
+
+  /* Self-hosted fonts (next/font) first, token families as fallback */
+  --font-display: var(--font-cormorant), var(--orx-font-display);
+  --font-sans: var(--font-manrope), var(--orx-font-text);
+  --font-text: var(--font-manrope), var(--orx-font-text);
+}
+
 @theme {
-  /* Brand palette: exact official values */
-  --color-kivu: #2f5f73; /* Kivu Blue: primary, 20% */
-  --color-kivu-deep: #264f60; /* tonal shade for hover only (same hue) */
-  --color-teal: #5b8a84; /* Kivu Teal: secondary, 6% */
-  --color-tan: #b4875a; /* Virunga Tan: warm accent, 4% */
-  --color-sand: #e6d7bf; /* Warm Sand: 15% */
-  --color-mist: #f7f3ec; /* Mist White: background, 45% */
-  --color-ink: #16282f; /* Volcanic Ink: text and evening sections, 10% */
-  --color-stone: #5e6b6f; /* Stone Grey: secondary text */
-  --color-sand-soft: #efe5d4; /* Sand tint, used for tonal panels */
-  --color-line: #ddd0b9; /* Hairlines on light backgrounds (sand family) */
-
-  /* Typography */
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), "Manrope", Arial, sans-serif;
-
   /* Breakpoints: mobile-first */
   --breakpoint-xs: 26rem;
   --breakpoint-sm: 40rem;
@@ -59,7 +68,7 @@ body {
   background: var(--color-mist);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--orx-type-body-size);
   line-height: 1.6;
   font-feature-settings: "kern", "lnum";
   -webkit-font-smoothing: antialiased;
@@ -88,6 +97,9 @@ img { user-select: none; }
   }
   .section-y { padding-block: var(--section); }
 
+  /* orx-allow-start: marketing editorial scale. These fluid sizes run larger than the
+     tokens (display up to 100px vs 64px). Kept until the owner decides whether the
+     marketing site adopts the token scale. New screens use text-display, text-title etc. */
   /* Display: Cormorant 500, 64/1.05, -0.5% (fluid) */
   .t-display {
     font-family: var(--font-display);
@@ -125,17 +137,18 @@ img { user-select: none; }
   /* Label: Manrope 600 capitals, 11-13px, +22 to +28% tracking */
   .t-label {
     font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.24em;
+    font-weight: var(--orx-type-label-weight);
+    font-size: var(--orx-type-label-size);
+    line-height: var(--orx-type-label-line);
+    letter-spacing: var(--orx-type-label-tracking);
     text-transform: uppercase;
   }
   /* Body: Manrope 400, 15-17/1.6 */
   .t-body { font-size: clamp(0.975rem, 0.94rem + 0.15vw, 1.0625rem); line-height: 1.65; text-wrap: pretty; }
   .t-lead { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; text-wrap: pretty; }
+  /* orx-allow-end */
   /* Caption: Manrope 400, 12-13/1.5, +2% */
-  .t-caption { font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.02em; }
+  .t-caption { font-size: var(--orx-type-caption-size); line-height: var(--orx-type-caption-line); letter-spacing: 0.02em; }
 
   .measure { max-width: 34rem; }
   .measure-wide { max-width: 42rem; }
@@ -149,9 +162,9 @@ img { user-select: none; }
     min-height: 3.25rem;
     padding: 0 1.75rem;
     border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-weight: var(--orx-type-label-weight);
+    font-size: var(--orx-type-label-size);
+    letter-spacing: var(--orx-type-label-tracking);
     text-transform: uppercase;
     white-space: nowrap;
     transition: background-color 0.35s var(--ease-calm), color 0.35s var(--ease-calm),
@@ -169,7 +182,7 @@ img { user-select: none; }
   .on-dark .btn-outline:hover { background: var(--color-mist); border-color: var(--color-mist); color: var(--color-ink); }
   .btn-ghost-link {
     display: inline-flex; align-items: center; gap: 0.6rem;
-    font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: var(--orx-type-label-weight); font-size: var(--orx-type-label-size); letter-spacing: var(--orx-type-label-tracking); text-transform: uppercase;
     padding-block: 0.5rem;
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat;
@@ -178,35 +191,39 @@ img { user-select: none; }
   .btn-ghost-link:hover { background-size: 35% 1px; }
 
   /* ---------- Form controls ---------- */
-  .field-label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.5rem; }
-  .field-hint { font-size: 0.8125rem; color: var(--color-stone); }
-  .field-error { font-size: 0.8125rem; color: #8a3b2e; margin-top: 0.4rem; }
+  .field-label { display: block; font-size: var(--orx-type-caption-size); font-weight: 600; color: var(--color-ink); margin-bottom: 0.5rem; }
+  .field-hint { font-size: var(--orx-type-caption-size); color: var(--color-stone); }
+  .field-error { font-size: var(--orx-type-caption-size); color: var(--color-error); margin-top: 0.4rem; }
   .input {
     width: 100%;
     min-height: 3.25rem;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line);
-    background: #fffdf9;
-    border-radius: 0.25rem;
+    border: 1px solid var(--color-control-border); /* 3:1 on white, WCAG 1.4.11 */
+    background: var(--color-card);
+    border-radius: var(--radius-sm);
     color: var(--color-ink);
-    font-size: 1rem; /* 16px prevents iOS zoom */
+    font-size: var(--orx-type-body-size); /* 16px prevents iOS zoom */
     transition: border-color 0.25s, box-shadow 0.25s;
   }
-  .input::placeholder { color: #8a9497; }
-  .input:hover { border-color: #c9b99c; }
-  .input:focus { outline: none; border-color: var(--color-kivu); box-shadow: 0 0 0 3px rgb(47 95 115 / 0.15); }
-  .input[aria-invalid="true"] { border-color: #8a3b2e; }
+  .input::placeholder { color: var(--color-stone); }
+  .input:hover { border-color: var(--color-stone); }
+  .input:focus { outline: none; border-color: var(--color-kivu); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 15%, transparent); }
+  .input[aria-invalid="true"] { border-color: var(--color-error); }
   textarea.input { min-height: 8rem; resize: vertical; line-height: 1.55; }
+  /* Chevron drawn from two gradients so its colour comes from the action token */
   select.input { appearance: none; padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232F5F73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 1rem center; }
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-action) 50%),
+      linear-gradient(135deg, var(--color-action) 50%, transparent 50%);
+    background-position: calc(100% - 1.35rem) 55%, calc(100% - 1rem) 55%;
+    background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
 
   /* Selectable chips (checkbox / radio cards) */
   .chip {
     position: relative; display: flex; align-items: center; gap: 0.75rem;
     min-height: 3.25rem; padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line); background: #fffdf9; border-radius: 0.25rem;
-    cursor: pointer; font-size: 0.9375rem; line-height: 1.35;
+    border: 1px solid var(--color-line); background: var(--color-card); border-radius: var(--radius-sm);
+    cursor: pointer; font-size: var(--orx-type-body-small-size); line-height: 1.35;
     transition: border-color 0.25s, background-color 0.25s, color 0.25s;
   }
   .chip:hover { border-color: var(--color-kivu); }
@@ -232,8 +249,15 @@ img { user-select: none; }
   .arch-soft { border-radius: 50% 50% 0 0 / 38% 38% 0 0; overflow: hidden; isolation: isolate; }
 
   /* Photo text-safety overlays: Volcanic Ink 40-85%, top or bottom only (p.17) */
-  .scrim-bottom { background: linear-gradient(to top, rgb(22 40 47 / 0.82) 0%, rgb(22 40 47 / 0.45) 38%, rgb(22 40 47 / 0) 72%); }
-  .scrim-top { background: linear-gradient(to bottom, rgb(22 40 47 / 0.55) 0%, rgb(22 40 47 / 0) 100%); }
+  .scrim-bottom { background: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 82%, transparent) 0%, color-mix(in srgb, var(--color-ink) 45%, transparent) 38%, transparent 72%); }
+  .scrim-top { background: linear-gradient(to bottom, var(--color-scrim) 0%, transparent 100%); }
+  /* Hero veils and text shadows (used instead of inline gradients in components) */
+  .veil-sand-glow { background: radial-gradient(120% 70% at 70% 38%, color-mix(in srgb, var(--color-sand) 55%, transparent), transparent 60%); }
+  .veil-ink-top { background: linear-gradient(to bottom, var(--color-scrim), transparent 45%); }
+  .veil-ink-side { background: linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 60%, transparent), transparent 65%); }
+  .veil-ink-side-soft { background: linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 50%, transparent), transparent 65%); }
+  .text-shadow-ink { text-shadow: 0 2px 28px var(--color-scrim); }
+  .text-shadow-ink-sm { text-shadow: 0 1px 8px color-mix(in srgb, var(--color-ink) 60%, transparent); }
 
   .text-balance { text-wrap: balance; }
   .no-scrollbar { scrollbar-width: none; }
@@ -266,7 +290,7 @@ img { user-select: none; }
   to { transform: scale(1); }
 }
 /* Hero headline: sized by height as well as width so the hero fits short, wide screens */
-.hero-display { font-size: clamp(2.5rem, min(1.6rem + 5.2vw, 9.5svh), 6.25rem); }
+.hero-display { font-size: clamp(2.5rem, min(1.6rem + 5.2vw, 9.5svh), 6.25rem); } /* orx-allow: marketing editorial scale, see .t-display */
 
 /* Hero act 3: one set of measures for the arch window, the words across it and
    the caption beneath, derived from the screen's height and width so the
@@ -298,14 +322,14 @@ img { user-select: none; }
 }
 .hero-mist-far::before {
   background:
-    radial-gradient(22% 50% at 30% 55%, rgb(247 243 236 / 0.10), transparent 72%),
-    radial-gradient(20% 45% at 72% 45%, rgb(230 215 191 / 0.09), transparent 72%);
+    radial-gradient(22% 50% at 30% 55%, color-mix(in srgb, var(--color-mist) 10%, transparent), transparent 72%),
+    radial-gradient(20% 45% at 72% 45%, color-mix(in srgb, var(--color-sand) 9%, transparent), transparent 72%);
 }
 .hero-mist-near::before {
   animation-duration: 16s; animation-direction: alternate-reverse;
   background:
-    radial-gradient(24% 48% at 22% 50%, rgb(247 243 236 / 0.13), transparent 72%),
-    radial-gradient(20% 42% at 82% 60%, rgb(247 243 236 / 0.11), transparent 72%);
+    radial-gradient(24% 48% at 22% 50%, color-mix(in srgb, var(--color-mist) 13%, transparent), transparent 72%),
+    radial-gradient(20% 42% at 82% 60%, color-mix(in srgb, var(--color-mist) 11%, transparent), transparent 72%);
 }
 .hero-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -321,13 +345,13 @@ img { user-select: none; }
 
 /* Leaflet: brand-tuned */
 .leaflet-container { font-family: var(--font-sans) !important; background: var(--color-sand-soft) !important; }
-.leaflet-popup-content-wrapper { border-radius: 0.25rem !important; box-shadow: 0 18px 40px -18px rgb(22 40 47 / 0.45) !important; }
+.leaflet-popup-content-wrapper { border-radius: var(--radius-sm) !important; box-shadow: var(--shadow-elevation-2) !important; }
 .leaflet-popup-content { margin: 1rem 1.1rem !important; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--color-stone) !important; }
-.leaflet-control-attribution { font-size: 10px !important; background: rgb(247 243 236 / 0.85) !important; }
+.leaflet-control-attribution { font-size: var(--orx-type-label-size) !important; background: color-mix(in srgb, var(--color-mist) 85%, transparent) !important; }
 
 /* Print */
 @media print {
   header, footer, .no-print { display: none !important; }
-  body { background: white; }
+  body { background: var(--color-white); }
 }

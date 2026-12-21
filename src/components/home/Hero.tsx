@@ -55,7 +55,7 @@ export function Hero() {
             <div className="anim-rise delay-4 mt-4 flex items-start justify-between gap-4">
               <div>
                 <p className="t-label text-sand/90">Volcanoes National Park</p>
-                <p className="mt-1.5 text-[0.9375rem] text-mist/85">An hour with the mountain gorillas, at first light.</p>
+                <p className="mt-1.5 text-body text-mist/85">An hour with the mountain gorillas, at first light.</p>
               </div>
               <span aria-hidden="true" className="mt-1 text-sand transition-transform duration-500 group-hover:translate-x-1">→</span>
             </div>

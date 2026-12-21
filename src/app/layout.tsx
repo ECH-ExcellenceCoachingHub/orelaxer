@@ -8,6 +8,7 @@ import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { PrivacyNotice } from "@/components/layout/PrivacyNotice";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { contextMessage, whatsappUrl } from "@/lib/whatsapp";
+import { tokens } from "@orelaxer/tokens/tokens";
 
 /* Brand fonts, self-hosted (SIL OFL), subset to Latin + Latin Extended
    so English, French and Kinyarwanda all render correctly. */
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16282F",
+  themeColor: tokens.color.volcanicInk,
   width: "device-width",
   initialScale: 1,
 };

@@ -32,11 +32,11 @@ export default function DiscoverPage() {
       >
         <nav aria-label="Destination categories" className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
-            <a key={c} href={`#${c.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="rounded-full border border-mist/30 px-4 py-2 text-[0.8125rem] transition-colors hover:bg-mist hover:text-ink">
+            <a key={c} href={`#${c.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="rounded-full border border-mist/30 px-4 py-2 text-caption transition-colors hover:bg-mist hover:text-ink">
               {c}
             </a>
           ))}
-          <a href="#map" className="rounded-full border border-mist/30 px-4 py-2 text-[0.8125rem] transition-colors hover:bg-mist hover:text-ink">
+          <a href="#map" className="rounded-full border border-mist/30 px-4 py-2 text-caption transition-colors hover:bg-mist hover:text-ink">
             Map
           </a>
         </nav>
@@ -68,7 +68,7 @@ export default function DiscoverPage() {
                         <h3 className="t-title mt-3">{d.name}</h3>
                         <p className="t-quote mt-4 text-kivu">{d.tagline}</p>
                         <p className="t-body mt-4 text-stone">{d.summary}</p>
-                        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5 text-[0.875rem]">
+                        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5 text-body-small">
                           <div>
                             <dt className="t-label text-teal">Best time</dt>
                             <dd className="mt-1.5">{d.bestTime.headline}</dd>

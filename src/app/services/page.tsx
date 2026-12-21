@@ -39,14 +39,14 @@ export default function ServicesPage() {
               </Reveal>
               <Reveal className={cn("lg:col-span-5", i % 2 === 1 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8")}>
                 <div className="flex items-center gap-4">
-                  <span className="font-display text-[2.5rem] leading-none text-tan" aria-hidden="true">0{i + 1}</span>
+                  <span className="font-display text-headline leading-none text-tan" aria-hidden="true">0{i + 1}</span>
                   <BrandIcon name={s.icon} size={32} className="text-kivu" />
                 </div>
                 <h2 className="t-heading mt-6">{s.name}</h2>
                 <p className="t-lead mt-5 text-stone">{s.summary}</p>
                 <ul className="mt-7 space-y-3">
                   {s.points.map((p) => (
-                    <li key={p} className="flex gap-3 text-[0.9375rem]"><span className="mt-2.5 h-px w-4 shrink-0 bg-tan" aria-hidden="true" />{p}</li>
+                    <li key={p} className="flex gap-3 text-body"><span className="mt-2.5 h-px w-4 shrink-0 bg-tan" aria-hidden="true" />{p}</li>
                   ))}
                 </ul>
                 <Link href={s.href} className="btn btn-outline mt-9">

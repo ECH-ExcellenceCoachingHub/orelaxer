@@ -28,7 +28,7 @@ export default function FaqPage() {
             <ul className="space-y-1 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
               {faqGroups.map((g) => (
                 <li key={g.title}>
-                  <a href={`#${slugify(g.title)}`} className="block border-l-2 border-line py-2 pl-4 text-[0.9375rem] text-stone hover:border-kivu hover:text-ink">{g.title}</a>
+                  <a href={`#${slugify(g.title)}`} className="block border-l-2 border-line py-2 pl-4 text-body text-stone hover:border-kivu hover:text-ink">{g.title}</a>
                 </li>
               ))}
             </ul>
@@ -40,7 +40,7 @@ export default function FaqPage() {
                 <div className="mt-6 border-t border-line">
                   {g.items.map((f) => (
                     <details key={f.q} className="group border-b border-line">
-                      <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[1.0625rem] font-semibold [&::-webkit-details-marker]:hidden">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-subtitle font-semibold [&::-webkit-details-marker]:hidden">
                         {f.q}
                         <span aria-hidden="true" className="mt-1 grid size-6 shrink-0 place-items-center rounded-full border border-line text-kivu transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>

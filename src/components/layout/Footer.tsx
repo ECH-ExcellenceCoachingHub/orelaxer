@@ -38,7 +38,7 @@ export function Footer() {
           <p className="t-body mt-4 max-w-sm text-mist/70">
             A one-stop travel and tourism company based in Rwanda. Destinations, experiences, stays, transport and visitor support, arranged by one trusted host.
           </p>
-          <p className="mt-6 text-sm text-mist/60">Murakaza neza: welcome.</p>
+          <p className="mt-6 text-body-small text-mist/60">Murakaza neza: welcome.</p>
         </div>
 
         <FooterList title="Explore" items={explore} />
@@ -47,7 +47,7 @@ export function Footer() {
 
         <div className="lg:col-span-2">
           <h2 className="t-label text-sand/80">Contact</h2>
-          <ul className="mt-5 space-y-3.5 text-[0.9375rem]">
+          <ul className="mt-5 space-y-3.5 text-body">
             <li>
               {wa ? (
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-sand">
@@ -82,7 +82,7 @@ export function Footer() {
             </li>
           </ul>
           {site.social.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-mist/70">
+            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-body-small text-mist/70">
               {site.social.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-sand">
@@ -96,7 +96,7 @@ export function Footer() {
       </div>
 
       <div className="container-x">
-        <div className="flex flex-col gap-5 border-t border-mist/10 py-8 text-[0.8125rem] text-mist/55 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-5 border-t border-mist/10 py-8 text-caption text-mist/55 md:flex-row md:items-center md:justify-between">
           <p>
             © {COPYRIGHT_YEAR} {site.legalName}. Enquiries are requests for assistance, not confirmed bookings.
           </p>
@@ -119,7 +119,7 @@ function FooterList({ title, items }: { title: string; items: { href: string; la
   return (
     <div className="lg:col-span-2">
       <h2 className="t-label text-sand/80">{title}</h2>
-      <ul className="mt-5 space-y-3 text-[0.9375rem] text-mist/80">
+      <ul className="mt-5 space-y-3 text-body text-mist/80">
         {items.map((i) => (
           <li key={i.href + i.label}>
             <Link href={i.href} className="transition-colors hover:text-sand">

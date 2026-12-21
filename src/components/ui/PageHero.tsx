@@ -30,7 +30,7 @@ export function PageHero({
           <Photo image={image} fill priority sizes="100vw" quality={85} imgClassName={position} />
         </div>
         <div className="scrim-bottom absolute inset-0" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_40_47/0.5),rgb(22_40_47/0)_65%)]" />
+        <div className="absolute inset-0 veil-ink-side-soft" />
       </div>
       <div className="container-x pt-[calc(var(--header-h)+4rem)] pb-10 lg:pb-14">
         <Breadcrumbs crumbs={crumbs} />
@@ -54,7 +54,7 @@ export function Breadcrumbs({ crumbs, tone = "dark" }: { crumbs: Crumb[]; tone?:
   return (
     <>
       <nav aria-label="Breadcrumb" className="anim-rise">
-        <ol className={`flex flex-wrap items-center gap-2 text-[0.8125rem] ${tone === "dark" ? "text-mist/70" : "text-stone"}`}>
+        <ol className={`flex flex-wrap items-center gap-2 text-caption ${tone === "dark" ? "text-mist/70" : "text-stone"}`}>
           {all.map((c, i) => (
             <li key={c.path} className="flex items-center gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}

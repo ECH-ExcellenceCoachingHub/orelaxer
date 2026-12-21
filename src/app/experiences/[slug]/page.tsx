@@ -68,15 +68,15 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
               ))}
             </div>
           </div>
-          <aside className="self-start border border-line bg-[#fffdf9] p-7 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-4 lg:col-start-9">
+          <aside className="self-start border border-line bg-card p-7 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-4 lg:col-start-9">
             <dl className="space-y-6">
               <div>
                 <dt className="t-label flex items-center gap-2 text-teal"><BrandIcon name="calendar" size={18} /> Duration</dt>
-                <dd className="mt-2 text-[0.9375rem]">{e.duration}</dd>
+                <dd className="mt-2 text-body">{e.duration}</dd>
               </div>
               <div>
                 <dt className="t-label flex items-center gap-2 text-teal"><BrandIcon name="location" size={18} /> Where</dt>
-                <dd className="mt-2 text-[0.9375rem]">
+                <dd className="mt-2 text-body">
                   {e.where.map((w, i) => (
                     <span key={w}>
                       {i > 0 && ", "}
@@ -86,7 +86,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
                 </dd>
               </div>
             </dl>
-            <p className="mt-6 border-t border-line pt-5 text-[0.8125rem] leading-relaxed text-stone">{e.note ?? PERMIT_NOTE}</p>
+            <p className="mt-6 border-t border-line pt-5 text-caption leading-relaxed text-stone">{e.note ?? PERMIT_NOTE}</p>
             <div className="mt-6 flex flex-col gap-3">
               <WhatsAppLink context={wa} variant="primary">Enquire on WhatsApp</WhatsAppLink>
               <Link href={`/plan?interest=${e.slug}`} className="btn btn-outline">Use the journey planner</Link>
@@ -101,7 +101,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
             <Eyebrow>What to expect</Eyebrow>
             <ul className="mt-8 space-y-5">
               {e.expect.map((x) => (
-                <li key={x} className="grid grid-cols-[1.5rem_1fr] gap-3 text-[1rem] leading-relaxed">
+                <li key={x} className="grid grid-cols-[1.5rem_1fr] gap-3 text-body leading-relaxed">
                   <ReflectionBars className="mt-2 scale-75" />
                   <span>{x}</span>
                 </li>
@@ -112,7 +112,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
             <Eyebrow tone="tan">How to prepare</Eyebrow>
             <ul className="mt-8 space-y-5">
               {e.prepare.map((x) => (
-                <li key={x} className="grid grid-cols-[1.5rem_1fr] gap-3 text-[1rem] leading-relaxed">
+                <li key={x} className="grid grid-cols-[1.5rem_1fr] gap-3 text-body leading-relaxed">
                   <ReflectionBars tone="tan" className="mt-2 scale-75" />
                   <span>{x}</span>
                 </li>
@@ -121,7 +121,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
           </div>
         </div>
         <div className="container-x mt-14">
-          <p className="max-w-3xl border-l-2 border-tan pl-5 text-[0.9375rem] leading-relaxed text-stone">
+          <p className="max-w-3xl border-l-2 border-tan pl-5 text-body leading-relaxed text-stone">
             {PERMIT_NOTE} A WhatsApp enquiry is a request for assistance, not a confirmed booking.
           </p>
         </div>

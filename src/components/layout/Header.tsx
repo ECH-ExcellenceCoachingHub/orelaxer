@@ -84,7 +84,7 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "group relative inline-flex h-10 items-center px-3 text-[0.8125rem] font-medium tracking-[0.02em] transition-opacity",
+                      "group relative inline-flex h-10 items-center px-3 text-caption font-medium tracking-[0.02em] transition-opacity",
                       "hover:opacity-100",
                       isActive(item.href) ? "opacity-100" : "opacity-80",
                     )}
@@ -159,7 +159,7 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="flex items-baseline justify-between border-b border-mist/10 py-3.5 font-[family-name:var(--font-display)] text-[2rem] leading-tight sm:text-[2.5rem]"
+                      className="flex items-baseline justify-between border-b border-mist/10 py-3.5 font-[family-name:var(--font-display)] text-headline leading-tight"
                     >
                       <span>{item.label}</span>
                       <span className="t-label text-sand/60">{String(i + 1).padStart(2, "0")}</span>

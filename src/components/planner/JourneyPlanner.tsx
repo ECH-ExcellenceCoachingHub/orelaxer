@@ -179,7 +179,7 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
           </div>
           <div className="mt-6 flex items-center gap-4">
             <ReflectionBars />
-            <p className="text-[0.875rem] text-stone">A request for assistance, not a booking. We reply personally with options and a quotation.</p>
+            <p className="text-body-small text-stone">A request for assistance, not a booking. We reply personally with options and a quotation.</p>
           </div>
         </div>
       </aside>
@@ -308,7 +308,7 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                     {err("departure")}
                   </div>
                   {nights && (
-                    <p className="text-[0.9375rem] text-kivu sm:col-span-2">
+                    <p className="text-body text-kivu sm:col-span-2">
                       {nights} {nights === 1 ? "night" : "nights"} in Rwanda.
                     </p>
                   )}
@@ -344,7 +344,7 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                     error={errors.children}
                     errorId={errId("children")}
                   />
-                  <p className="text-[0.9375rem] text-stone sm:col-span-2">
+                  <p className="text-body text-stone sm:col-span-2">
                     Travellers: <span className="font-semibold text-ink">{travellersLabel(req.adults, req.children)}</span>
                   </p>
                 </div>
@@ -413,7 +413,7 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                     errorId={errId("whatsapp")}
                     required
                   />
-                  <p className="text-[0.8125rem] leading-relaxed text-stone sm:col-span-2">
+                  <p className="text-caption leading-relaxed text-stone sm:col-span-2">
                     Your details are used only to respond to your request. Nothing is stored on our website: your message is sent from your own WhatsApp. See our <a href="/privacy" className="underline underline-offset-2">privacy policy</a>.
                   </p>
                 </div>
@@ -450,12 +450,12 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                     }
                     setStatus("sent");
                   }}
-                  className={cn("btn btn-primary w-full !min-h-[3.75rem] !text-[0.8125rem] sm:w-auto", !ready && "pointer-events-none opacity-45")}
+                  className={cn("btn btn-primary w-full !min-h-[3.75rem] !text-caption sm:w-auto", !ready && "pointer-events-none opacity-45")}
                 >
                   <WhatsAppGlyph size={20} /> Send my travel request
                 </a>
               ) : (
-                <div className="border border-tan/50 bg-sand-soft p-5 text-[0.9375rem] leading-relaxed">
+                <div className="border border-tan/50 bg-sand-soft p-5 text-body leading-relaxed">
                   <p className="font-semibold">Our WhatsApp line is being connected.</p>
                   <p className="mt-1 text-stone">
                     Your request is ready. Copy it below{emailConfigured ? " or send it by email" : ""}, and we&rsquo;ll reply as soon as possible.
@@ -481,7 +481,7 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                 </button>
               </div>
 
-              <div aria-live="polite" className="mt-6 min-h-6 text-[0.9375rem]">
+              <div aria-live="polite" className="mt-6 min-h-6 text-body">
                 {status === "sent" && (
                   <div className="border-l-2 border-teal pl-4">
                     <p className="font-semibold text-ink">WhatsApp should now be open with your request ready to send.</p>
@@ -502,12 +502,12 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                 <p role="alert" className="field-error">Some details still need attention. Use the Edit links above.</p>
               )}
 
-              <details className="group mt-8 border border-line bg-[#fffdf9]">
-                <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-[0.875rem] font-semibold">
+              <details className="group mt-8 border border-line bg-card">
+                <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-body-small font-semibold">
                   Preview the WhatsApp message
                   <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <pre className="max-h-[28rem] overflow-auto border-t border-line px-5 py-4 font-sans text-[0.875rem] leading-relaxed whitespace-pre-wrap text-ink">
+                <pre className="max-h-[28rem] overflow-auto border-t border-line px-5 py-4 font-sans text-body-small leading-relaxed whitespace-pre-wrap text-ink">
                   {message}
                 </pre>
               </details>
@@ -545,12 +545,12 @@ function Summary({ req, onEdit, errors }: { req: JourneyRequest; onEdit: (step: 
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-4 sm:grid-cols-[10rem_1fr_auto]">
           <dt className="t-label self-start pt-1 text-stone">{r.label}</dt>
-          <dd className="col-span-2 row-start-2 text-[0.9375rem] leading-relaxed break-words sm:col-span-1 sm:row-start-1 sm:col-start-2">
+          <dd className="col-span-2 row-start-2 text-body leading-relaxed break-words sm:col-span-1 sm:row-start-1 sm:col-start-2">
             {r.value}
             {r.error && <span className="field-error block">{r.error}</span>}
           </dd>
           <dd className="row-start-1 sm:col-start-3">
-            <button type="button" onClick={() => onEdit(r.step)} className="text-[0.8125rem] font-semibold text-kivu underline underline-offset-4">
+            <button type="button" onClick={() => onEdit(r.step)} className="text-caption font-semibold text-kivu underline underline-offset-4">
               Edit<span className="sr-only"> {r.label}</span>
             </button>
           </dd>
@@ -568,7 +568,7 @@ function Stepper({ id, label, sub, value, min, max, onChange, error, errorId }: 
         {label} <span className="font-normal text-stone">· {sub}</span>
       </label>
       <div className="flex items-stretch">
-        <button type="button" onClick={() => onChange(clamp(value - 1))} disabled={value <= min} className="grid w-14 place-items-center border border-r-0 border-line bg-[#fffdf9] text-xl text-kivu disabled:opacity-35" aria-label={`Fewer ${label.toLowerCase()}`}>
+        <button type="button" onClick={() => onChange(clamp(value - 1))} disabled={value <= min} className="grid w-14 place-items-center border border-r-0 border-line bg-card text-title text-kivu disabled:opacity-35" aria-label={`Fewer ${label.toLowerCase()}`}>
           −
         </button>
         <input
@@ -583,7 +583,7 @@ function Stepper({ id, label, sub, value, min, max, onChange, error, errorId }: 
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
         />
-        <button type="button" onClick={() => onChange(clamp(value + 1))} disabled={value >= max} className="grid w-14 place-items-center border border-l-0 border-line bg-[#fffdf9] text-xl text-kivu disabled:opacity-35" aria-label={`More ${label.toLowerCase()}`}>
+        <button type="button" onClick={() => onChange(clamp(value + 1))} disabled={value >= max} className="grid w-14 place-items-center border border-l-0 border-line bg-card text-title text-kivu disabled:opacity-35" aria-label={`More ${label.toLowerCase()}`}>
           +
         </button>
       </div>

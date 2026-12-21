@@ -22,7 +22,7 @@ export function Testimonials() {
                   <li key={t.name + t.date}>
                     <figure>
                       <blockquote className="t-quote text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
-                      <figcaption className="mt-4 text-[0.875rem] text-stone">
+                      <figcaption className="mt-4 text-body-small text-stone">
                         <span className="font-semibold text-ink">{t.name}</span>, {t.country} · {t.trip} ·{" "}
                         {t.sourceUrl ? (
                           <a href={t.sourceUrl} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
@@ -44,7 +44,7 @@ export function Testimonials() {
                 We are at the start of our journey with guests, and we will never publish invented reviews. When travellers share their experiences with ORELAXER, you&rsquo;ll read their verified words here, with the trip and date.
               </p>
               <ReflectionBars className="mt-8" />
-              <p className="mt-6 text-[0.875rem] text-stone">
+              <p className="mt-6 text-body-small text-stone">
                 Travelled with us?{" "}
                 {isEmailConfigured ? (
                   <a className="font-semibold text-kivu underline underline-offset-4" href={`mailto:${site.contact.email}?subject=${encodeURIComponent("My ORELAXER journey")}`}>

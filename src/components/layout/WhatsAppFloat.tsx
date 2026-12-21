@@ -26,10 +26,10 @@ export function WhatsAppFloat({ href }: { href: string | null }) {
 
   const inner = (
     <>
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-kivu text-mist shadow-[0_12px_30px_-12px_rgb(22_40_47/0.6)] transition-colors duration-300 group-hover:bg-ink">
+      <span className="grid h-14 w-14 place-items-center rounded-full bg-kivu text-mist shadow-elevation-2 transition-colors duration-300 group-hover:bg-ink">
         <WhatsAppGlyph size={24} />
       </span>
-      <span className="pointer-events-none hidden rounded-full bg-mist py-2.5 pr-5 pl-4 text-[0.8125rem] font-semibold text-ink shadow-[0_12px_30px_-14px_rgb(22_40_47/0.45)] lg:block">
+      <span className="pointer-events-none hidden rounded-full bg-mist py-2.5 pr-5 pl-4 text-caption font-semibold text-ink shadow-elevation-1 lg:block">
         Need help planning?
       </span>
     </>

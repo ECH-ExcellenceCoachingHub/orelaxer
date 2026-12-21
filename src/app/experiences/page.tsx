@@ -34,7 +34,7 @@ export default function ExperiencesPage() {
 
       <section className="section-y">
         <div className="container-x">
-          <p className="mx-auto max-w-3xl border-l-2 border-tan pl-5 text-[0.9375rem] leading-relaxed text-stone">{PERMIT_NOTE}</p>
+          <p className="mx-auto max-w-3xl border-l-2 border-tan pl-5 text-body leading-relaxed text-stone">{PERMIT_NOTE}</p>
           <ul className="mt-16 grid gap-x-8 gap-y-20 md:grid-cols-2 lg:mt-24">
             {experiences.map((e, i) => (
               <Reveal as="li" key={e.slug} className={cn(i % 2 === 1 && "md:mt-28")}>
@@ -50,7 +50,7 @@ export default function ExperiencesPage() {
                         <Link href={`/experiences/${e.slug}`} className="hover:text-kivu">{e.name}</Link>
                       </h2>
                       <p className="t-body mt-3 text-stone">{e.summary}</p>
-                      <p className="mt-3 text-[0.8125rem] text-ink/75">{e.duration}</p>
+                      <p className="mt-3 text-caption text-ink/75">{e.duration}</p>
                       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <Link href={`/experiences/${e.slug}`} className="btn btn-primary min-h-11 px-5">Explore</Link>
                         <WhatsAppLink context={{ kind: "experience", name: e.name, destination: destinationName(e.where[0]) }} variant="link" className="text-kivu">

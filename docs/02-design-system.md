@@ -1,6 +1,22 @@
 # ORELAXER web design system
 
-This design system is derived from *ORELAXER Brand Guidelines v1.0*. The tokens live in [`src/app/globals.css`](../src/app/globals.css), in the Tailwind v4 `@theme` block, so every utility (`bg-kivu`, `text-tan`, `font-display`…) comes from one source.
+This design system is derived from *ORELAXER Brand Guidelines v1.0* and the Phase 1 handoff approved on 21 Dec 2026.
+
+## 0. Tokens, rules and shared components
+
+- **One source.** [`packages/tokens/src/orelaxer-tokens.json`](../packages/tokens/src/orelaxer-tokens.json) generates the CSS variables (`--orx-*`), the Tailwind theme, the TypeScript constants and the Flutter tokens. Run `npm run tokens` after editing it. See [`packages/tokens/README.md`](../packages/tokens/README.md).
+- **No hard-coded colours or font sizes.** Tailwind's default palette and size scale are switched off. Use token utilities: `bg-action`, `text-fg-muted`, `bg-success-tint`, `text-body`, `text-caption`, `rounded-sm`, `shadow-elevation-1`, `min-h-touch`. `npm run check:styles` fails the build on hex, `rgb()` or literal sizes in `src/` and `packages/orx_ui/`. A line can opt out with `orx-allow: <reason>`.
+- **The website's short colour names remain as aliases:** `kivu`, `ink`, `mist`, `sand`, `tan`, `teal`, `stone`, `line` (= hairline), `kivu-deep` (= kivu-blue-pressed). `sand-soft` is derived with `color-mix`.
+- **Documented exception: the marketing editorial scale.** `.t-display`, `.t-heading`, `.t-title`, `.t-quote`, `.t-body`, `.t-lead` and `.hero-display` keep their fluid sizes, which run larger than the tokens. This stays until the owner decides whether the marketing pages adopt the token scale. New screens use the token sizes.
+- **Shared components** are in [`src/components/orx/`](../src/components/orx/), with Flutter equivalents in [`packages/orx_ui/`](../packages/orx_ui/README.md):
+  - AppBar, Banner, BasketLine, Button, CategoryTile, DataTable, DateStrip, DeliveryTimeline, EmptyState, Kpi
+  - OtpInput, Price, ProductCard, QuantityStepper, Skeleton, StatusChip and Tag, StayCard, Tabs, TextField, TravelCard
+
+  The internal gallery is at `/dev/components`. It returns 404 in production unless `ORX_COMPONENT_GALLERY=1` is set.
+- **Statuses.** Order, payment, delivery and booking status are separate fields with separate vocabularies (`packages/tokens/src/statuses.json`). A StatusChip always shows an icon and a word.
+- **Money** is whole RWF, shown as "RWF 12,500" (`src/lib/money.ts`).
+
+The sections below describe the marketing site's visual language.
 
 ## 1. Concept: the calm explorer's field journal
 
@@ -24,8 +40,8 @@ The research behind these choices is in [`01-research-and-creative-direction.md`
 | `tan` | #B4875A | Warm accent: numerals, rules, active map pin | 4% |
 | `stone` | #5E6B6F | Secondary text | n/a |
 | `sand-soft` | #EFE5D4 | Tonal panel tint (derived) | n/a |
-| `line` | #DDD0B9 | Hairlines (derived) | n/a |
-| `kivu-deep` | #264F60 | Hover state for Kivu buttons only (derived) | n/a |
+| `line` | #E3DCCF | Hairlines (token `hairline`) | n/a |
+| `kivu-deep` | #244A5A | Pressed/hover state (token `kivu-blue-pressed`) | n/a |
 
 **Contrast** (WCAG 2.2):
 

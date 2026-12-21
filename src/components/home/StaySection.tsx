@@ -32,11 +32,11 @@ export function StaySection() {
             {stayTypes.map((s) => (
               <li key={s.slug} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
                 <span className="font-semibold">{s.name}</span>
-                <span className="hidden text-right text-[0.8125rem] text-stone sm:block">{s.budgets.join(" · ")}</span>
+                <span className="hidden text-right text-caption text-stone sm:block">{s.budgets.join(" · ")}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[0.8125rem] text-stone">
+          <p className="mt-5 text-caption text-stone">
             We confirm availability and rates for your exact dates. Nothing is reserved until you approve a written quotation.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

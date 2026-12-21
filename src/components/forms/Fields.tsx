@@ -78,7 +78,7 @@ export function Stepper({
         {label} {sub && <span className="font-normal text-stone">· {sub}</span>}
       </label>
       <div className="flex items-stretch">
-        <button type="button" onClick={() => onChange(clamp(value - 1))} disabled={value <= min} className="grid w-12 place-items-center border border-r-0 border-line bg-[#fffdf9] text-xl text-kivu disabled:opacity-35" aria-label={`Fewer ${label.toLowerCase()}`}>−</button>
+        <button type="button" onClick={() => onChange(clamp(value - 1))} disabled={value <= min} className="grid w-12 place-items-center border border-r-0 border-line bg-card text-title text-kivu disabled:opacity-35" aria-label={`Fewer ${label.toLowerCase()}`}>−</button>
         <input
           id={id}
           type="number"
@@ -91,7 +91,7 @@ export function Stepper({
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-error` : undefined}
         />
-        <button type="button" onClick={() => onChange(clamp(value + 1))} disabled={value >= max} className="grid w-12 place-items-center border border-l-0 border-line bg-[#fffdf9] text-xl text-kivu disabled:opacity-35" aria-label={`More ${label.toLowerCase()}`}>+</button>
+        <button type="button" onClick={() => onChange(clamp(value + 1))} disabled={value >= max} className="grid w-12 place-items-center border border-l-0 border-line bg-card text-title text-kivu disabled:opacity-35" aria-label={`More ${label.toLowerCase()}`}>+</button>
       </div>
       {error && <p id={`${id}-error`} role="alert" className="field-error">{error}</p>}
     </div>

@@ -1,0 +1,421 @@
+{
+ "name": "ORELAXER",
+ "version": 1,
+ "meta": {
+  "source": "ORELAXER Brand Guidelines v1.0 (Dec 2026) + Phase 1 approvals 21 Dec 2026",
+  "copiedFrom": "public/orelaxer-design/12-developer-handoff/orelaxer-tokens.json (21 Dec 2026)",
+  "note": "Source of truth for code. fontSizeDesktop values transcribed from each style usage note. Edit here, then run npm run tokens."
+ },
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Light"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "kivu-blue",
+    "value": "#2F5F73",
+    "usage": "Brand primary (kit). The one action colour: primary buttons, links, selected tabs, focus rings. 6.3:1 on mist-white."
+   },
+   {
+    "name": "kivu-blue-pressed",
+    "value": "#244A5A",
+    "usage": "Pressed and hover state of kivu-blue. 8.6:1 on mist-white."
+   },
+   {
+    "name": "kivu-teal",
+    "value": "#5B8A84",
+    "usage": "Brand secondary (kit). Graphics, recurring-basket markers, large text only (3.5:1 on mist-white)."
+   },
+   {
+    "name": "virunga-tan",
+    "value": "#B4875A",
+    "usage": "Brand accent (kit). Eyebrow labels on dark photos, small highlights. Never body text (2.9:1 on mist-white)."
+   },
+   {
+    "name": "virunga-tan-deep",
+    "value": "#8A6440",
+    "usage": "Derived from virunga-tan for eyebrow labels on light surfaces (4.8:1 on mist-white). Use virunga-tan itself on dark photos."
+   },
+   {
+    "name": "warm-sand",
+    "value": "#E6D7BF",
+    "usage": "Brand neutral (kit). Section bands, weekly-basket panel, selected chips. volcanic-ink on it is 10.8:1."
+   },
+   {
+    "name": "mist-white",
+    "value": "#F7F3EC",
+    "usage": "Brand background (kit). Page background for app and web."
+   },
+   {
+    "name": "white",
+    "value": "#FFFFFF",
+    "usage": "Card, sheet and product-image surface, so packaging colours read true."
+   },
+   {
+    "name": "volcanic-ink",
+    "value": "#16282F",
+    "usage": "Brand dark (kit). Body text, headings, splash, footer, inverse surfaces. 13.8:1 on mist-white."
+   },
+   {
+    "name": "stone-grey",
+    "value": "#5E6B6F",
+    "usage": "Secondary text (kit): captions, helper text, meta. 5.0:1 on mist-white."
+   },
+   {
+    "name": "hairline",
+    "value": "#E3DCCF",
+    "usage": "1 px dividers and card borders. Derived from warm-sand."
+   },
+   {
+    "name": "control-border",
+    "value": "#8C9599",
+    "usage": "Input and checkbox borders. 3:1 against white for WCAG 1.4.11."
+   },
+   {
+    "name": "success",
+    "value": "#2E6B4F",
+    "usage": "Approved 21 Dec 2026. Paid, delivered, confirmed. 5.7:1 on mist-white. Always with an icon and a word."
+   },
+   {
+    "name": "warning",
+    "value": "#8A5A14",
+    "usage": "Approved 21 Dec 2026. Pending, deadline soon, low stock. 5.3:1 on mist-white."
+   },
+   {
+    "name": "error",
+    "value": "#A13A2E",
+    "usage": "Approved 21 Dec 2026. Failed, out of stock, form errors. 6.0:1 on mist-white."
+   },
+   {
+    "name": "info",
+    "value": "{kivu-blue}",
+    "usage": "Notices and tips. Reuses kivu-blue."
+   },
+   {
+    "name": "success-tint",
+    "value": "#E6EEE9",
+    "usage": "Background for success banners and chips; text on it stays volcanic-ink."
+   },
+   {
+    "name": "warning-tint",
+    "value": "#F2EADF",
+    "usage": "Background for warning banners and chips."
+   },
+   {
+    "name": "error-tint",
+    "value": "#F3E3E0",
+    "usage": "Background for error banners and chips."
+   },
+   {
+    "name": "info-tint",
+    "value": "#E3EBEE",
+    "usage": "Background for info banners and chips."
+   },
+   {
+    "name": "recurring-tint",
+    "value": "#E2ECEA",
+    "usage": "Kivu Teal tint behind 'Weekly' and recurring markers; text on it stays volcanic-ink."
+   },
+   {
+    "name": "scrim",
+    "value": "rgba(22,40,47,0.55)",
+    "usage": "Behind bottom sheets and dialogs; photo overlays use 40-85% per the kit."
+   },
+   {
+    "name": "bg-page",
+    "value": "{mist-white}",
+    "usage": "Semantic: page background."
+   },
+   {
+    "name": "bg-card",
+    "value": "{white}",
+    "usage": "Semantic: card and sheet surface."
+   },
+   {
+    "name": "bg-band",
+    "value": "{warm-sand}",
+    "usage": "Semantic: quiet section band."
+   },
+   {
+    "name": "bg-inverse",
+    "value": "{volcanic-ink}",
+    "usage": "Semantic: dark surface (splash, hero, footer)."
+   },
+   {
+    "name": "text-primary",
+    "value": "{volcanic-ink}",
+    "usage": "Semantic: main text."
+   },
+   {
+    "name": "text-secondary",
+    "value": "{stone-grey}",
+    "usage": "Semantic: supporting text."
+   },
+   {
+    "name": "text-inverse",
+    "value": "{mist-white}",
+    "usage": "Semantic: text on kivu-blue or volcanic-ink."
+   },
+   {
+    "name": "action",
+    "value": "{kivu-blue}",
+    "usage": "Semantic: primary action fill, link text."
+   },
+   {
+    "name": "action-pressed",
+    "value": "{kivu-blue-pressed}",
+    "usage": "Semantic: pressed primary action."
+   },
+   {
+    "name": "focus",
+    "value": "{kivu-blue}",
+    "usage": "Semantic: 2 px focus ring, 2 px offset."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Manrope",
+    "file": "fonts/Manrope-Variable.woff2",
+    "weight": "200 800",
+    "style": "normal"
+   },
+   {
+    "family": "Cormorant Garamond",
+    "file": "fonts/CormorantGaramond-Variable.woff2",
+    "weight": "300 700",
+    "style": "normal"
+   },
+   {
+    "family": "Cormorant Garamond",
+    "file": "fonts/CormorantGaramond-Italic-Variable.woff2",
+    "weight": "300 700",
+    "style": "italic"
+   }
+  ],
+  "families": {
+   "display": "\"Cormorant Garamond\", Georgia, serif",
+   "text": "Manrope, Arial, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Editorial",
+    "family": "display",
+    "styles": [
+     {
+      "name": "display",
+      "fontSize": "36px",
+      "lineHeight": 1.05,
+      "fontWeight": 500,
+      "letterSpacing": "-0.005em",
+      "sample": "Rwanda, beautifully arranged.",
+      "usage": "Mobile hero. 64px on desktop. Once per screen, travel and home only.",
+      "fontSizeDesktop": "64px"
+     },
+     {
+      "name": "headline",
+      "fontSize": "28px",
+      "lineHeight": 1.1,
+      "fontWeight": 500,
+      "sample": "An hour with the mountain gorillas",
+      "usage": "Editorial headline. 40px on desktop. Never below 22px, never in Mall product UI, admin or forms.",
+      "fontSizeDesktop": "40px"
+     },
+     {
+      "name": "quote",
+      "fontSize": "22px",
+      "lineHeight": 1.3,
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "sample": "Murakaza neza — welcome.",
+      "usage": "Subheading or quote, italic. 26px on desktop.",
+      "fontSizeDesktop": "26px"
+     }
+    ]
+   },
+   {
+    "name": "Interface",
+    "family": "text",
+    "styles": [
+     {
+      "name": "title",
+      "fontSize": "20px",
+      "lineHeight": 1.3,
+      "fontWeight": 600,
+      "sample": "Your weekly basket",
+      "usage": "Screen and section titles in the interface. 24px on desktop.",
+      "fontSizeDesktop": "24px"
+     },
+     {
+      "name": "subtitle",
+      "fontSize": "17px",
+      "lineHeight": 1.4,
+      "fontWeight": 600,
+      "sample": "Delivery details",
+      "usage": "Card titles, list group titles."
+     },
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": 1.55,
+      "fontWeight": 400,
+      "sample": "We deliver on the days served in your area.",
+      "usage": "Default text. Never smaller on mobile for reading text."
+     },
+     {
+      "name": "body-small",
+      "fontSize": "14px",
+      "lineHeight": 1.5,
+      "fontWeight": 400,
+      "sample": "Change or skip until Thursday 18:00",
+      "usage": "Dense lists, table cells, helper text."
+     },
+     {
+      "name": "label",
+      "fontSize": "12px",
+      "lineHeight": 1.4,
+      "fontWeight": 600,
+      "letterSpacing": "0.22em",
+      "sample": "EXPERIENCE RWANDA",
+      "usage": "Eyebrows and status chips, set in capitals with wide tracking. Never for sentences."
+     },
+     {
+      "name": "price",
+      "fontSize": "17px",
+      "lineHeight": 1.2,
+      "fontWeight": 600,
+      "sample": "RWF 12,500",
+      "usage": "Prices: currency first, comma thousands, no decimals, tabular figures. 18px on desktop.",
+      "fontSizeDesktop": "18px"
+     },
+     {
+      "name": "button",
+      "fontSize": "16px",
+      "lineHeight": 1,
+      "fontWeight": 600,
+      "sample": "Add to basket",
+      "usage": "Button labels, sentence case."
+     },
+     {
+      "name": "caption",
+      "fontSize": "13px",
+      "lineHeight": 1.5,
+      "fontWeight": 400,
+      "sample": "Prices confirmed at procurement",
+      "usage": "Captions, timestamps, image credits."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Icon-to-label gap, chip padding."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Tight stacks, between label and field."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Inside compact cards, list row padding."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Screen side margin on phones, card padding."
+   },
+   {
+    "name": "space-6",
+    "value": "24px",
+    "usage": "Between groups on a screen; side margin on tablets."
+   },
+   {
+    "name": "space-8",
+    "value": "32px",
+    "usage": "Between sections."
+   },
+   {
+    "name": "space-12",
+    "value": "48px",
+    "usage": "Section spacing on web; minimum touch target size."
+   },
+   {
+    "name": "space-16",
+    "value": "64px",
+    "usage": "Large web section breaks."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "6px",
+    "usage": "Buttons, inputs, small images."
+   },
+   {
+    "name": "radius-md",
+    "value": "8px",
+    "usage": "Cards, product tiles, banners."
+   },
+   {
+    "name": "radius-lg",
+    "value": "12px",
+    "usage": "Bottom sheets and dialogs."
+   },
+   {
+    "name": "radius-full",
+    "value": "999px",
+    "usage": "Status chips and the quantity stepper only. Not for buttons or cards."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "elevation-1",
+    "value": "0 2px 8px rgba(22,40,47,0.08)",
+    "usage": "Sticky bars: app bar on scroll, bottom action bar, bottom navigation."
+   },
+   {
+    "name": "elevation-2",
+    "value": "0 8px 24px rgba(22,40,47,0.12)",
+    "usage": "Bottom sheets, dialogs, menus. Cards use a hairline border, not a shadow."
+   }
+  ]
+ },
+ "size": {
+  "tokens": [
+   {
+    "name": "touch-min",
+    "value": "48px",
+    "usage": "Minimum height and width of any tappable control."
+   },
+   {
+    "name": "bp-tablet",
+    "value": "600px",
+    "usage": "Breakpoint: tablet layouts from this width."
+   },
+   {
+    "name": "bp-desktop",
+    "value": "1024px",
+    "usage": "Breakpoint: desktop layouts from this width."
+   },
+   {
+    "name": "bp-wide",
+    "value": "1440px",
+    "usage": "Breakpoint: wide desktop."
+   }
+  ]
+ }
+}

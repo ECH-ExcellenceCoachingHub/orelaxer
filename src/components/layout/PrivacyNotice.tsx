@@ -35,7 +35,7 @@ export function PrivacyNotice() {
 
   return (
     <div role="region" aria-label="Privacy notice" className="fixed inset-x-3 bottom-3 z-40 sm:right-auto sm:left-6 sm:bottom-6 sm:max-w-sm">
-      <div className="anim-rise border border-line bg-mist p-5 text-[0.875rem] leading-relaxed text-ink shadow-[0_18px_40px_-20px_rgb(22_40_47/0.5)]">
+      <div className="anim-rise border border-line bg-mist p-5 text-body-small leading-relaxed text-ink shadow-elevation-2">
         <p>
           We don&rsquo;t use tracking or advertising cookies. Our map loads tiles from OpenStreetMap, and WhatsApp opens only when you choose.{" "}
           <Link href="/privacy" className="underline underline-offset-2">Privacy policy</Link>

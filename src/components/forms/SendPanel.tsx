@@ -66,7 +66,7 @@ export function SendPanel({
           {label}
         </a>
       ) : (
-        <p className="border-l-2 border-tan bg-sand-soft px-4 py-3 text-[0.875rem] leading-relaxed text-ink">
+        <p className="border-l-2 border-tan bg-sand-soft px-4 py-3 text-body-small leading-relaxed text-ink">
           Our WhatsApp line is being set up. Please send your request by email or copy it below, and we&rsquo;ll reply as soon as we can.
         </p>
       )}
@@ -91,7 +91,7 @@ export function SendPanel({
           Copy request text
         </button>
       </div>
-      <div aria-live="polite" className="text-[0.875rem] leading-relaxed text-stone">
+      <div aria-live="polite" className="text-body-small leading-relaxed text-stone">
         {status === "opened" && (
           <p>WhatsApp should now be open with your message. Review it and press send there. This is a request for assistance, not a confirmed booking.</p>
         )}
@@ -99,8 +99,8 @@ export function SendPanel({
         {status === "copy-failed" && <p className="field-error">Copying isn&rsquo;t available in this browser. Please select the preview text and copy it manually.</p>}
       </div>
       <details className="border-t border-line pt-4">
-        <summary className="cursor-pointer text-[0.875rem] font-semibold text-kivu">Preview the message</summary>
-        <pre className="mt-3 whitespace-pre-wrap break-words bg-[#fffdf9] p-4 font-sans text-[0.8125rem] leading-relaxed text-ink">{message}</pre>
+        <summary className="cursor-pointer text-body-small font-semibold text-kivu">Preview the message</summary>
+        <pre className="mt-3 whitespace-pre-wrap break-words bg-card p-4 font-sans text-caption leading-relaxed text-ink">{message}</pre>
       </details>
     </div>
   );

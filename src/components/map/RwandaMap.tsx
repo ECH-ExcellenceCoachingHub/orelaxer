@@ -14,12 +14,13 @@ export type MapPoint = {
   category: string;
 };
 
+// Leaflet markers are raw HTML, so colours come from the token CSS variables directly.
 const markerHtml = (active: boolean) => `
-  <span style="display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:${active ? "#B4875A" : "#2F5F73"};box-shadow:0 0 0 4px rgba(247,243,236,.9),0 8px 18px -6px rgba(22,40,47,.6);transition:background .3s">
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 11a7 7 0 0 1 14 0Z" fill="#F7F3EC"/>
-      <rect x="4" y="13" width="16" height="2" rx="1" fill="#F7F3EC"/>
-      <rect x="7" y="16.5" width="10" height="2" rx="1" fill="#F7F3EC"/>
+  <span style="display:grid;place-items:center;width:34px;height:34px;border-radius:var(--orx-radius-full);color:var(--orx-mist-white);background:${active ? "var(--orx-virunga-tan)" : "var(--orx-kivu-blue)"};box-shadow:0 0 0 4px color-mix(in srgb,var(--orx-mist-white) 90%,transparent),var(--orx-elevation-2);transition:background .3s">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M5 11a7 7 0 0 1 14 0Z"/>
+      <rect x="4" y="13" width="16" height="2" rx="1"/>
+      <rect x="7" y="16.5" width="10" height="2" rx="1"/>
     </svg>
   </span>`;
 
@@ -109,7 +110,7 @@ export function RwandaMap({ points }: { points: MapPoint[] }) {
         <div ref={container} className="absolute inset-0" role="region" aria-label="Map of destinations in Rwanda" />
         {!ready && (
           <div className="pattern-diamond-sand absolute inset-0 grid place-items-center">
-            <p className="bg-mist px-4 py-2 text-[0.875rem] text-stone">Loading map…</p>
+            <p className="bg-mist px-4 py-2 text-body-small text-stone">Loading map…</p>
           </div>
         )}
         <style>{`.orx-tiles{filter:sepia(.35) saturate(.65) hue-rotate(-8deg) brightness(1.03) contrast(.95)}`}</style>
@@ -128,7 +129,7 @@ export function RwandaMap({ points }: { points: MapPoint[] }) {
                 )}
               >
                 <span className="font-semibold">{p.name}</span>
-                <span className={cn("text-[0.75rem]", p.slug === active ? "text-sand" : "text-stone")}>{p.category}</span>
+                <span className={cn("text-label", p.slug === active ? "text-sand" : "text-stone")}>{p.category}</span>
               </button>
             </li>
           ))}
@@ -136,7 +137,7 @@ export function RwandaMap({ points }: { points: MapPoint[] }) {
         {current && (
           <div className="mt-auto border-t border-line p-6" aria-live="polite">
             <p className="t-label text-teal">{current.region}</p>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">{current.summary}</p>
+            <p className="mt-3 text-body leading-relaxed text-stone">{current.summary}</p>
             <Link href={`/discover/${current.slug}`} className="btn-ghost-link mt-4 text-kivu">
               Discover {current.name} <span aria-hidden="true">→</span>
             </Link>

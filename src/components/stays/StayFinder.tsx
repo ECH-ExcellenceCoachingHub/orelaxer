@@ -98,7 +98,7 @@ export function StayFinder({
   return (
     <div>
       {/* Filters */}
-      <div className="border border-line bg-[#fffdf9] p-6 sm:p-8" role="search" aria-label="Filter accommodation types">
+      <div className="border border-line bg-card p-6 sm:p-8" role="search" aria-label="Filter accommodation types">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1.6fr_0.9fr]">
           <SelectInput
             id={`${uid}-dest`}
@@ -111,7 +111,7 @@ export function StayFinder({
           <ChipGroup legend="Budget range" name={`${uid}-budget`} options={[ANY, ...budgets]} value={budget} onChange={setBudget} columns="grid-cols-2 sm:grid-cols-4" />
           <Stepper id={`${uid}-guests`} label="Guests" value={guests} min={1} max={40} onChange={setGuests} />
         </div>
-        <p className="mt-6 text-[0.875rem] text-stone" aria-live="polite">
+        <p className="mt-6 text-body-small text-stone" aria-live="polite">
           {results.length === 0
             ? "No stay types match those filters. Try widening them, or just ask us: we often find options beyond these categories."
             : `${results.length} type${results.length === 1 ? "" : "s"} of stay we can arrange${destName ? ` in ${destName}` : ""}${budget !== ANY ? ` · ${budget}` : ""}.`}
@@ -134,8 +134,8 @@ export function StayFinder({
                 <div className="arch-soft relative aspect-[4/5] overflow-hidden bg-sand">{s.image}</div>
                 <h3 className="t-title mt-6">{s.name}</h3>
                 <p className="t-body mt-3 text-stone">{s.summary}</p>
-                <p className="mt-3 text-[0.875rem] leading-relaxed"><span className="font-semibold">Suits:</span> {s.suits}</p>
-                <p className="mt-3 text-[0.8125rem] leading-relaxed text-stone">
+                <p className="mt-3 text-body-small leading-relaxed"><span className="font-semibold">Suits:</span> {s.suits}</p>
+                <p className="mt-3 text-caption leading-relaxed text-stone">
                   {s.budgets.join(" · ")} &nbsp;|&nbsp; {s.destinations.map((d) => d.name).join(", ")}
                 </p>
                 <div className="mt-auto pt-6">
@@ -181,7 +181,7 @@ export function StayFinder({
           <TextInput id={`${uid}-name`} ref={nameRef} label="Your name" autoComplete="name" value={name} onChange={setName} error={shown.name} required />
           <TextArea id={`${uid}-notes`} label="Anything else?" optional rows={4} value={notes} onChange={setNotes} placeholder="Views, accessibility, dietary needs, a celebration…" className="sm:col-span-2" />
           <div className="sm:col-span-2">
-            <p className="mb-5 text-[0.875rem] text-stone">
+            <p className="mb-5 text-body-small text-stone">
               Summary: {guests} guest{guests === 1 ? "" : "s"}
               {destName ? ` · ${destName}` : ""}
               {budget !== ANY ? ` · ${budget}` : ""}. Change these with the filters above.

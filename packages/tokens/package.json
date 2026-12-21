@@ -1,0 +1,11 @@
+{
+  "name": "@orelaxer/tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ORELAXER design tokens: one JSON source generating CSS, Tailwind, TypeScript and Dart.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  }
+}

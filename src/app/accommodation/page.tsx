@@ -56,8 +56,8 @@ export default function AccommodationPage() {
         <ul className="container-x grid gap-10 py-14 md:grid-cols-3 lg:py-16">
           {promises.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 90}>
-              <p className="font-display text-[2rem] leading-none text-tan" aria-hidden="true">0{i + 1}</p>
-              <h2 className="mt-4 text-[1.0625rem] font-semibold">{p.title}</h2>
+              <p className="font-display text-headline leading-none text-tan" aria-hidden="true">0{i + 1}</p>
+              <h2 className="mt-4 text-subtitle font-semibold">{p.title}</h2>
               <p className="t-body mt-2 text-stone">{p.text}</p>
             </Reveal>
           ))}
@@ -82,7 +82,7 @@ export default function AccommodationPage() {
               email={site.contact.email}
             />
           </div>
-          <p className="mt-16 max-w-3xl text-[0.8125rem] leading-relaxed text-stone">
+          <p className="mt-16 max-w-3xl text-caption leading-relaxed text-stone">
             Photographs illustrate the type of setting and stay; they do not represent specific partner properties. Availability and rates are confirmed per request.
           </p>
         </div>
