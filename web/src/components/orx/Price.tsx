@@ -25,9 +25,9 @@ export function Price({
   return (
     <span className={cn("inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5", className)}>
       {estimate && <span className="text-caption text-fg-muted">{estimateLabel}</span>}
-      <span className="text-price font-semibold text-fg tabular-nums">{formatRwf(amount)}</span>
+      <span className="text-price font-semibold whitespace-nowrap text-fg tabular-nums">{formatRwf(amount)}</span>
       {was !== undefined && was > amount && (
-        <s className="text-caption text-fg-muted tabular-nums">
+        <s className="text-caption whitespace-nowrap text-fg-muted tabular-nums">
           <span className="sr-only">Was </span>
           {formatRwf(was)}
         </s>

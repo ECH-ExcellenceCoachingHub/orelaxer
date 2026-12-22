@@ -62,3 +62,6 @@ export const mainNav = [
   { href: "/about", label: t.about },
   { href: "/contact", label: t.contact },
 ] as const;
+
+/** The ORELAXER Mall. Kept beside the main nav rather than in it, so the travel menu stays short. */
+export const shopNav = { href: "/shop", label: getDictionary(defaultLocale).mall.nav.shop } as const;

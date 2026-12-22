@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site, isWhatsAppConfigured } from "@/config/site";
-import { Header } from "@/components/layout/Header";
+import { Suspense } from "react";
+import { Header, HeaderView } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { PrivacyNotice } from "@/components/layout/PrivacyNotice";
@@ -89,10 +90,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={site.locale} className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="min-h-dvh">
-        <Header whatsappHref={generalWhatsApp} />
+        <Suspense fallback={<HeaderView whatsappHref={generalWhatsApp} pathname={null} />}>
+          <Header whatsappHref={generalWhatsApp} />
+        </Suspense>
         <main id="main">{children}</main>
         <Footer />
-        <WhatsAppFloat href={generalWhatsApp} />
+        <Suspense fallback={null}>
+          <WhatsAppFloat href={generalWhatsApp} />
+        </Suspense>
         <PrivacyNotice />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </body>

@@ -4,23 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { mainNav } from "@/config/site";
+import { mainNav, shopNav } from "@/config/site";
 import { Logo, ReflectionBars } from "@/components/ui/Brand";
 import { WhatsAppGlyph } from "@/components/ui/BrandIcon";
 import { cn } from "@/lib/cn";
 
 /** Routes whose top section is light (no photo hero): header starts solid. */
-const LIGHT_ROUTES = ["/plan", "/contact", "/faq", "/privacy", "/terms", "/credits", "/inspiration"];
+const LIGHT_ROUTES = ["/plan", "/contact", "/faq", "/privacy", "/terms", "/credits", "/inspiration", "/shop", "/basket", "/checkout", "/orders", "/sign-in"];
 
 export function Header({ whatsappHref }: { whatsappHref: string | null }) {
-  const pathname = usePathname();
+  return <HeaderView whatsappHref={whatsappHref} pathname={usePathname()} />;
+}
+
+/**
+ * Header without the pathname hook. Routes whose path is only known at request
+ * time (Mall products, orders) render this, solid, as the Suspense fallback.
+ */
+export function HeaderView({ whatsappHref, pathname }: { whatsappHref: string | null; pathname: string | null }) {
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
-  const lightTop = LIGHT_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`));
+  const lightTop = pathname === null || LIGHT_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`));
   const solid = scrolled || lightTop || open;
 
   useEffect(() => {
@@ -56,7 +63,7 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
     };
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
+  const isActive = (href: string) => pathname !== null && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
 
   return (
     <>
@@ -105,6 +112,13 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
+              href="/shop"
+              aria-current={isActive("/shop") ? "page" : undefined}
+              className="hidden h-11 items-center px-3 text-caption font-semibold tracking-[0.02em] opacity-90 hover:opacity-100 sm:inline-flex"
+            >
+              {shopNav.label}
+            </Link>
+            <Link
               href="/plan"
               className={cn(
                 "btn hidden min-h-11 px-5 sm:inline-flex",
@@ -147,7 +161,7 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
           >
             <nav aria-label="Mobile" className="container-x flex-1 py-8">
               <ul className="space-y-1">
-                {mainNav.map((item, i) => (
+                {[...mainNav, shopNav].map((item, i) => (
                   <motion.li
                     key={item.href}
                     initial={reduce ? false : { opacity: 0, y: 16 }}

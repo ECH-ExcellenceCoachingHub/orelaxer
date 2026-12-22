@@ -8,9 +8,13 @@ import { cn } from "@/lib/cn";
 
 /**
  * Floating WhatsApp assistant. Appears after the visitor starts scrolling,
- * never covers the hero, and hides on the planner (which has its own send flow).
+ * never covers the hero, and hides on the planner (which has its own send flow)
+ * and in the Mall.
  * Desktop shows a short label; mobile shows a clean icon.
  */
+/** Mall screens have their own bottom actions (basket, checkout, pay). */
+const MALL_ROUTES = ["/shop", "/basket", "/checkout", "/orders", "/sign-in"];
+
 export function WhatsAppFloat({ href }: { href: string | null }) {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
@@ -22,7 +26,7 @@ export function WhatsAppFloat({ href }: { href: string | null }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  if (pathname === "/plan") return null;
+  if (pathname === "/plan" || MALL_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))) return null;
 
   const inner = (
     <>

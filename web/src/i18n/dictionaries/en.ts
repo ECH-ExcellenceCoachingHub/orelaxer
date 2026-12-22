@@ -3,6 +3,8 @@
  * (destinations, experiences, articles) lives in src/content and will gain
  * per-locale files in the same shape when translations are commissioned.
  */
+import { mallEn } from "./mall-en";
+
 export const en = {
   nav: {
     home: "Home",
@@ -31,6 +33,7 @@ export const en = {
     privacy: "This site uses no tracking cookies. Map tiles load from OpenStreetMap.",
   },
   promise: "Your Journey. Our Responsibility.",
+  mall: mallEn,
 };
 
 /** Every other locale must provide the same keys. */

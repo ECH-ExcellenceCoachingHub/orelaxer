@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Rwf } from "@/lib/money";
 import { cn } from "@/lib/cn";
+import { UiIcon } from "./icons";
 import { Price } from "./Price";
 import { Tag } from "./StatusChip";
 
@@ -39,7 +40,7 @@ export function ProductCard({
   return (
     <article className={cn("relative flex flex-col overflow-hidden rounded-md border border-hairline bg-card", className)}>
       <div className="relative aspect-square bg-white">
-        {product.image && (
+        {product.image ? (
           <Image
             src={product.image.src}
             alt={product.image.alt}
@@ -47,6 +48,11 @@ export function ProductCard({
             sizes="(min-width: 1024px) 240px, (min-width: 600px) 30vw, 50vw"
             className={cn("object-contain p-3", !product.available && "opacity-50")}
           />
+        ) : (
+          // No photo yet: a quiet placeholder rather than an empty square.
+          <span className="absolute inset-0 grid place-items-center bg-page text-fg-muted/40">
+            <UiIcon name="basket" className="size-12" />
+          </span>
         )}
         <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
           {!product.available && <Tag tone="error" icon="cross" label={labels.outOfStock} />}
@@ -61,7 +67,7 @@ export function ProductCard({
           </Link>
         </h3>
         {product.size && <p className="text-caption text-fg-muted">{product.size}</p>}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2">
           <Price amount={product.price} was={product.was} estimate={product.estimate} />
           {action && <div className="relative z-10">{action}</div>}
         </div>
