@@ -5,7 +5,7 @@ The ORELAXER design system for Flutter (3.27 or later), shared by the customer a
 ```yaml
 dependencies:
   orx_ui:
-    path: ../../packages/orx_ui
+    path: ../packages/orx_ui   # from customer_app/ or driver_app/
 ```
 
 ```dart
@@ -13,7 +13,7 @@ MaterialApp(theme: orxTheme(), home: ...);          // phone sizes
 // or, per screen width: Theme(data: orxThemeFor(context), child: ...)
 ```
 
-- **Tokens** (`OrxColors`, `OrxSpace`, `OrxRadius`, `OrxType`, `OrxShadows`, `OrxSize`) and the status enums (`OrderStatus`, `PaymentStatus`, `DeliveryStatus`, `BookingStatus`, `TranslationStatus`) are generated from `packages/tokens`. Run `npm run tokens` from the repo root.
+- **Tokens** (`OrxColors`, `OrxSpace`, `OrxRadius`, `OrxType`, `OrxShadows`, `OrxSize`) and the status enums (`OrderStatus`, `PaymentStatus`, `DeliveryStatus`, `BookingStatus`, `TranslationStatus`) are generated from `packages/tokens`. Run `npm run tokens` at the repo root.
 - **Screens never use colour or font-size literals.** They read `Theme.of(context)`, `OrxStatusColors.of(context)` and `OrxTypography.of(context)`. `npm run check:styles` fails on `Color(0x…)`, `Colors.*` and `fontSize: <number>` outside the generated folder.
 - **Widgets:**
   - `OrxButton`, `OrxPrice`, `OrxQuantityStepper`, `OrxTextField`, `OrxOtpInput`

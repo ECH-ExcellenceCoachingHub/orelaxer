@@ -3,14 +3,15 @@
  * ORELAXER token generator.
  *
  * Source:  packages/tokens/src/orelaxer-tokens.json, packages/tokens/src/statuses.json
- * Outputs: packages/tokens/dist/tokens.css          CSS custom properties (--orx-*)
- *          packages/tokens/dist/tailwind-theme.css  Tailwind v4 @theme mapping onto those properties
- *          packages/tokens/dist/tokens.ts           Typed constants for TS (web, admin, API)
- *          packages/tokens/dist/statuses.ts         Status vocabularies for TS
- *          packages/orx_ui/lib/src/generated/*.g.dart  Flutter equivalents
+ * Outputs are written INTO each project, so no project imports across folders:
+ *   web/src/design-tokens/tokens.css            CSS custom properties (--orx-*)
+ *   web/src/design-tokens/tailwind-theme.css    Tailwind v4 @theme mapping onto those properties
+ *   web/src/design-tokens/tokens.ts             Typed constants (metadata, map markers)
+ *   web/src/design-tokens/statuses.ts           Status vocabularies
+ *   packages/orx_ui/lib/src/generated/*.g.dart  Flutter equivalents (customer_app, driver_app)
  *
- *   node packages/tokens/build.mjs           write outputs
- *   node packages/tokens/build.mjs --check   exit 1 if any output is out of date
+ *   npm run tokens          (repo root) write outputs
+ *   npm run tokens:check    exit 1 if any output is out of date
  *
  * Generated files are committed so builds never depend on running this first.
  */
@@ -373,11 +374,12 @@ export function generate() {
   const statuses = JSON.parse(readFileSync(join(here, "src", "statuses.json"), "utf8"));
   const m = loadModel(tokens, statuses);
   const dartDir = join(root, "packages", "orx_ui", "lib", "src", "generated");
+  const webDir = join(root, "web", "src", "design-tokens");
   return {
-    [join(here, "dist", "tokens.css")]: cssTokens(m),
-    [join(here, "dist", "tailwind-theme.css")]: tailwindTheme(m),
-    [join(here, "dist", "tokens.ts")]: tsTokens(m),
-    [join(here, "dist", "statuses.ts")]: tsStatuses(m),
+    [join(webDir, "tokens.css")]: cssTokens(m),
+    [join(webDir, "tailwind-theme.css")]: tailwindTheme(m),
+    [join(webDir, "tokens.ts")]: tsTokens(m),
+    [join(webDir, "statuses.ts")]: tsStatuses(m),
     [join(dartDir, "orx_tokens.g.dart")]: dartTokens(m),
     [join(dartDir, "orx_statuses.g.dart")]: dartStatuses(m),
   };

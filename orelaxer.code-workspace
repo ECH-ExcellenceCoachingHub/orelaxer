@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{ "name": "orelaxer", "path": "." }
+	],
+	"settings": {
+		"files.exclude": {
+			"**/.dart_tool": true,
+			"**/build": true,
+			"**/.gradle": true,
+			"**/*.iml": true,
+			"**/.next": true,
+			"**/*.tsbuildinfo": true
+		}
+	}
+}

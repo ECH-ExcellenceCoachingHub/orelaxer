@@ -4,19 +4,24 @@ One source of truth for ORELAXER colours, type, spacing, radius, shadows, sizes 
 
 | Source (edit these) | What it holds |
 |---|---|
-| `src/orelaxer-tokens.json` | Design tokens. Copied from `public/orelaxer-design/12-developer-handoff/orelaxer-tokens.json` (21 Dec 2026), with the desktop type sizes from each style's usage note added as `fontSizeDesktop`. |
+| `src/orelaxer-tokens.json` | Design tokens. Copied from `design/handoff/12-developer-handoff/orelaxer-tokens.json` (21 Dec 2026), with the desktop type sizes from each style's usage note added as `fontSizeDesktop`. |
 | `src/statuses.json` | Order, payment, delivery, booking and translation statuses, each with a label, tone and icon. These stay **separate fields** everywhere. |
 
-| Generated (do not edit) | Used by |
+| Generated (do not edit), written into each project | Used by |
 |---|---|
-| `dist/tokens.css` | `--orx-*` custom properties (website, admin, supplier portal) |
-| `dist/tailwind-theme.css` | Tailwind v4 utilities (`bg-action`, `text-body`, `rounded-sm`, `shadow-elevation-1`, `min-h-touch`). Tailwind's default palette and font-size scale are switched off. |
-| `dist/tokens.ts`, `dist/statuses.ts` | TypeScript (`import { tokens } from "@orelaxer/tokens/tokens"`) |
-| `../orx_ui/lib/src/generated/*.g.dart` | Flutter apps through `package:orx_ui` |
+| `web/src/design-tokens/tokens.css` | `--orx-*` custom properties (website, admin, supplier portal) |
+| `web/src/design-tokens/tailwind-theme.css` | Tailwind v4 utilities (`bg-action`, `text-body`, `rounded-sm`, `shadow-elevation-1`, `min-h-touch`). Tailwind's default palette and font-size scale are switched off. |
+| `web/src/design-tokens/tokens.ts`, `statuses.ts` | TypeScript (`import { tokens } from "@/design-tokens/tokens"`) |
+| `packages/orx_ui/lib/src/generated/*.g.dart` | `customer_app` and `driver_app` through `package:orx_ui` |
+
+Outputs are written into each project so no project imports files from outside its own folder (Next.js/Turbopack does not resolve files outside the app root).
 
 ```bash
+# from the repo root
 npm run tokens          # regenerate after editing a source file
-npm run tokens:check    # fails if generated files are stale (part of npm run check and the test suite)
+npm run tokens:check    # fails if generated files are stale
+npm run check:styles    # no hard-coded colours or font sizes in web/ and the Flutter code
+npm run test:tokens     # generator and checker tests (node:test, no dependencies)
 ```
 
 ## Decisions recorded here
