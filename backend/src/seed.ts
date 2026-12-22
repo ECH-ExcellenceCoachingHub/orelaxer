@@ -108,9 +108,20 @@ const products: {
 ];
 
 const zones = [
-  { name: 'Kigali: Gasabo', feeRwf: 1500, sortOrder: 1 },
-  { name: 'Kigali: Kicukiro', feeRwf: 1500, sortOrder: 2 },
-  { name: 'Kigali: Nyarugenge', feeRwf: 1500, sortOrder: 3 },
+  // Delivery days are ISO weekdays: 1 = Monday ... 7 = Sunday.
+  { name: 'Kigali: Gasabo', feeRwf: 1500, sortOrder: 1, deliveryDays: [2, 5] },
+  {
+    name: 'Kigali: Kicukiro',
+    feeRwf: 1500,
+    sortOrder: 2,
+    deliveryDays: [3, 6],
+  },
+  {
+    name: 'Kigali: Nyarugenge',
+    feeRwf: 1500,
+    sortOrder: 3,
+    deliveryDays: [2, 4, 6],
+  },
 ];
 
 async function main() {
@@ -145,6 +156,11 @@ async function main() {
       where: { name: z.name },
       create: z,
       update: {},
+    });
+    // Zones seeded before phase 3 have no days yet; never overwrite an admin's.
+    await prisma.deliveryZone.updateMany({
+      where: { name: z.name, deliveryDays: { isEmpty: true } },
+      data: { deliveryDays: z.deliveryDays },
     });
   }
 

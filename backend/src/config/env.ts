@@ -47,6 +47,13 @@ export const envSchema = z
     /** A payment still unconfirmed after this long is marked expired. */
     PAYMENT_PENDING_MINUTES: z.coerce.number().int().positive().default(15),
 
+    /**
+     * How often the repeating-basket job runs (orders at the edit deadline,
+     * reminders, ends of pauses). 0 turns it off; trigger it with
+     * POST /v1/admin/recurring/run instead.
+     */
+    RECURRING_RUN_SECONDS: z.coerce.number().int().nonnegative().default(60),
+
     /** Serve the API description at /docs. On by default outside production. */
     API_DOCS: z
       .enum(['on', 'off'])

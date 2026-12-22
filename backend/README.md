@@ -35,6 +35,8 @@ prisma/schema.prisma   database schema; status enums match packages/tokens/src/s
 src/config/            environment validation (the app refuses to start with bad config)
 src/auth/              SMS sign-in codes, access and refresh tokens, guards
 src/users/             /v1/me
+src/settings/          admin settings (deadlines, feature switches, contacts)
+src/recurring/         repeating baskets, their schedule rules and the deadline job
 src/health/            /health (process up) and /health/ready (database answers)
 src/generated/         Prisma client (generated, not committed)
 test/                  end-to-end tests against a real database
@@ -81,6 +83,49 @@ Nothing is deleted from the catalogue. Switching `active` off hides a record, an
 **Payments in development:** `PAYMENT_PROVIDER=fake` approves every payment, except when the payer number ends in 0, which is declined. For real payments, set `PAYMENT_PROVIDER=itecpay` and the ITEC Pay keys (see `.env.example`). Only mobile money is supported for now; card payments aren't yet.
 
 **Sample data:** `npm run db:seed` adds placeholder categories, products and delivery zones. `ADMIN_PHONE=07… npm run db:seed` also makes that number an admin. It refuses to run in production.
+
+## Settings and repeating baskets
+
+Admins control these settings, and nothing in the code fixes them:
+
+| Setting | Where it's set | Default |
+|---|---|---|
+| Delivery fee and delivery days, per zone (ISO weekdays, 1 = Monday) | `/v1/admin/delivery-zones` | set when the zone is created |
+| Edit deadline: hours before a delivery day starts (Kigali time) | `PATCH /v1/admin/settings {recurringCutoffHours}` | 48 |
+| Review reminder by SMS, in hours before the deadline (0 = none) | `reminderHours` | 24 |
+| Whether customers can start new repeating baskets | `weeklyBasketsEnabled` | on |
+| Support phone, WhatsApp and email | `supportPhone`, `supportWhatsapp`, `supportEmail` | empty |
+
+Anyone can read the customer-facing part with `GET /v1/settings`.
+
+| Who | Routes |
+|---|---|
+| Customer | `GET/POST /v1/recurring-baskets`, `GET/PATCH /v1/recurring-baskets/:id` |
+| Customer | `POST /v1/recurring-baskets/:id/pause {until}`, `/resume`, `/cancel {reason?}` |
+| Customer | `PUT /v1/recurring-deliveries/:id/items {items}` (this delivery only), `POST /v1/recurring-deliveries/:id/skip` |
+| Admin | `GET /v1/admin/recurring-baskets?status=`, `POST /v1/admin/recurring/run`, `GET/PATCH /v1/admin/settings` |
+
+How a repeating basket works:
+
+1. **Planning:** the customer picks items, a frequency (weekly, every 2 weeks or every 4 weeks), a zone and one of that zone's delivery days. The first delivery is the next such day whose edit deadline hasn't passed.
+2. **Before the deadline:** the upcoming delivery shows an estimate at today's prices. The customer can:
+   - change the basket, which also updates the upcoming delivery;
+   - change the upcoming delivery's items only;
+   - skip it;
+   - pause until a date;
+   - cancel.
+   A basket never has more than one upcoming delivery; the database enforces this.
+3. **At the deadline:** the job turns the delivery into an ordinary unpaid order at that moment's prices. The order's delivery status is "Scheduled" and it carries the delivery date.
+   - Items that can't be bought that day are left out and listed.
+   - If the zone no longer delivers that day, or nothing is available, the delivery is recorded as missed and no order is made.
+   - Either way, the customer gets a text, and the next delivery is planned in the same rhythm.
+4. **Paying:** the customer pays that order like any other. Nothing is charged automatically, and no payment authority is stored.
+
+The job runs every `RECURRING_RUN_SECONDS` (default 60). Admins can also trigger it with `POST /v1/admin/recurring/run`. It is safe to run on several servers at once, because each delivery is locked while it is handled. A deadline is fixed when the delivery is planned, so changing the setting later never moves a promise already shown to a customer.
+
+Not yet built:
+- Delivery time windows, holidays, and SMS or push reminders in French and Kinyarwanda.
+- Price-change confirmation after procurement (WB-015). That needs supplier pricing, which comes in phase 6.
 
 ## Rules
 

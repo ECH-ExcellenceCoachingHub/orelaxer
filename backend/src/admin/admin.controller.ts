@@ -48,6 +48,7 @@ const ZONE = {
   id: true,
   name: true,
   feeRwf: true,
+  deliveryDays: true,
   sortOrder: true,
   active: true,
 } as const;
@@ -210,7 +211,7 @@ export class AdminController {
   @ApiOkResponse({ type: AdminZoneDto })
   createZone(@Body() dto: CreateZoneDto): Promise<AdminZoneDto> {
     return this.prisma.deliveryZone
-      .create({ data: dto, select: ZONE })
+      .create({ data: withSortedDays(dto), select: ZONE })
       .catch((e: unknown) =>
         rethrowAsHttp(e, { unique: 'A zone with that name already exists.' }),
       );
@@ -225,7 +226,7 @@ export class AdminController {
     return this.update('delivery zone', () =>
       this.prisma.deliveryZone.update({
         where: { id },
-        data: dto,
+        data: withSortedDays(dto),
         select: ZONE,
       }),
     );
@@ -270,4 +271,10 @@ function optionalPhone(input: string | undefined): string | undefined {
   const phone = normalizeRwandaPhone(input);
   if (!phone) throw new BadRequestException('Enter a Rwandan mobile number.');
   return phone;
+}
+
+function withSortedDays<T extends { deliveryDays?: number[] }>(dto: T): T {
+  return dto.deliveryDays
+    ? { ...dto, deliveryDays: [...dto.deliveryDays].sort((a, b) => a - b) }
+    : dto;
 }

@@ -1256,6 +1256,518 @@
           "admin"
         ]
       }
+    },
+    "/v1/settings": {
+      "get": {
+        "operationId": "SettingsController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSettingsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/v1/admin/settings": {
+      "get": {
+        "operationId": "SettingsController_adminGet",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSettingsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "settings"
+        ]
+      },
+      "patch": {
+        "operationId": "SettingsController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSettingsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/v1/recurring-baskets": {
+      "get": {
+        "operationId": "RecurringController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecurringBasketDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      },
+      "post": {
+        "operationId": "RecurringController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRecurringBasketDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/recurring-baskets/{id}": {
+      "get": {
+        "operationId": "RecurringController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      },
+      "patch": {
+        "operationId": "RecurringController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRecurringBasketDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/recurring-baskets/{id}/pause": {
+      "post": {
+        "operationId": "RecurringController_pause",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PauseRecurringBasketDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/recurring-baskets/{id}/resume": {
+      "post": {
+        "operationId": "RecurringController_resume",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/recurring-baskets/{id}/cancel": {
+      "post": {
+        "operationId": "RecurringController_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelRecurringBasketDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/recurring-deliveries/{id}/items": {
+      "put": {
+        "operationId": "RecurringController_setItems",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryItemsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/recurring-deliveries/{id}/skip": {
+      "post": {
+        "operationId": "RecurringController_skip",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringBasketDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recurring"
+        ]
+      }
+    },
+    "/v1/admin/recurring-baskets": {
+      "get": {
+        "operationId": "AdminRecurringController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/RecurringStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminRecurringBasketDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/recurring/run": {
+      "post": {
+        "operationId": "AdminRecurringController_run",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecurringRunResultDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
     }
   },
   "info": {
@@ -1604,12 +2116,24 @@
             "type": "number",
             "description": "Whole RWF.",
             "example": 1500
+          },
+          "deliveryDays": {
+            "description": "ISO weekdays served: 1 = Monday ... 7 = Sunday.",
+            "example": [
+              2,
+              5
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
           }
         },
         "required": [
           "id",
           "name",
-          "feeRwf"
+          "feeRwf",
+          "deliveryDays"
         ]
       },
       "BasketLineDto": {
@@ -1905,6 +2429,12 @@
             "type": "string",
             "nullable": true
           },
+          "deliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-25",
+            "description": "Planned delivery day (Kigali), set for repeating baskets."
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -1935,6 +2465,7 @@
           "address",
           "contactPhone",
           "note",
+          "deliveryDate",
           "createdAt",
           "lines",
           "payments"
@@ -2269,6 +2800,12 @@
           "feeRwf": {
             "type": "number"
           },
+          "deliveryDays": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "sortOrder": {
             "type": "number"
           },
@@ -2280,6 +2817,7 @@
           "id",
           "name",
           "feeRwf",
+          "deliveryDays",
           "sortOrder",
           "active"
         ]
@@ -2295,6 +2833,17 @@
             "type": "number",
             "description": "Whole RWF.",
             "example": 1500
+          },
+          "deliveryDays": {
+            "description": "ISO weekdays served: 1 = Monday ... 7 = Sunday.",
+            "example": [
+              2,
+              5
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
           },
           "sortOrder": {
             "type": "number"
@@ -2320,6 +2869,17 @@
             "description": "Whole RWF.",
             "example": 1500
           },
+          "deliveryDays": {
+            "description": "ISO weekdays served: 1 = Monday ... 7 = Sunday.",
+            "example": [
+              2,
+              5
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "sortOrder": {
             "type": "number"
           },
@@ -2327,6 +2887,729 @@
             "type": "boolean"
           }
         }
+      },
+      "PublicSettingsDto": {
+        "type": "object",
+        "properties": {
+          "weeklyBasketsEnabled": {
+            "type": "boolean"
+          },
+          "recurringCutoffHours": {
+            "type": "number",
+            "description": "Hours before a delivery day starts (Kigali time) when its items lock and its order is created."
+          },
+          "supportPhone": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportWhatsapp": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportEmail": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "weeklyBasketsEnabled",
+          "recurringCutoffHours",
+          "supportPhone",
+          "supportWhatsapp",
+          "supportEmail"
+        ]
+      },
+      "AdminSettingsDto": {
+        "type": "object",
+        "properties": {
+          "weeklyBasketsEnabled": {
+            "type": "boolean"
+          },
+          "recurringCutoffHours": {
+            "type": "number",
+            "description": "Hours before a delivery day starts (Kigali time) when its items lock and its order is created."
+          },
+          "supportPhone": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportWhatsapp": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "reminderHours": {
+            "type": "number",
+            "description": "Hours before the edit deadline that the review reminder SMS goes. 0 sends none."
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "weeklyBasketsEnabled",
+          "recurringCutoffHours",
+          "supportPhone",
+          "supportWhatsapp",
+          "supportEmail",
+          "reminderHours",
+          "updatedAt"
+        ]
+      },
+      "UpdateSettingsDto": {
+        "type": "object",
+        "properties": {
+          "weeklyBasketsEnabled": {
+            "type": "boolean"
+          },
+          "recurringCutoffHours": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 336
+          },
+          "reminderHours": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 168
+          },
+          "supportPhone": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportWhatsapp": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportEmail": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "RecurringFrequency": {
+        "type": "string",
+        "enum": [
+          "weekly",
+          "fortnightly",
+          "four_weekly"
+        ]
+      },
+      "RecurringZoneDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "feeRwf": {
+            "type": "number"
+          },
+          "deliveryDays": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "feeRwf",
+          "deliveryDays"
+        ]
+      },
+      "RecurringStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "paused",
+          "cancelled"
+        ]
+      },
+      "RecurringLineDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "priceRwf": {
+            "type": "number",
+            "description": "Today’s price. Fixed when the order is created."
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "available": {
+            "type": "boolean",
+            "description": "False when it can’t be bought today."
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "lineTotalRwf": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "productId",
+          "slug",
+          "name",
+          "unit",
+          "priceRwf",
+          "imageUrl",
+          "available",
+          "quantity",
+          "lineTotalRwf"
+        ]
+      },
+      "RecurringDeliveryStatus": {
+        "type": "string",
+        "enum": [
+          "upcoming",
+          "skipped",
+          "ordered",
+          "missed"
+        ]
+      },
+      "RecurringEstimateDto": {
+        "type": "object",
+        "properties": {
+          "subtotalRwf": {
+            "type": "number",
+            "description": "Available items only, at today’s prices."
+          },
+          "deliveryFeeRwf": {
+            "type": "number"
+          },
+          "totalRwf": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "subtotalRwf",
+          "deliveryFeeRwf",
+          "totalRwf"
+        ]
+      },
+      "RecurringOrderSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string",
+            "example": "ORX-000123"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "paymentStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "deliveryStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryStatus"
+              }
+            ]
+          },
+          "totalRwf": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "status",
+          "paymentStatus",
+          "deliveryStatus",
+          "totalRwf"
+        ]
+      },
+      "RecurringDeliveryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "deliveryDate": {
+            "type": "string",
+            "example": "2026-12-25"
+          },
+          "cutoffAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Edit deadline."
+          },
+          "editable": {
+            "type": "boolean",
+            "description": "Upcoming and before its deadline."
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringDeliveryStatus"
+              }
+            ]
+          },
+          "customised": {
+            "type": "boolean",
+            "description": "Items changed for this delivery only."
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why it was skipped or missed: customer, paused, cancelled, zone_unavailable, nothing_available."
+          },
+          "leftOut": {
+            "description": "Items left out of the order because they were unavailable.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringLineDto"
+            }
+          },
+          "estimate": {
+            "$ref": "#/components/schemas/RecurringEstimateDto"
+          },
+          "order": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringOrderSummaryDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "deliveryDate",
+          "cutoffAt",
+          "editable",
+          "status",
+          "customised",
+          "reason",
+          "leftOut",
+          "items",
+          "estimate",
+          "order"
+        ]
+      },
+      "RecurringBasketDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "frequency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringFrequency"
+              }
+            ]
+          },
+          "deliveryDay": {
+            "type": "number"
+          },
+          "zone": {
+            "$ref": "#/components/schemas/RecurringZoneDto"
+          },
+          "address": {
+            "type": "string"
+          },
+          "contactPhone": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringStatus"
+              }
+            ]
+          },
+          "pausedUntil": {
+            "type": "string",
+            "nullable": true,
+            "example": "2027-01-15"
+          },
+          "cancelledAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringLineDto"
+            }
+          },
+          "next": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringDeliveryDto"
+              }
+            ]
+          },
+          "past": {
+            "description": "Most recent past deliveries, newest first.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringDeliveryDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "frequency",
+          "deliveryDay",
+          "zone",
+          "address",
+          "contactPhone",
+          "note",
+          "status",
+          "pausedUntil",
+          "cancelledAt",
+          "createdAt",
+          "items",
+          "next",
+          "past"
+        ]
+      },
+      "RecurringItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "CreateRecurringBasketDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Family weekly"
+          },
+          "frequency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringFrequency"
+              }
+            ]
+          },
+          "deliveryDay": {
+            "type": "number",
+            "description": "ISO weekday 1 (Monday) ... 7 (Sunday). Must be one of the zone’s delivery days.",
+            "example": 5
+          },
+          "zoneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "address": {
+            "type": "string",
+            "example": "KG 11 Ave, house 24, Kimihurura"
+          },
+          "contactPhone": {
+            "type": "string",
+            "description": "Phone for the driver. Defaults to the account phone."
+          },
+          "note": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringItemDto"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "frequency",
+          "deliveryDay",
+          "zoneId",
+          "address",
+          "items"
+        ]
+      },
+      "UpdateRecurringBasketDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Family weekly"
+          },
+          "frequency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringFrequency"
+              }
+            ]
+          },
+          "deliveryDay": {
+            "type": "number",
+            "description": "ISO weekday 1 (Monday) ... 7 (Sunday). Must be one of the zone’s delivery days.",
+            "example": 5
+          },
+          "zoneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "address": {
+            "type": "string",
+            "example": "KG 11 Ave, house 24, Kimihurura"
+          },
+          "contactPhone": {
+            "type": "string",
+            "description": "Phone for the driver. Defaults to the account phone."
+          },
+          "note": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringItemDto"
+            }
+          }
+        }
+      },
+      "PauseRecurringBasketDto": {
+        "type": "object",
+        "properties": {
+          "until": {
+            "type": "string",
+            "example": "2027-01-15",
+            "description": "No delivery is planned before this date (Kigali)."
+          }
+        },
+        "required": [
+          "until"
+        ]
+      },
+      "CancelRecurringBasketDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "example": "Moving house"
+          }
+        }
+      },
+      "DeliveryItemsDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringItemDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "RecurringCustomerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "phone"
+        ]
+      },
+      "AdminRecurringBasketDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "frequency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringFrequency"
+              }
+            ]
+          },
+          "deliveryDay": {
+            "type": "number"
+          },
+          "zone": {
+            "$ref": "#/components/schemas/RecurringZoneDto"
+          },
+          "address": {
+            "type": "string"
+          },
+          "contactPhone": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringStatus"
+              }
+            ]
+          },
+          "pausedUntil": {
+            "type": "string",
+            "nullable": true,
+            "example": "2027-01-15"
+          },
+          "cancelledAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringLineDto"
+            }
+          },
+          "next": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecurringDeliveryDto"
+              }
+            ]
+          },
+          "past": {
+            "description": "Most recent past deliveries, newest first.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecurringDeliveryDto"
+            }
+          },
+          "customer": {
+            "$ref": "#/components/schemas/RecurringCustomerDto"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "frequency",
+          "deliveryDay",
+          "zone",
+          "address",
+          "contactPhone",
+          "note",
+          "status",
+          "pausedUntil",
+          "cancelledAt",
+          "createdAt",
+          "items",
+          "next",
+          "past",
+          "customer"
+        ]
+      },
+      "RecurringRunResultDto": {
+        "type": "object",
+        "properties": {
+          "ordered": {
+            "type": "number"
+          },
+          "skipped": {
+            "type": "number"
+          },
+          "missed": {
+            "type": "number"
+          },
+          "reminded": {
+            "type": "number"
+          },
+          "resumed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "ordered",
+          "skipped",
+          "missed",
+          "reminded",
+          "resumed"
+        ]
       }
     }
   }

@@ -134,7 +134,7 @@ describe.skipIf(noTestDb)('mall (e2e)', () => {
     await t.http().get('/v1/products/avocado').expect(200);
     const zones = await t.http().get('/v1/delivery-zones').expect(200);
     expect(zones.body).toEqual([
-      { id: zoneId, name: 'Kigali: Gasabo', feeRwf: 1500 },
+      { id: zoneId, name: 'Kigali: Gasabo', feeRwf: 1500, deliveryDays: [] },
     ]);
   });
 

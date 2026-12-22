@@ -7,6 +7,7 @@ export const TEST_ENV = {
   JWT_ACCESS_SECRET: 'test-access-secret-at-least-32-characters!!',
   OTP_PEPPER: 'test-otp-pepper-at-least-32-characters-long!!',
   OTP_RESEND_SECONDS: '0',
+  RECURRING_RUN_SECONDS: '0',
 } as const;
 
 /** A real AppConfig shape backed by validated test values. */

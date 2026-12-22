@@ -57,6 +57,23 @@ export const BOOKING_STATUSES = [
 ] as const satisfies readonly StatusMeta[];
 export type BookingStatus = (typeof BOOKING_STATUSES)[number]["id"];
 
+/** A customer's repeating basket (weekly, every 2 weeks or every 4 weeks). Each delivery it creates has its own status, and each order its own order, payment and delivery status. */
+export const RECURRING_STATUSES = [
+  {"id":"active","label":"Active","tone":"recurring","icon":"repeat"},
+  {"id":"paused","label":"Paused","tone":"neutral","icon":"clock"},
+  {"id":"cancelled","label":"Cancelled","tone":"neutral","icon":"cross"},
+] as const satisfies readonly StatusMeta[];
+export type RecurringStatus = (typeof RECURRING_STATUSES)[number]["id"];
+
+/** One planned delivery of a repeating basket, up to the moment its order is created at the edit deadline. */
+export const RECURRING_DELIVERY_STATUSES = [
+  {"id":"upcoming","label":"Upcoming","tone":"info","icon":"clock"},
+  {"id":"skipped","label":"Skipped","tone":"neutral","icon":"dot"},
+  {"id":"ordered","label":"Order created","tone":"success","icon":"check"},
+  {"id":"missed","label":"Not delivered","tone":"error","icon":"alert"},
+] as const satisfies readonly StatusMeta[];
+export type RecurringDeliveryStatus = (typeof RECURRING_DELIVERY_STATUSES)[number]["id"];
+
 /** Review state of a French or Kinyarwanda string. Only approved text ships; otherwise English is shown. */
 export const TRANSLATION_STATUSES = [
   {"id":"draft","label":"Draft","tone":"neutral","icon":"edit"},
@@ -71,6 +88,8 @@ export const STATUS_KINDS = {
   payment: PAYMENT_STATUSES,
   delivery: DELIVERY_STATUSES,
   booking: BOOKING_STATUSES,
+  recurring: RECURRING_STATUSES,
+  recurringDelivery: RECURRING_DELIVERY_STATUSES,
   translation: TRANSLATION_STATUSES,
 } as const;
 export type StatusKind = keyof typeof STATUS_KINDS;

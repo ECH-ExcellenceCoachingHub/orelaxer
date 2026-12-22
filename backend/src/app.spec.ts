@@ -78,6 +78,9 @@ describe('app wiring', () => {
       '/v1/admin/orders',
       '/v1/admin/products',
       '/v1/admin/products/{id}',
+      '/v1/admin/recurring-baskets',
+      '/v1/admin/recurring/run',
+      '/v1/admin/settings',
       '/v1/admin/suppliers',
       '/v1/admin/suppliers/{id}',
       '/v1/auth/logout',
@@ -98,6 +101,14 @@ describe('app wiring', () => {
       '/v1/payments/{id}/refresh',
       '/v1/products',
       '/v1/products/{slug}',
+      '/v1/recurring-baskets',
+      '/v1/recurring-baskets/{id}',
+      '/v1/recurring-baskets/{id}/cancel',
+      '/v1/recurring-baskets/{id}/pause',
+      '/v1/recurring-baskets/{id}/resume',
+      '/v1/recurring-deliveries/{id}/items',
+      '/v1/recurring-deliveries/{id}/skip',
+      '/v1/settings',
     ]);
   });
 
@@ -105,5 +116,7 @@ describe('app wiring', () => {
     await http().get('/v1/admin/orders').expect(401);
     await http().get('/v1/basket').expect(401);
     await http().post('/v1/checkout').send({}).expect(401);
+    await http().get('/v1/recurring-baskets').expect(401);
+    await http().post('/v1/admin/recurring/run').expect(401);
   });
 });

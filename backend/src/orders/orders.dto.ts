@@ -7,6 +7,7 @@ import {
   PaymentMethod,
   PaymentStatus,
 } from '../generated/prisma/enums.js';
+import { toDateString } from '../recurring/schedule.js';
 
 export function formatOrderNumber(n: number): string {
   return `ORX-${String(n).padStart(6, '0')}`;
@@ -89,6 +90,13 @@ export class OrderDto {
   @ApiProperty() address!: string;
   @ApiProperty() contactPhone!: string;
   @ApiProperty({ type: String, nullable: true }) note!: string | null;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: '2026-12-25',
+    description: 'Planned delivery day (Kigali), set for repeating baskets.',
+  })
+  deliveryDate!: string | null;
   @ApiProperty() createdAt!: Date;
   @ApiProperty({ type: [OrderLineDto] }) lines!: OrderLineDto[];
   @ApiProperty({ type: [PaymentDto] }) payments!: PaymentDto[];
@@ -131,6 +139,7 @@ export function toOrderDto(o: OrderWithDetails): OrderDto {
     address: o.address,
     contactPhone: o.contactPhone,
     note: o.note,
+    deliveryDate: o.deliveryDate ? toDateString(o.deliveryDate) : null,
     createdAt: o.createdAt,
     lines: o.lines.map((l) => ({
       productId: l.productId,

@@ -23,6 +23,8 @@ export type TestApp = {
   http: () => ReturnType<typeof request>;
   /** The last 6-digit code "sent" by SMS. */
   lastCode: () => string;
+  /** Every text "sent" so far, oldest first. */
+  texts: () => { to: string; message: string }[];
   signIn: (phone: string) => Promise<Session>;
   /** Signs in and gives the account the admin role. */
   signInAdmin: (phone: string) => Promise<Session>;
@@ -31,11 +33,13 @@ export type TestApp = {
 /** Boots the app against the test database, emptied first. */
 export async function createTestApp(): Promise<TestApp> {
   const sent: string[] = [];
+  const outbox: { to: string; message: string }[] = [];
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(SMS_SENDER)
     .useValue({
-      send: (_to: string, message: string) => {
+      send: (to: string, message: string) => {
         sent.push(message);
+        outbox.push({ to, message });
         return Promise.resolve();
       },
     })
@@ -49,9 +53,23 @@ export async function createTestApp(): Promise<TestApp> {
 
   const prisma = app.get(PrismaService);
   await prisma.$executeRawUnsafe(`
-    TRUNCATE TABLE payments, order_lines, orders, basket_items, products,
-      categories, suppliers, delivery_zones, refresh_tokens, otp_challenges, users
+    TRUNCATE TABLE recurring_delivery_items, recurring_deliveries,
+      recurring_basket_items, recurring_baskets, payments, order_lines, orders,
+      basket_items, products, categories, suppliers, delivery_zones,
+      refresh_tokens, otp_challenges, users
     CASCADE`);
+  await prisma.appSettings.upsert({
+    where: { id: 1 },
+    create: { id: 1 },
+    update: {
+      weeklyBasketsEnabled: true,
+      recurringCutoffHours: 48,
+      reminderHours: 24,
+      supportPhone: null,
+      supportWhatsapp: null,
+      supportEmail: null,
+    },
+  });
 
   const http = () => request(app.getHttpServer());
   const lastCode = () => /\b(\d{6})\b/.exec(sent.at(-1) ?? '')?.[1] ?? '';
@@ -71,7 +89,8 @@ export async function createTestApp(): Promise<TestApp> {
     return signIn(phone); // new token carries the admin role
   };
 
-  return { app, prisma, http, lastCode, signIn, signInAdmin };
+  const texts = () => [...outbox];
+  return { app, prisma, http, lastCode, texts, signIn, signInAdmin };
 }
 
 export function bearer(s: Session) {

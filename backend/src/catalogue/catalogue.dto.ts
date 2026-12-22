@@ -70,8 +70,19 @@ export class DeliveryZoneDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ example: 'Kigali: Gasabo' }) name!: string;
   @ApiProperty({ description: 'Whole RWF.', example: 1500 }) feeRwf!: number;
+  @ApiProperty({
+    type: [Number],
+    description: 'ISO weekdays served: 1 = Monday ... 7 = Sunday.',
+    example: [2, 5],
+  })
+  deliveryDays!: number[];
 }
 
 export function toZoneDto(z: DeliveryZone): DeliveryZoneDto {
-  return { id: z.id, name: z.name, feeRwf: z.feeRwf };
+  return {
+    id: z.id,
+    name: z.name,
+    feeRwf: z.feeRwf,
+    deliveryDays: [...z.deliveryDays].sort((a, b) => a - b),
+  };
 }

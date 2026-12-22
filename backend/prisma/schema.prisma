@@ -63,6 +63,21 @@ enum BookingStatus {
   cancelled
 }
 
+/// A customer's repeating basket. Separate from order, payment and delivery status.
+enum RecurringStatus {
+  active
+  paused
+  cancelled
+}
+
+/// One planned delivery of a repeating basket, until its order is created.
+enum RecurringDeliveryStatus {
+  upcoming
+  skipped
+  ordered
+  missed
+}
+
 enum TranslationStatus {
   draft
   machine_suggested
@@ -100,9 +115,10 @@ model User {
   /// Set when the customer finishes sign-up (name given).
   onboardedAt       DateTime? @map("onboarded_at")
 
-  refreshTokens RefreshToken[]
-  basketItems   BasketItem[]
-  orders        Order[]
+  refreshTokens    RefreshToken[]
+  basketItems      BasketItem[]
+  orders           Order[]
+  recurringBaskets RecurringBasket[]
 
   @@map("users")
 }
@@ -189,32 +205,55 @@ model Product {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  category    Category     @relation(fields: [categoryId], references: [id])
-  supplier    Supplier     @relation(fields: [supplierId], references: [id])
-  basketItems BasketItem[]
-  orderLines  OrderLine[]
+  category               Category                @relation(fields: [categoryId], references: [id])
+  supplier               Supplier                @relation(fields: [supplierId], references: [id])
+  basketItems            BasketItem[]
+  orderLines             OrderLine[]
+  recurringBasketItems   RecurringBasketItem[]
+  recurringDeliveryItems RecurringDeliveryItem[]
 
   @@index([categoryId, active])
   @@map("products")
 }
 
 // ---------------------------------------------------------------------------
-// Delivery settings (set by admin, never hard-coded). Days, windows and
-// cut-offs arrive with weekly baskets in phase 3.
+// Delivery settings and platform settings (set by admin, never hard-coded)
 // ---------------------------------------------------------------------------
 
 model DeliveryZone {
-  id        String   @id @default(uuid()) @db.Uuid
-  name      String   @unique
-  feeRwf    Int      @map("fee_rwf")
-  active    Boolean  @default(true)
-  sortOrder Int      @default(0) @map("sort_order")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @unique
+  feeRwf       Int      @map("fee_rwf")
+  /// ISO weekdays this zone is served on: 1 = Monday ... 7 = Sunday.
+  deliveryDays Int[]    @default([]) @map("delivery_days")
+  active       Boolean  @default(true)
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
 
-  orders Order[]
+  orders           Order[]
+  recurringBaskets RecurringBasket[]
 
   @@map("delivery_zones")
+}
+
+/// Platform settings (ADM-053). Exactly one row, id 1; a CHECK keeps it that way.
+model AppSettings {
+  id                   Int      @id @default(1)
+  /// Customers can start new repeating baskets. Existing ones keep running when off.
+  weeklyBasketsEnabled Boolean  @default(true) @map("weekly_baskets_enabled")
+  /// Edit deadline: this many hours before the delivery day starts (Kigali
+  /// time), a delivery's items lock and its order is created.
+  recurringCutoffHours Int      @default(48) @map("recurring_cutoff_hours")
+  /// The SMS reminder to review a delivery goes this many hours before its
+  /// edit deadline. 0 sends none.
+  reminderHours        Int      @default(24) @map("reminder_hours")
+  supportPhone         String?  @map("support_phone")
+  supportWhatsapp      String?  @map("support_whatsapp")
+  supportEmail         String?  @map("support_email")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
 }
 
 // ---------------------------------------------------------------------------
@@ -255,14 +294,17 @@ model Order {
   note            String?
   /// Idempotency-Key from the client, so a retried checkout can't create two orders.
   clientRequestId String?        @map("client_request_id")
+  /// Set for orders with a planned delivery day (repeating baskets).
+  deliveryDate    DateTime?      @map("delivery_date") @db.Date
   createdAt       DateTime       @default(now()) @map("created_at")
   updatedAt       DateTime       @updatedAt @map("updated_at")
   cancelledAt     DateTime?      @map("cancelled_at")
 
-  user     User         @relation(fields: [userId], references: [id])
-  zone     DeliveryZone @relation(fields: [zoneId], references: [id])
-  lines    OrderLine[]
-  payments Payment[]
+  user              User               @relation(fields: [userId], references: [id])
+  zone              DeliveryZone       @relation(fields: [zoneId], references: [id])
+  lines             OrderLine[]
+  payments          Payment[]
+  recurringDelivery RecurringDelivery?
 
   @@unique([userId, clientRequestId])
   @@index([userId, createdAt])
@@ -322,4 +364,103 @@ model Payment {
   @@index([orderId])
   @@index([status, createdAt])
   @@map("payments")
+}
+
+// ---------------------------------------------------------------------------
+// Repeating baskets (weekly, every 2 weeks, every 4 weeks)
+//
+// A basket always has at most one `upcoming` delivery. Until that delivery's
+// edit deadline (cutoffAt) the customer can change its items, skip it, or
+// change the basket. At the deadline the server creates a normal unpaid order
+// at that day's prices, and the customer pays it like any other order. No
+// payment authority is stored: every delivery is paid by the customer.
+// ---------------------------------------------------------------------------
+
+enum RecurringFrequency {
+  weekly
+  fortnightly
+  four_weekly
+}
+
+model RecurringBasket {
+  id           String             @id @default(uuid()) @db.Uuid
+  userId       String             @map("user_id") @db.Uuid
+  name         String
+  frequency    RecurringFrequency
+  /// ISO weekday 1 (Monday) ... 7 (Sunday). One of the zone's delivery days.
+  deliveryDay  Int                @map("delivery_day")
+  zoneId       String             @map("zone_id") @db.Uuid
+  address      String
+  contactPhone String             @map("contact_phone")
+  note         String?
+  status       RecurringStatus    @default(active)
+  /// While paused, no delivery is planned before this date.
+  pausedUntil  DateTime?          @map("paused_until") @db.Date
+  cancelledAt  DateTime?          @map("cancelled_at")
+  cancelReason String?            @map("cancel_reason")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
+
+  user       User                  @relation(fields: [userId], references: [id])
+  zone       DeliveryZone          @relation(fields: [zoneId], references: [id])
+  items      RecurringBasketItem[]
+  deliveries RecurringDelivery[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("recurring_baskets")
+}
+
+/// What every delivery of the basket contains unless changed for one delivery.
+model RecurringBasketItem {
+  basketId  String @map("basket_id") @db.Uuid
+  productId String @map("product_id") @db.Uuid
+  quantity  Int
+
+  basket  RecurringBasket @relation(fields: [basketId], references: [id], onDelete: Cascade)
+  product Product         @relation(fields: [productId], references: [id])
+
+  @@id([basketId, productId])
+  @@map("recurring_basket_items")
+}
+
+model RecurringDelivery {
+  id             String                  @id @default(uuid()) @db.Uuid
+  basketId       String                  @map("basket_id") @db.Uuid
+  deliveryDate   DateTime                @map("delivery_date") @db.Date
+  /// Items lock and the order is created at this moment. Fixed when the
+  /// delivery is planned, so a later settings change never moves a promise.
+  cutoffAt       DateTime                @map("cutoff_at")
+  status         RecurringDeliveryStatus @default(upcoming)
+  /// The customer changed the items for this delivery only.
+  customised     Boolean                 @default(false)
+  /// Why it was skipped or missed: customer, paused, cancelled,
+  /// zone_unavailable or nothing_available.
+  reason         String?
+  /// Items that were unavailable at the deadline and left out of the order.
+  leftOut        String[]                @default([]) @map("left_out")
+  reminderSentAt DateTime?               @map("reminder_sent_at")
+  orderId        String?                 @unique @map("order_id") @db.Uuid
+  createdAt      DateTime                @default(now()) @map("created_at")
+  updatedAt      DateTime                @updatedAt @map("updated_at")
+
+  basket RecurringBasket         @relation(fields: [basketId], references: [id], onDelete: Cascade)
+  order  Order?                  @relation(fields: [orderId], references: [id])
+  items  RecurringDeliveryItem[]
+
+  @@index([basketId, deliveryDate])
+  @@index([status, cutoffAt])
+  @@map("recurring_deliveries")
+}
+
+model RecurringDeliveryItem {
+  deliveryId String @map("delivery_id") @db.Uuid
+  productId  String @map("product_id") @db.Uuid
+  quantity   Int
+
+  delivery RecurringDelivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  product  Product           @relation(fields: [productId], references: [id])
+
+  @@id([deliveryId, productId])
+  @@map("recurring_delivery_items")
 }

@@ -114,6 +114,49 @@ enum BookingStatus implements OrxStatus {
       values.firstWhere((s) => s.wire == wire, orElse: () => throw ArgumentError.value(wire, 'wire', 'Unknown booking status'));
 }
 
+/// A customer's repeating basket (weekly, every 2 weeks or every 4 weeks). Each delivery it creates has its own status, and each order its own order, payment and delivery status.
+enum RecurringStatus implements OrxStatus {
+  active('active', 'Active', OrxTone.recurring, OrxStatusIcon.repeat),
+  paused('paused', 'Paused', OrxTone.neutral, OrxStatusIcon.clock),
+  cancelled('cancelled', 'Cancelled', OrxTone.neutral, OrxStatusIcon.cross);
+
+  const RecurringStatus(this.wire, this.label, this.tone, this.icon);
+  @override
+  final String wire;
+  /// English source label. Translated labels come from the reviewed ARB files.
+  @override
+  final String label;
+  @override
+  final OrxTone tone;
+  @override
+  final OrxStatusIcon icon;
+
+  static RecurringStatus fromWire(String wire) =>
+      values.firstWhere((s) => s.wire == wire, orElse: () => throw ArgumentError.value(wire, 'wire', 'Unknown recurring status'));
+}
+
+/// One planned delivery of a repeating basket, up to the moment its order is created at the edit deadline.
+enum RecurringDeliveryStatus implements OrxStatus {
+  upcoming('upcoming', 'Upcoming', OrxTone.info, OrxStatusIcon.clock),
+  skipped('skipped', 'Skipped', OrxTone.neutral, OrxStatusIcon.dot),
+  ordered('ordered', 'Order created', OrxTone.success, OrxStatusIcon.check),
+  missed('missed', 'Not delivered', OrxTone.error, OrxStatusIcon.alert);
+
+  const RecurringDeliveryStatus(this.wire, this.label, this.tone, this.icon);
+  @override
+  final String wire;
+  /// English source label. Translated labels come from the reviewed ARB files.
+  @override
+  final String label;
+  @override
+  final OrxTone tone;
+  @override
+  final OrxStatusIcon icon;
+
+  static RecurringDeliveryStatus fromWire(String wire) =>
+      values.firstWhere((s) => s.wire == wire, orElse: () => throw ArgumentError.value(wire, 'wire', 'Unknown recurring-delivery status'));
+}
+
 /// Review state of a French or Kinyarwanda string. Only approved text ships; otherwise English is shown.
 enum TranslationStatus implements OrxStatus {
   draft('draft', 'Draft', OrxTone.neutral, OrxStatusIcon.edit),

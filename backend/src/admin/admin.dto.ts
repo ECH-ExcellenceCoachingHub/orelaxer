@@ -1,5 +1,8 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
+  ArrayUnique,
+  IsArray,
   IsBoolean,
   IsEnum,
   IsInt,
@@ -83,6 +86,19 @@ export class CreateZoneDto {
   @Min(0)
   @Max(MAX_RWF)
   feeRwf!: number;
+  @ApiPropertyOptional({
+    type: [Number],
+    description: 'ISO weekdays served: 1 = Monday ... 7 = Sunday.',
+    example: [2, 5],
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayUnique()
+  @ArrayMaxSize(7)
+  @IsInt({ each: true })
+  @Min(1, { each: true })
+  @Max(7, { each: true })
+  deliveryDays?: number[];
   @ApiPropertyOptional()
   @IsOptional()
   @IsInt()
@@ -151,6 +167,7 @@ export class AdminZoneDto {
   @ApiProperty() id!: string;
   @ApiProperty() name!: string;
   @ApiProperty() feeRwf!: number;
+  @ApiProperty({ type: [Number] }) deliveryDays!: number[];
   @ApiProperty() sortOrder!: number;
   @ApiProperty() active!: boolean;
 }

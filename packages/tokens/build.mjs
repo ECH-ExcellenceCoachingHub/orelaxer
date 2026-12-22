@@ -26,6 +26,8 @@ const root = join(here, "..", "..");
 
 const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 const pascal = (s) => camel(s).replace(/^./, (c) => c.toUpperCase());
+/** "recurring-delivery" -> RECURRING_DELIVERY_STATUSES */
+const constName = (kind) => `${kind.replace(/-/g, "_").toUpperCase()}_STATUSES`;
 const px = (v) => {
   const m = /^(-?[\d.]+)px$/.exec(String(v));
   if (!m) throw new Error(`Expected a px value, got "${v}"`);
@@ -238,14 +240,14 @@ function tsStatuses(m) {
   for (const [kind, def] of kinds) {
     const T = `${pascal(kind)}Status`;
     L.push(`/** ${def.description} */`);
-    L.push(`export const ${kind.toUpperCase()}_STATUSES = [`);
+    L.push(`export const ${constName(kind)} = [`);
     for (const v of def.values) L.push(`  ${JSON.stringify(v)},`);
     L.push(`] as const satisfies readonly StatusMeta[];`);
-    L.push(`export type ${T} = (typeof ${kind.toUpperCase()}_STATUSES)[number]["id"];`);
+    L.push(`export type ${T} = (typeof ${constName(kind)})[number]["id"];`);
     L.push("");
   }
   L.push("export const STATUS_KINDS = {");
-  for (const [kind] of kinds) L.push(`  ${kind}: ${kind.toUpperCase()}_STATUSES,`);
+  for (const [kind] of kinds) L.push(`  ${camel(kind)}: ${constName(kind)},`);
   L.push("} as const;");
   L.push("export type StatusKind = keyof typeof STATUS_KINDS;");
   L.push("export type StatusOf<K extends StatusKind> = (typeof STATUS_KINDS)[K][number][\"id\"];");
