@@ -3,6 +3,23 @@ import { defaultLocale, getDictionary } from "@/i18n";
 /** Mall strings for the current locale (English until translations are approved). */
 export const mallText = () => getDictionary(defaultLocale).mall;
 
+/** Admin dashboard strings. */
+export const adminText = () => getDictionary(defaultLocale).admin;
+
+const WEEKDAY = new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" });
+const DAY = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const DAY_LONG = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+
+/** ISO weekday (1 = Monday) → "Monday". 5 Jan 2026 was a Monday. */
+export function weekdayName(day: number): string {
+  return WEEKDAY.format(new Date(Date.UTC(2026, 0, 4 + day)));
+}
+
+/** "2026-12-25" → "Fri 25 Dec" (a calendar day, not a moment). */
+export function formatDay(date: string, long = false): string {
+  return (long ? DAY_LONG : DAY).format(new Date(`${date}T00:00:00Z`));
+}
+
 /** Fills {placeholders}: fill("Pay {amount}", { amount: "RWF 1,000" }). */
 export function fill(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));

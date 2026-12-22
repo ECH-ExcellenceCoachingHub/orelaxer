@@ -36,6 +36,14 @@ export function MallBar() {
           </button>
         </Form>
         <nav aria-label={t.name} className="ml-auto flex items-center gap-1">
+          <Link
+            href="/weekly-basket"
+            className="inline-flex min-h-touch items-center gap-1.5 rounded-full px-3 text-body-small font-semibold text-action hover:bg-info-tint"
+          >
+            <UiIcon name="repeat" className="size-4" />
+            <span className="hidden sm:inline">{t.nav.weekly}</span>
+            <span className="sr-only sm:hidden">{t.nav.weekly}</span>
+          </Link>
           <Suspense fallback={<AccountLinkView signedIn={false} />}>
             <AccountLink />
           </Suspense>

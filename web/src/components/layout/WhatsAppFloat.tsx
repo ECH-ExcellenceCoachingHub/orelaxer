@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
  * Desktop shows a short label; mobile shows a clean icon.
  */
 /** Mall screens have their own bottom actions (basket, checkout, pay). */
-const MALL_ROUTES = ["/shop", "/basket", "/checkout", "/orders", "/sign-in"];
+const MALL_ROUTES = ["/shop", "/basket", "/checkout", "/orders", "/sign-in", "/weekly-basket", "/admin"];
 
 export function WhatsAppFloat({ href }: { href: string | null }) {
   const pathname = usePathname();

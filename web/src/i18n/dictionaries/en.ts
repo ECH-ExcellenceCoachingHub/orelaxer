@@ -3,6 +3,7 @@
  * (destinations, experiences, articles) lives in src/content and will gain
  * per-locale files in the same shape when translations are commissioned.
  */
+import { adminEn } from "./admin-en";
 import { mallEn } from "./mall-en";
 
 export const en = {
@@ -34,6 +35,7 @@ export const en = {
   },
   promise: "Your Journey. Our Responsibility.",
   mall: mallEn,
+  admin: adminEn,
 };
 
 /** Every other locale must provide the same keys. */

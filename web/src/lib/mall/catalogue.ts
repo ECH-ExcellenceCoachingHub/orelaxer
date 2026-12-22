@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { api } from "./api";
-import type { Category, DeliveryZone, Product, ProductPage } from "./types";
+import type { Category, DeliveryZone, Product, ProductPage, PublicSettings } from "./types";
 
 /**
  * Public catalogue reads, cached for a few minutes and tagged "catalogue".
@@ -50,4 +50,12 @@ export async function getDeliveryZones(): Promise<DeliveryZone[]> {
   cacheLife("minutes");
   cacheTag("catalogue");
   return read<DeliveryZone[]>("/v1/delivery-zones");
+}
+
+/** Feature switches, deadlines and contacts set by an admin. */
+export async function getSettings(): Promise<PublicSettings> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("settings");
+  return read<PublicSettings>("/v1/settings");
 }

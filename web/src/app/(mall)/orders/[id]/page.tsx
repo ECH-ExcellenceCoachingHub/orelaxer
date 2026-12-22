@@ -8,7 +8,7 @@ import { PaymentPanel } from "@/components/mall/PaymentPanel";
 import { SignInPrompt } from "@/components/mall/SignInPrompt";
 import { getMe, getOrder } from "@/lib/mall/account";
 import { OPEN_PAYMENT_STATES } from "@/lib/mall/types";
-import { fill, formatDateTime, localPhone, mallText } from "@/lib/mall/text";
+import { fill, formatDateTime, formatDay, localPhone, mallText } from "@/lib/mall/text";
 import { formatRwf } from "@/lib/money";
 
 const t = mallText();
@@ -48,7 +48,10 @@ async function OrderBody({ params }: PageProps<"/orders/[id]">) {
       </Link>
       <header className="flex flex-col gap-2">
         <h1 className="text-headline font-semibold text-fg">{order.number}</h1>
-        <p className="text-body-small text-fg-muted">{fill(t.orders.placedOn, { date: formatDateTime(order.createdAt) })}</p>
+        <p className="text-body-small text-fg-muted">
+          {fill(t.orders.placedOn, { date: formatDateTime(order.createdAt) })}
+          {order.deliveryDate && <> · {fill(t.orders.deliveryOn, { date: formatDay(order.deliveryDate, true) })}</>}
+        </p>
         <OrderChips order={order} />
       </header>
 

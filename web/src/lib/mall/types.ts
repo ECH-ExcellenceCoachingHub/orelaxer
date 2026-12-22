@@ -3,7 +3,7 @@
  * the Mall uses a small part of the API, and these types sit next to the
  * code that reads them. Money is whole RWF; dates are ISO strings.
  */
-import type { DeliveryStatus, OrderStatus, PaymentStatus } from "@/design-tokens/statuses";
+import type { DeliveryStatus, OrderStatus, PaymentStatus, RecurringDeliveryStatus, RecurringStatus } from "@/design-tokens/statuses";
 import type { Rwf } from "@/lib/money";
 
 export type Category = { id: string; slug: string; name: string; sortOrder: number };
@@ -22,7 +22,8 @@ export type Product = {
 
 export type ProductPage = { items: Product[]; total: number; page: number; pageSize: number };
 
-export type DeliveryZone = { id: string; name: string; feeRwf: Rwf };
+/** deliveryDays are ISO weekdays: 1 = Monday ... 7 = Sunday. */
+export type DeliveryZone = { id: string; name: string; feeRwf: Rwf; deliveryDays: number[] };
 
 export type BasketLine = {
   productId: string;
@@ -74,6 +75,8 @@ export type Order = {
   address: string;
   contactPhone: string;
   note: string | null;
+  /** Planned delivery day ("2026-12-25"), set for weekly-basket orders. */
+  deliveryDate: string | null;
   createdAt: string;
   lines: OrderLine[];
   payments: Payment[];
@@ -100,3 +103,79 @@ export type Session = Tokens & { user: User; needsOnboarding: boolean };
 
 /** Payment states in which the customer may start a new payment. */
 export const OPEN_PAYMENT_STATES: readonly PaymentStatus[] = ["unpaid", "failed", "expired"];
+
+/* ── Settings and weekly baskets (phase 3) ─────────────────────────────── */
+
+export type PublicSettings = {
+  weeklyBasketsEnabled: boolean;
+  /** Hours before a delivery day starts (Kigali) when its items lock. */
+  recurringCutoffHours: number;
+  supportPhone: string | null;
+  supportWhatsapp: string | null;
+  supportEmail: string | null;
+};
+
+export type AdminSettings = PublicSettings & { reminderHours: number; updatedAt: string };
+
+export type AdminZone = DeliveryZone & { sortOrder: number; active: boolean };
+
+export type Frequency = "weekly" | "fortnightly" | "four_weekly";
+
+export type RecurringLine = {
+  productId: string;
+  slug: string;
+  name: string;
+  unit: string;
+  priceRwf: Rwf;
+  imageUrl: string | null;
+  available: boolean;
+  quantity: number;
+  lineTotalRwf: Rwf;
+};
+
+export type RecurringDelivery = {
+  id: string;
+  /** "2026-12-25", a Kigali calendar day. */
+  deliveryDate: string;
+  /** Edit deadline. */
+  cutoffAt: string;
+  editable: boolean;
+  status: RecurringDeliveryStatus;
+  customised: boolean;
+  reason: string | null;
+  leftOut: string[];
+  items: RecurringLine[];
+  estimate: { subtotalRwf: Rwf; deliveryFeeRwf: Rwf; totalRwf: Rwf };
+  order: {
+    id: string;
+    number: string;
+    status: OrderStatus;
+    paymentStatus: PaymentStatus;
+    deliveryStatus: DeliveryStatus;
+    totalRwf: Rwf;
+  } | null;
+};
+
+export type RecurringBasket = {
+  id: string;
+  name: string;
+  frequency: Frequency;
+  deliveryDay: number;
+  zone: DeliveryZone;
+  address: string;
+  contactPhone: string;
+  note: string | null;
+  status: RecurringStatus;
+  pausedUntil: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  items: RecurringLine[];
+  next: RecurringDelivery | null;
+  past: RecurringDelivery[];
+};
+
+export type AdminRecurringBasket = RecurringBasket & {
+  customer: { id: string; name: string | null; phone: string };
+};
+
+export type RunResult = { ordered: number; skipped: number; missed: number; reminded: number; resumed: number };
