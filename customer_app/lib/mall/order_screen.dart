@@ -7,6 +7,7 @@ import '../api/api_client.dart';
 import '../api/models.dart';
 import '../app_scope.dart';
 import '../l10n/app_localizations.dart';
+import '../weekly/schedule.dart';
 import 'common.dart';
 
 /// SH-024 order confirmation, SH-025 order details, the payment steps
@@ -143,7 +144,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
     return ListView(
       padding: const EdgeInsets.all(OrxSpace.s4),
       children: [
-        Text(l.placedOn(formatDateTime(o.createdAt)), style: theme.textTheme.bodySmall),
+        Text([l.placedOn(formatDateTime(o.createdAt)), if (o.deliveryDate != null) l.deliveryOn(formatDay(o.deliveryDate!))].join(' · '), style: theme.textTheme.bodySmall),
         const SizedBox(height: OrxSpace.s2),
         OrderChips(order: o),
         gap,

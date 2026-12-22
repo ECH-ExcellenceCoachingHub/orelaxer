@@ -94,7 +94,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       appBar: AppBar(title: Text(l.checkoutTitle)),
       body: Loader<List<DeliveryZone>>(
         future: _zones,
-        onRetry: () => setState(() => _zones = AppScope.of(context).api.deliveryZones()),
+        onRetry: () => setState(() {
+          _zones = AppScope.of(context).api.deliveryZones();
+        }),
         builder: (context, zones) {
           if (zones.isEmpty) return OrxEmptyState(icon: Icons.local_shipping_outlined, title: l.noZones, message: l.noZonesHint);
           return ListView(

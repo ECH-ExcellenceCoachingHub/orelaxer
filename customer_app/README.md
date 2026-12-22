@@ -34,7 +34,8 @@ With the development backend:
 | --- | --- |
 | `lib/api/` | `ApiClient` (REST client, token refresh, idempotent checkout), `Session` and data models |
 | `lib/mall/` | Mall screens, the basket controller and shared widgets |
-| `lib/home_shell.dart` | Bottom navigation: Shop, Basket, Orders |
+| `lib/weekly/` | Weekly basket screens: list, start or change a basket, change or skip one delivery, pause, resume, cancel, past deliveries |
+| `lib/home_shell.dart` | Bottom navigation: Shop, Basket, Weekly, Orders |
 | `lib/l10n/app_en.arb` | All user-facing text. Generated with `flutter gen-l10n` (runs on build) |
 
 Sessions:
@@ -42,7 +43,7 @@ Sessions:
 - When a request gets a 401, the client refreshes once and retries.
 - If the server refuses the refresh, the app signs out and says the session ended.
 
-Order, payment and delivery statuses are separate fields, shown as separate chips. Delivery zones and fees always come from the API.
+Order, payment and delivery statuses are separate fields, shown as separate chips. Delivery zones, fees and weekly delivery days always come from the API. Weekly basket dates are Kigali days; each delivery becomes an unpaid order at its deadline, and the customer pays it like any other order.
 
 ## Checks
 

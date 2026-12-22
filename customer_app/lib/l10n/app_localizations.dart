@@ -848,6 +848,570 @@ abstract class L {
   /// In en, this message translates to:
   /// **'We couldn\'t reach the shop. Check your connection and try again.'**
   String get networkError;
+
+  /// No description provided for @navWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get navWeekly;
+
+  /// No description provided for @deliveryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery {date}'**
+  String deliveryOn(String date);
+
+  /// No description provided for @weeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly basket'**
+  String get weeklyTitle;
+
+  /// No description provided for @weeklyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your regular groceries, delivered on the same day each week. You stay in control of every delivery.'**
+  String get weeklyIntro;
+
+  /// No description provided for @weeklyHowItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get weeklyHowItWorks;
+
+  /// No description provided for @weeklyStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your items'**
+  String get weeklyStep1Title;
+
+  /// No description provided for @weeklyStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you buy every time and how often: weekly, every 2 weeks or every 4 weeks.'**
+  String get weeklyStep1Body;
+
+  /// No description provided for @weeklyStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it until the deadline'**
+  String get weeklyStep2Title;
+
+  /// No description provided for @weeklyStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Before each delivery\'s edit deadline you can change items, skip it or pause.'**
+  String get weeklyStep2Body;
+
+  /// No description provided for @weeklyStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay each delivery'**
+  String get weeklyStep3Title;
+
+  /// No description provided for @weeklyStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'At the deadline we prepare your order at that day\'s prices. You pay it with mobile money; nothing is charged automatically.'**
+  String get weeklyStep3Body;
+
+  /// No description provided for @weeklyDeadlineExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'The edit deadline is {hours} hours before your delivery day starts.'**
+  String weeklyDeadlineExplained(int hours);
+
+  /// No description provided for @weeklyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a weekly basket'**
+  String get weeklyStart;
+
+  /// No description provided for @weeklyYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly baskets'**
+  String get weeklyYours;
+
+  /// No description provided for @weeklyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have a weekly basket yet.'**
+  String get weeklyNone;
+
+  /// No description provided for @weeklyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'New weekly baskets aren\'t available right now. Existing baskets keep running.'**
+  String get weeklyUnavailable;
+
+  /// No description provided for @weeklySignedOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to plan a weekly basket and manage your deliveries.'**
+  String get weeklySignedOutHint;
+
+  /// No description provided for @weeklyNextDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Next delivery {date}'**
+  String weeklyNextDelivery(String date);
+
+  /// No description provided for @weeklyNoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery planned'**
+  String get weeklyNoNext;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyFortnightly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get frequencyFortnightly;
+
+  /// No description provided for @frequencyFourWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 4 weeks'**
+  String get frequencyFourWeekly;
+
+  /// No description provided for @weeklyEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'{frequency} on {day}'**
+  String weeklyEvery(String frequency, String day);
+
+  /// No description provided for @weeklyStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly basket'**
+  String get weeklyStatusLabel;
+
+  /// No description provided for @weeklyNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New weekly basket'**
+  String get weeklyNewTitle;
+
+  /// No description provided for @weeklyEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name}'**
+  String weeklyEditTitle(String name);
+
+  /// No description provided for @weeklyEditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to every future delivery, including the next one while it can still be changed.'**
+  String get weeklyEditIntro;
+
+  /// No description provided for @weeklyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get weeklyName;
+
+  /// No description provided for @weeklyNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Family weekly.'**
+  String get weeklyNameHint;
+
+  /// No description provided for @weeklyDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Family weekly'**
+  String get weeklyDefaultName;
+
+  /// No description provided for @weeklyNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your basket a name.'**
+  String get weeklyNameRequired;
+
+  /// No description provided for @weeklyHowOften.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get weeklyHowOften;
+
+  /// No description provided for @weeklyZoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee and delivery days depend on your zone.'**
+  String get weeklyZoneHint;
+
+  /// No description provided for @weeklyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery day'**
+  String get weeklyDay;
+
+  /// No description provided for @weeklyDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the days we deliver to your zone.'**
+  String get weeklyDayHint;
+
+  /// No description provided for @weeklyChooseZoneFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your zone first.'**
+  String get weeklyChooseZoneFirst;
+
+  /// No description provided for @weeklyNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t run weekly deliveries to this zone yet.'**
+  String get weeklyNoDays;
+
+  /// No description provided for @weeklyPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use your account number.'**
+  String get weeklyPhoneHint;
+
+  /// No description provided for @weeklyItemsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What every delivery contains. You can change a single delivery later.'**
+  String get weeklyItemsHint;
+
+  /// No description provided for @weeklyAddItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items'**
+  String get weeklyAddItems;
+
+  /// No description provided for @weeklyFindProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a product'**
+  String get weeklyFindProduct;
+
+  /// No description provided for @weeklyNoProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products found'**
+  String get weeklyNoProducts;
+
+  /// No description provided for @weeklyOutOfStockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock: left out if it isn\'t back by the deadline'**
+  String get weeklyOutOfStockNote;
+
+  /// No description provided for @weeklySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get weeklySummary;
+
+  /// No description provided for @weeklyFirstDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'First delivery'**
+  String get weeklyFirstDelivery;
+
+  /// No description provided for @weeklyChangesClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes close {date}'**
+  String weeklyChangesClose(String date);
+
+  /// No description provided for @weeklySubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Items (estimate)'**
+  String get weeklySubtotal;
+
+  /// No description provided for @weeklyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total'**
+  String get weeklyTotal;
+
+  /// No description provided for @weeklyEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate at today\'s prices. Prices are fixed when the order is created at the deadline.'**
+  String get weeklyEstimateNote;
+
+  /// No description provided for @weeklyCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start weekly basket'**
+  String get weeklyCreate;
+
+  /// No description provided for @weeklySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get weeklySave;
+
+  /// No description provided for @weeklyNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item.'**
+  String get weeklyNoItems;
+
+  /// No description provided for @weeklyDayRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery day.'**
+  String get weeklyDayRequired;
+
+  /// No description provided for @weeklyCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly basket is set up. We\'ll text you before each deadline.'**
+  String get weeklyCreated;
+
+  /// No description provided for @weeklySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get weeklySaved;
+
+  /// No description provided for @weeklySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get weeklySchedule;
+
+  /// No description provided for @weeklyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next delivery'**
+  String get weeklyNext;
+
+  /// No description provided for @weeklyDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or skip before {date}'**
+  String weeklyDeadline(String date);
+
+  /// No description provided for @weeklyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Items are locked'**
+  String get weeklyLocked;
+
+  /// No description provided for @weeklyLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The edit deadline has passed. We\'re preparing the order; changes apply from the next delivery.'**
+  String get weeklyLockedBody;
+
+  /// No description provided for @weeklyOnlyThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed for this delivery only'**
+  String get weeklyOnlyThis;
+
+  /// No description provided for @weeklyUnavailableItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable today'**
+  String get weeklyUnavailableItem;
+
+  /// No description provided for @weeklyChangeThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this delivery'**
+  String get weeklyChangeThis;
+
+  /// No description provided for @weeklyChangeThisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery {date}'**
+  String weeklyChangeThisTitle(String date);
+
+  /// No description provided for @weeklyChangeThisIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These changes apply to this delivery only. Your basket stays the same for the ones after it.'**
+  String get weeklyChangeThisIntro;
+
+  /// No description provided for @weeklySaveThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this delivery'**
+  String get weeklySaveThis;
+
+  /// No description provided for @weeklySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this delivery'**
+  String get weeklySkip;
+
+  /// No description provided for @weeklySkipConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the delivery on {date}? Your next one will be planned automatically.'**
+  String weeklySkipConfirm(String date);
+
+  /// No description provided for @weeklySkipYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip it'**
+  String get weeklySkipYes;
+
+  /// No description provided for @weeklyKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get weeklyKeep;
+
+  /// No description provided for @weeklyEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change basket'**
+  String get weeklyEdit;
+
+  /// No description provided for @weeklyPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get weeklyPause;
+
+  /// No description provided for @weeklyPauseUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause until'**
+  String get weeklyPauseUntil;
+
+  /// No description provided for @weeklyPauseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'No deliveries before this date.'**
+  String get weeklyPauseHelp;
+
+  /// No description provided for @weeklyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until {date}'**
+  String weeklyPaused(String date);
+
+  /// No description provided for @weeklyPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next delivery is planned for after the pause.'**
+  String get weeklyPausedBody;
+
+  /// No description provided for @weeklyResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume now'**
+  String get weeklyResume;
+
+  /// No description provided for @weeklyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel weekly basket'**
+  String get weeklyCancel;
+
+  /// No description provided for @weeklyCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this weekly basket? Orders already created stay as they are.'**
+  String get weeklyCancelConfirm;
+
+  /// No description provided for @weeklyCancelReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get weeklyCancelReason;
+
+  /// No description provided for @weeklyCancelYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel basket'**
+  String get weeklyCancelYes;
+
+  /// No description provided for @weeklyCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekly basket was cancelled.'**
+  String get weeklyCancelled;
+
+  /// No description provided for @weeklyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Past deliveries'**
+  String get weeklyHistory;
+
+  /// No description provided for @weeklyNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Your deliveries will show here.'**
+  String get weeklyNoHistory;
+
+  /// No description provided for @weeklyViewOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'View order {number}'**
+  String weeklyViewOrder(String number);
+
+  /// No description provided for @weeklyPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get weeklyPayNow;
+
+  /// No description provided for @weeklyLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out (unavailable): {items}'**
+  String weeklyLeftOut(String items);
+
+  /// No description provided for @weeklyReasonCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'You skipped it.'**
+  String get weeklyReasonCustomer;
+
+  /// No description provided for @weeklyReasonPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped while paused.'**
+  String get weeklyReasonPaused;
+
+  /// No description provided for @weeklyReasonCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Basket cancelled.'**
+  String get weeklyReasonCancelled;
+
+  /// No description provided for @weeklyReasonZone.
+  ///
+  /// In en, this message translates to:
+  /// **'We didn\'t deliver to your zone that day.'**
+  String get weeklyReasonZone;
+
+  /// No description provided for @weeklyReasonNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the items were available.'**
+  String get weeklyReasonNothing;
+
+  /// No description provided for @weeklyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that weekly basket.'**
+  String get weeklyNotFound;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

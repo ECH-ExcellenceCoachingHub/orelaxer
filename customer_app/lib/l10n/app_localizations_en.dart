@@ -431,4 +431,326 @@ class LEn extends L {
   @override
   String get networkError =>
       'We couldn\'t reach the shop. Check your connection and try again.';
+
+  @override
+  String get navWeekly => 'Weekly';
+
+  @override
+  String deliveryOn(String date) {
+    return 'Delivery $date';
+  }
+
+  @override
+  String get weeklyTitle => 'Weekly basket';
+
+  @override
+  String get weeklyIntro =>
+      'Your regular groceries, delivered on the same day each week. You stay in control of every delivery.';
+
+  @override
+  String get weeklyHowItWorks => 'How it works';
+
+  @override
+  String get weeklyStep1Title => 'Choose your items';
+
+  @override
+  String get weeklyStep1Body =>
+      'Pick what you buy every time and how often: weekly, every 2 weeks or every 4 weeks.';
+
+  @override
+  String get weeklyStep2Title => 'Change it until the deadline';
+
+  @override
+  String get weeklyStep2Body =>
+      'Before each delivery\'s edit deadline you can change items, skip it or pause.';
+
+  @override
+  String get weeklyStep3Title => 'Pay each delivery';
+
+  @override
+  String get weeklyStep3Body =>
+      'At the deadline we prepare your order at that day\'s prices. You pay it with mobile money; nothing is charged automatically.';
+
+  @override
+  String weeklyDeadlineExplained(int hours) {
+    return 'The edit deadline is $hours hours before your delivery day starts.';
+  }
+
+  @override
+  String get weeklyStart => 'Start a weekly basket';
+
+  @override
+  String get weeklyYours => 'Your weekly baskets';
+
+  @override
+  String get weeklyNone => 'You don\'t have a weekly basket yet.';
+
+  @override
+  String get weeklyUnavailable =>
+      'New weekly baskets aren\'t available right now. Existing baskets keep running.';
+
+  @override
+  String get weeklySignedOutHint =>
+      'Sign in to plan a weekly basket and manage your deliveries.';
+
+  @override
+  String weeklyNextDelivery(String date) {
+    return 'Next delivery $date';
+  }
+
+  @override
+  String get weeklyNoNext => 'No delivery planned';
+
+  @override
+  String get frequencyWeekly => 'Weekly';
+
+  @override
+  String get frequencyFortnightly => 'Every 2 weeks';
+
+  @override
+  String get frequencyFourWeekly => 'Every 4 weeks';
+
+  @override
+  String weeklyEvery(String frequency, String day) {
+    return '$frequency on $day';
+  }
+
+  @override
+  String get weeklyStatusLabel => 'Weekly basket';
+
+  @override
+  String get weeklyNewTitle => 'New weekly basket';
+
+  @override
+  String weeklyEditTitle(String name) {
+    return 'Change $name';
+  }
+
+  @override
+  String get weeklyEditIntro =>
+      'Changes apply to every future delivery, including the next one while it can still be changed.';
+
+  @override
+  String get weeklyName => 'Name';
+
+  @override
+  String get weeklyNameHint => 'For example: Family weekly.';
+
+  @override
+  String get weeklyDefaultName => 'Family weekly';
+
+  @override
+  String get weeklyNameRequired => 'Give your basket a name.';
+
+  @override
+  String get weeklyHowOften => 'How often';
+
+  @override
+  String get weeklyZoneHint => 'The fee and delivery days depend on your zone.';
+
+  @override
+  String get weeklyDay => 'Delivery day';
+
+  @override
+  String get weeklyDayHint => 'Only the days we deliver to your zone.';
+
+  @override
+  String get weeklyChooseZoneFirst => 'Choose your zone first.';
+
+  @override
+  String get weeklyNoDays =>
+      'We don\'t run weekly deliveries to this zone yet.';
+
+  @override
+  String get weeklyPhoneHint => 'Leave empty to use your account number.';
+
+  @override
+  String get weeklyItemsHint =>
+      'What every delivery contains. You can change a single delivery later.';
+
+  @override
+  String get weeklyAddItems => 'Add items';
+
+  @override
+  String get weeklyFindProduct => 'Find a product';
+
+  @override
+  String get weeklyNoProducts => 'No products found';
+
+  @override
+  String get weeklyOutOfStockNote =>
+      'Out of stock: left out if it isn\'t back by the deadline';
+
+  @override
+  String get weeklySummary => 'Summary';
+
+  @override
+  String get weeklyFirstDelivery => 'First delivery';
+
+  @override
+  String weeklyChangesClose(String date) {
+    return 'Changes close $date';
+  }
+
+  @override
+  String get weeklySubtotal => 'Items (estimate)';
+
+  @override
+  String get weeklyTotal => 'Estimated total';
+
+  @override
+  String get weeklyEstimateNote =>
+      'An estimate at today\'s prices. Prices are fixed when the order is created at the deadline.';
+
+  @override
+  String get weeklyCreate => 'Start weekly basket';
+
+  @override
+  String get weeklySave => 'Save changes';
+
+  @override
+  String get weeklyNoItems => 'Add at least one item.';
+
+  @override
+  String get weeklyDayRequired => 'Choose a delivery day.';
+
+  @override
+  String get weeklyCreated =>
+      'Your weekly basket is set up. We\'ll text you before each deadline.';
+
+  @override
+  String get weeklySaved => 'Changes saved.';
+
+  @override
+  String get weeklySchedule => 'Schedule';
+
+  @override
+  String get weeklyNext => 'Next delivery';
+
+  @override
+  String weeklyDeadline(String date) {
+    return 'Change or skip before $date';
+  }
+
+  @override
+  String get weeklyLocked => 'Items are locked';
+
+  @override
+  String get weeklyLockedBody =>
+      'The edit deadline has passed. We\'re preparing the order; changes apply from the next delivery.';
+
+  @override
+  String get weeklyOnlyThis => 'Changed for this delivery only';
+
+  @override
+  String get weeklyUnavailableItem => 'Unavailable today';
+
+  @override
+  String get weeklyChangeThis => 'Change this delivery';
+
+  @override
+  String weeklyChangeThisTitle(String date) {
+    return 'Delivery $date';
+  }
+
+  @override
+  String get weeklyChangeThisIntro =>
+      'These changes apply to this delivery only. Your basket stays the same for the ones after it.';
+
+  @override
+  String get weeklySaveThis => 'Save this delivery';
+
+  @override
+  String get weeklySkip => 'Skip this delivery';
+
+  @override
+  String weeklySkipConfirm(String date) {
+    return 'Skip the delivery on $date? Your next one will be planned automatically.';
+  }
+
+  @override
+  String get weeklySkipYes => 'Skip it';
+
+  @override
+  String get weeklyKeep => 'Keep it';
+
+  @override
+  String get weeklyEdit => 'Change basket';
+
+  @override
+  String get weeklyPause => 'Pause';
+
+  @override
+  String get weeklyPauseUntil => 'Pause until';
+
+  @override
+  String get weeklyPauseHelp => 'No deliveries before this date.';
+
+  @override
+  String weeklyPaused(String date) {
+    return 'Paused until $date';
+  }
+
+  @override
+  String get weeklyPausedBody =>
+      'Your next delivery is planned for after the pause.';
+
+  @override
+  String get weeklyResume => 'Resume now';
+
+  @override
+  String get weeklyCancel => 'Cancel weekly basket';
+
+  @override
+  String get weeklyCancelConfirm =>
+      'Cancel this weekly basket? Orders already created stay as they are.';
+
+  @override
+  String get weeklyCancelReason => 'Reason (optional)';
+
+  @override
+  String get weeklyCancelYes => 'Cancel basket';
+
+  @override
+  String get weeklyCancelled => 'This weekly basket was cancelled.';
+
+  @override
+  String get weeklyHistory => 'Past deliveries';
+
+  @override
+  String get weeklyNoHistory => 'Nothing yet. Your deliveries will show here.';
+
+  @override
+  String weeklyViewOrder(String number) {
+    return 'View order $number';
+  }
+
+  @override
+  String get weeklyPayNow => 'Pay now';
+
+  @override
+  String weeklyLeftOut(String items) {
+    return 'Left out (unavailable): $items';
+  }
+
+  @override
+  String get weeklyReasonCustomer => 'You skipped it.';
+
+  @override
+  String get weeklyReasonPaused => 'Skipped while paused.';
+
+  @override
+  String get weeklyReasonCancelled => 'Basket cancelled.';
+
+  @override
+  String get weeklyReasonZone => 'We didn\'t deliver to your zone that day.';
+
+  @override
+  String get weeklyReasonNothing => 'None of the items were available.';
+
+  @override
+  String get weeklyNotFound => 'We couldn\'t find that weekly basket.';
+
+  @override
+  String get back => 'Back';
 }

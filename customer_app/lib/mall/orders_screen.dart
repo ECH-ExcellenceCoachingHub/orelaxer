@@ -19,7 +19,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
   Future<List<Order>>? _orders;
   bool _wasSignedIn = false;
 
-  void _load() => setState(() => _orders = AppScope.of(context).api.orders());
+  void _load() => setState(() {
+        _orders = AppScope.of(context).api.orders();
+      });
 
   @override
   Widget build(BuildContext context) {

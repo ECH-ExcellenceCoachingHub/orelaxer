@@ -37,7 +37,8 @@ class OrxTag extends StatelessWidget {
         children: [
           Icon(orxStatusIconData(icon), size: 14, color: t.accent),
           const SizedBox(width: OrxSpace.s1),
-          Text(label.toUpperCase(), style: OrxTypography.of(context).eyebrow.copyWith(color: colors.onTint)),
+          // Flexible: a long label (or large text) wraps instead of overflowing.
+          Flexible(child: Text(label.toUpperCase(), style: OrxTypography.of(context).eyebrow.copyWith(color: colors.onTint))),
         ],
       ),
     );

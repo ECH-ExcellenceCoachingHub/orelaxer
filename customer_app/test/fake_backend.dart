@@ -24,9 +24,13 @@ class FakeBackend {
     _p('p4', 'fresh-milk', 'Fresh milk', '1 L', 800, 'dairy-eggs', inStock: false),
   ];
   final zones = [
-    {'id': 'z1', 'name': 'Kigali: Gasabo', 'feeRwf': 1500},
-    {'id': 'z2', 'name': 'Kigali: Kicukiro', 'feeRwf': 2000},
+    {'id': 'z1', 'name': 'Kigali: Gasabo', 'feeRwf': 1500, 'deliveryDays': [2, 5]},
+    {'id': 'z2', 'name': 'Kigali: Kicukiro', 'feeRwf': 2000, 'deliveryDays': <int>[]},
   ];
+  final settings = <String, Object?>{'weeklyBasketsEnabled': true, 'recurringCutoffHours': 48, 'supportPhone': null, 'supportWhatsapp': null, 'supportEmail': null};
+
+  /// Weekly baskets, in the API's response shape (with `next` and `past`).
+  final recurring = <Map<String, Object?>>[];
 
   String? lastCode;
   String? userName;
@@ -62,6 +66,7 @@ class FakeBackend {
     // Public
     if (r.method == 'GET' && path == '/v1/categories') return json(categories);
     if (r.method == 'GET' && path == '/v1/delivery-zones') return json(zones);
+    if (r.method == 'GET' && path == '/v1/settings') return json(settings);
     if (r.method == 'GET' && path == '/v1/products') {
       final q = r.url.queryParameters;
       var items = products.where((p) => q['category'] == null || p['categorySlug'] == q['category']);
@@ -145,6 +150,9 @@ class FakeBackend {
       basket.clear();
       return json(order, 201);
     }
+    final weekly = _weekly(r.method, path, body);
+    if (weekly != null) return json(weekly.$1, weekly.$2);
+    if (path.contains('recurring')) return error(404, 'Repeating basket not found.');
     if (path == '/v1/orders') return json(orders);
     final orderMatch = RegExp(r'^/v1/orders/([^/]+)(/cancel|/payments)?$').firstMatch(path);
     if (orderMatch != null) {
@@ -191,6 +199,135 @@ class FakeBackend {
       return error(404, 'Not found');
     }
     return error(404, 'No route ${r.method} $path');
+  }
+
+  /* ── Weekly baskets: a simple schedule; the next delivery is always 2027-01-01 or later. ── */
+
+  List<Map<String, Object?>> recurringLines(Map<String, int> items) => [
+        for (final e in items.entries)
+          () {
+            final p = products.firstWhere((p) => p['id'] == e.key);
+            return {
+              'productId': e.key,
+              'slug': p['slug'],
+              'name': p['name'],
+              'unit': p['unit'],
+              'priceRwf': p['priceRwf'],
+              'imageUrl': null,
+              'available': p['inStock'],
+              'quantity': e.value,
+              'lineTotalRwf': (p['priceRwf'] as int) * e.value,
+            };
+          }(),
+      ];
+
+  Map<String, Object?> recurringDelivery(String id, String date, Map<String, int> items, int fee,
+      {String status = 'upcoming', bool editable = true, bool customised = false, String? reason, Map<String, Object?>? order}) {
+    final lines = recurringLines(items);
+    final subtotal = lines.where((l) => l['available'] == true).fold<int>(0, (n, l) => n + (l['lineTotalRwf'] as int));
+    return {
+      'id': id,
+      'deliveryDate': date,
+      'cutoffAt': DateTime.parse('${date}T00:00:00Z').subtract(const Duration(hours: 50)).toIso8601String(),
+      'editable': editable,
+      'status': status,
+      'customised': customised,
+      'reason': reason,
+      'leftOut': <String>[],
+      'items': lines,
+      'estimate': {'subtotalRwf': subtotal, 'deliveryFeeRwf': fee, 'totalRwf': subtotal + fee},
+      'order': order,
+    };
+  }
+
+  /// Adds a basket as the API would return it.
+  Map<String, Object?> addRecurring({required String name, required int day, required Map<String, int> items, String zoneId = 'z1', List<Map<String, Object?>> past = const []}) {
+    final zone = zones.firstWhere((z) => z['id'] == zoneId);
+    final id = 'rb${recurring.length + 1}';
+    final b = <String, Object?>{
+      'id': id,
+      'name': name,
+      'frequency': 'weekly',
+      'deliveryDay': day,
+      'zone': zone,
+      'address': 'KG 11 Ave, house 24',
+      'contactPhone': '+250788123456',
+      'note': null,
+      'status': 'active',
+      'pausedUntil': null,
+      'cancelledAt': null,
+      'createdAt': '2026-12-22T09:00:00.000Z',
+      'items': recurringLines(items),
+      '_items': items,
+      'next': recurringDelivery('${id}d${++_n}', '2027-01-01', items, zone['feeRwf'] as int),
+      'past': past,
+    };
+    recurring.add(b);
+    return b;
+  }
+
+  Map<String, Object?> _rb(Map<String, Object?> b) => {...b}..remove('_items');
+
+  (Object?, int)? _weekly(String method, String path, Map<String, Object?> body) {
+    if (path == '/v1/recurring-baskets' && method == 'GET') return ([for (final b in recurring) _rb(b)], 200);
+    Map<String, int> items(Object? list) => {for (final i in (list as List).cast<Map<String, Object?>>()) i['productId'] as String: i['quantity'] as int};
+    if (path == '/v1/recurring-baskets' && method == 'POST') {
+      final b = addRecurring(name: body['name'] as String, day: body['deliveryDay'] as int, items: items(body['items']), zoneId: body['zoneId'] as String);
+      b['frequency'] = body['frequency'];
+      b['address'] = body['address'];
+      return (_rb(b), 201);
+    }
+    final m = RegExp(r'^/v1/recurring-baskets/([^/]+)(/pause|/resume|/cancel)?$').firstMatch(path);
+    if (m != null) {
+      final found = recurring.where((b) => b['id'] == m.group(1));
+      if (found.isEmpty) return null;
+      final b = found.first;
+      final fee = (b['zone'] as Map)['feeRwf'] as int;
+      switch ((method, m.group(2))) {
+        case ('PATCH', null):
+          for (final k in ['name', 'frequency', 'deliveryDay', 'address', 'note']) {
+            if (body.containsKey(k)) b[k] = body[k];
+          }
+          if (body['items'] != null) {
+            b['_items'] = items(body['items']);
+            b['items'] = recurringLines(b['_items'] as Map<String, int>);
+            final next = b['next'] as Map<String, Object?>;
+            b['next'] = recurringDelivery(next['id'] as String, next['deliveryDate'] as String, b['_items'] as Map<String, int>, fee);
+          }
+        case ('POST', '/pause'):
+          b['status'] = 'paused';
+          b['pausedUntil'] = body['until'];
+          b['next'] = recurringDelivery('${b['id']}d${++_n}', '2027-02-05', b['_items'] as Map<String, int>, fee);
+        case ('POST', '/resume'):
+          b['status'] = 'active';
+          b['pausedUntil'] = null;
+          b['next'] = recurringDelivery('${b['id']}d${++_n}', '2027-01-01', b['_items'] as Map<String, int>, fee);
+        case ('POST', '/cancel'):
+          b['status'] = 'cancelled';
+          b['cancelledAt'] = '2026-12-22T10:00:00.000Z';
+          b['next'] = null;
+      }
+      return (_rb(b), 200);
+    }
+    final d = RegExp(r'^/v1/recurring-deliveries/([^/]+)/(items|skip)$').firstMatch(path);
+    if (d != null) {
+      final found = recurring.where((b) => (b['next'] as Map?)?['id'] == d.group(1));
+      if (found.isEmpty) return null;
+      final b = found.first;
+      final fee = (b['zone'] as Map)['feeRwf'] as int;
+      final next = b['next'] as Map<String, Object?>;
+      if (d.group(2) == 'items') {
+        b['next'] = recurringDelivery(next['id'] as String, next['deliveryDate'] as String, items(body['items']), fee, customised: true);
+      } else {
+        b['past'] = [
+          {...next, 'status': 'skipped', 'reason': 'customer', 'editable': false},
+          ...b['past'] as List,
+        ];
+        b['next'] = recurringDelivery('${b['id']}d${++_n}', '2027-01-08', b['_items'] as Map<String, int>, fee);
+      }
+      return (_rb(b), 200);
+    }
+    return null;
   }
 
   Map<String, Object?> _public(Map<String, Object?> p) => {...p}..remove('_phone');

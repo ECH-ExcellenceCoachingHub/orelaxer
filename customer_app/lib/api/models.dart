@@ -61,11 +61,19 @@ class ProductPage {
 }
 
 class DeliveryZone {
-  const DeliveryZone({required this.id, required this.name, required this.feeRwf});
+  const DeliveryZone({required this.id, required this.name, required this.feeRwf, this.deliveryDays = const []});
   final String id, name;
   final int feeRwf;
 
-  factory DeliveryZone.fromJson(Json j) => DeliveryZone(id: j['id'] as String, name: j['name'] as String, feeRwf: j['feeRwf'] as int);
+  /// ISO weekdays (1 Monday … 7 Sunday) with weekly-basket deliveries, set by admin.
+  final List<int> deliveryDays;
+
+  factory DeliveryZone.fromJson(Json j) => DeliveryZone(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        feeRwf: j['feeRwf'] as int,
+        deliveryDays: [for (final d in (j['deliveryDays'] as List?) ?? const []) d as int],
+      );
 }
 
 class BasketLine {
@@ -216,10 +224,14 @@ class Order {
     required this.lines,
     required this.payments,
     this.note,
+    this.deliveryDate,
   });
 
   final String id, number, zoneName, address, contactPhone;
   final String? note;
+
+  /// Kigali date ("2026-12-25") for orders from a weekly basket.
+  final String? deliveryDate;
   final OrderStatus status;
   final PaymentStatus paymentStatus;
   final DeliveryStatus deliveryStatus;
@@ -250,10 +262,242 @@ class Order {
         address: j['address'] as String,
         contactPhone: j['contactPhone'] as String,
         note: j['note'] as String?,
+        deliveryDate: j['deliveryDate'] as String?,
         createdAt: DateTime.parse(j['createdAt'] as String),
         lines: [for (final l in j['lines'] as List) OrderLine.fromJson(l as Json)],
         payments: [for (final p in j['payments'] as List) Payment.fromJson(p as Json)],
       );
+}
+
+/// Public settings set by admin (GET /v1/settings).
+class PublicSettings {
+  const PublicSettings({required this.weeklyBasketsEnabled, required this.recurringCutoffHours, this.supportPhone, this.supportWhatsapp, this.supportEmail});
+  final bool weeklyBasketsEnabled;
+
+  /// The edit deadline is this many hours before the delivery day starts.
+  final int recurringCutoffHours;
+  final String? supportPhone, supportWhatsapp, supportEmail;
+
+  factory PublicSettings.fromJson(Json j) => PublicSettings(
+        weeklyBasketsEnabled: j['weeklyBasketsEnabled'] as bool,
+        recurringCutoffHours: j['recurringCutoffHours'] as int,
+        supportPhone: j['supportPhone'] as String?,
+        supportWhatsapp: j['supportWhatsapp'] as String?,
+        supportEmail: j['supportEmail'] as String?,
+      );
+}
+
+enum Frequency {
+  weekly('weekly', 1),
+  fortnightly('fortnightly', 2),
+  fourWeekly('four_weekly', 4);
+
+  const Frequency(this.wire, this.weeks);
+  final String wire;
+  final int weeks;
+
+  static Frequency fromWire(String w) => values.firstWhere((f) => f.wire == w);
+}
+
+/// One item of a weekly basket or of one delivery, at today's price.
+class RecurringLine {
+  const RecurringLine({
+    required this.productId,
+    required this.slug,
+    required this.name,
+    required this.unit,
+    required this.priceRwf,
+    required this.available,
+    required this.quantity,
+    required this.lineTotalRwf,
+    this.imageUrl,
+  });
+
+  final String productId, slug, name, unit;
+  final String? imageUrl;
+  final int priceRwf, quantity, lineTotalRwf;
+  final bool available;
+
+  factory RecurringLine.fromJson(Json j) => RecurringLine(
+        productId: j['productId'] as String,
+        slug: j['slug'] as String,
+        name: j['name'] as String,
+        unit: j['unit'] as String,
+        priceRwf: j['priceRwf'] as int,
+        available: j['available'] as bool,
+        quantity: j['quantity'] as int,
+        lineTotalRwf: j['lineTotalRwf'] as int,
+        imageUrl: j['imageUrl'] as String?,
+      );
+}
+
+class RecurringOrderSummary {
+  const RecurringOrderSummary({required this.id, required this.number, required this.status, required this.paymentStatus, required this.deliveryStatus, required this.totalRwf});
+  final String id, number;
+  final OrderStatus status;
+  final PaymentStatus paymentStatus;
+  final DeliveryStatus deliveryStatus;
+  final int totalRwf;
+
+  bool get canPay => status != OrderStatus.cancelled && (paymentStatus == PaymentStatus.pending || Order.openPaymentStates.contains(paymentStatus));
+
+  factory RecurringOrderSummary.fromJson(Json j) => RecurringOrderSummary(
+        id: j['id'] as String,
+        number: j['number'] as String,
+        status: OrderStatus.fromWire(j['status'] as String),
+        paymentStatus: PaymentStatus.fromWire(j['paymentStatus'] as String),
+        deliveryStatus: DeliveryStatus.fromWire(j['deliveryStatus'] as String),
+        totalRwf: j['totalRwf'] as int,
+      );
+}
+
+class RecurringDelivery {
+  const RecurringDelivery({
+    required this.id,
+    required this.deliveryDate,
+    required this.cutoffAt,
+    required this.editable,
+    required this.status,
+    required this.customised,
+    required this.leftOut,
+    required this.items,
+    required this.subtotalRwf,
+    required this.deliveryFeeRwf,
+    required this.totalRwf,
+    this.reason,
+    this.order,
+  });
+
+  final String id;
+
+  /// Kigali date, "2026-12-25".
+  final String deliveryDate;
+  final DateTime cutoffAt;
+
+  /// Upcoming and before its deadline.
+  final bool editable;
+  final RecurringDeliveryStatus status;
+
+  /// Items changed for this delivery only.
+  final bool customised;
+
+  /// customer, paused, cancelled, zone_unavailable or nothing_available.
+  final String? reason;
+  final List<String> leftOut;
+  final List<RecurringLine> items;
+
+  /// Estimate: available items at today's prices, plus the zone fee.
+  final int subtotalRwf, deliveryFeeRwf, totalRwf;
+  final RecurringOrderSummary? order;
+
+  factory RecurringDelivery.fromJson(Json j) {
+    final estimate = j['estimate'] as Json;
+    return RecurringDelivery(
+      id: j['id'] as String,
+      deliveryDate: j['deliveryDate'] as String,
+      cutoffAt: DateTime.parse(j['cutoffAt'] as String),
+      editable: j['editable'] as bool,
+      status: RecurringDeliveryStatus.fromWire(j['status'] as String),
+      customised: j['customised'] as bool,
+      reason: j['reason'] as String?,
+      leftOut: [for (final s in j['leftOut'] as List) s as String],
+      items: [for (final l in j['items'] as List) RecurringLine.fromJson(l as Json)],
+      subtotalRwf: estimate['subtotalRwf'] as int,
+      deliveryFeeRwf: estimate['deliveryFeeRwf'] as int,
+      totalRwf: estimate['totalRwf'] as int,
+      order: j['order'] == null ? null : RecurringOrderSummary.fromJson(j['order'] as Json),
+    );
+  }
+}
+
+/// A weekly basket: the items every delivery contains, the schedule, the next
+/// delivery and the most recent past ones. Each delivery is paid on its own.
+class RecurringBasket {
+  const RecurringBasket({
+    required this.id,
+    required this.name,
+    required this.frequency,
+    required this.deliveryDay,
+    required this.zone,
+    required this.address,
+    required this.contactPhone,
+    required this.status,
+    required this.items,
+    required this.past,
+    this.note,
+    this.pausedUntil,
+    this.next,
+  });
+
+  final String id, name, address, contactPhone;
+  final String? note;
+  final Frequency frequency;
+
+  /// ISO weekday, 1 Monday … 7 Sunday.
+  final int deliveryDay;
+  final DeliveryZone zone;
+  final RecurringStatus status;
+
+  /// "2027-01-15" while paused.
+  final String? pausedUntil;
+  final List<RecurringLine> items;
+  final RecurringDelivery? next;
+
+  /// Newest first.
+  final List<RecurringDelivery> past;
+
+  factory RecurringBasket.fromJson(Json j) => RecurringBasket(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        frequency: Frequency.fromWire(j['frequency'] as String),
+        deliveryDay: j['deliveryDay'] as int,
+        zone: DeliveryZone.fromJson(j['zone'] as Json),
+        address: j['address'] as String,
+        contactPhone: j['contactPhone'] as String,
+        note: j['note'] as String?,
+        status: RecurringStatus.fromWire(j['status'] as String),
+        pausedUntil: j['pausedUntil'] as String?,
+        items: [for (final l in j['items'] as List) RecurringLine.fromJson(l as Json)],
+        next: j['next'] == null ? null : RecurringDelivery.fromJson(j['next'] as Json),
+        past: [for (final d in j['past'] as List) RecurringDelivery.fromJson(d as Json)],
+      );
+}
+
+/// The fields of a weekly basket the customer chooses.
+class RecurringBasketInput {
+  const RecurringBasketInput({
+    required this.name,
+    required this.frequency,
+    required this.deliveryDay,
+    required this.zoneId,
+    required this.address,
+    required this.items,
+    this.contactPhone,
+    this.note,
+  });
+
+  final String name, zoneId, address;
+  final String? contactPhone, note;
+  final Frequency frequency;
+  final int deliveryDay;
+
+  /// productId → quantity.
+  final Map<String, int> items;
+
+  Json toJson() => {
+        'name': name,
+        'frequency': frequency.wire,
+        'deliveryDay': deliveryDay,
+        'zoneId': zoneId,
+        'address': address,
+        if (contactPhone != null && contactPhone!.isNotEmpty) 'contactPhone': contactPhone,
+        'note': note ?? '',
+        'items': itemsJson(items),
+      };
+
+  static List<Json> itemsJson(Map<String, int> items) => [
+        for (final e in items.entries) {'productId': e.key, 'quantity': e.value},
+      ];
 }
 
 class User {

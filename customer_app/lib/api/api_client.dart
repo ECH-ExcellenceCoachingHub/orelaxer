@@ -71,6 +71,8 @@ class ApiClient {
 
   Future<List<DeliveryZone>> deliveryZones() async => [for (final z in await _get('/v1/delivery-zones') as List) DeliveryZone.fromJson(z as Json)];
 
+  Future<PublicSettings> settings() async => PublicSettings.fromJson(await _get('/v1/settings') as Json);
+
   /* ── Sign-in ────────────────────────────────────────────────────────── */
 
   /// Returns the normalised phone and how long until a new code may be sent.
@@ -157,6 +159,46 @@ class ApiClient {
 
   /// Asks the provider for news on a payment.
   Future<Payment> checkPayment(String paymentId) async => Payment.fromJson(await _authed('POST', '/v1/payments/${Uri.encodeComponent(paymentId)}/refresh') as Json);
+
+  /* ── Weekly baskets ─────────────────────────────────────────────────── */
+
+  Future<List<RecurringBasket>> recurringBaskets() async =>
+      [for (final b in await _authed('GET', '/v1/recurring-baskets') as List) RecurringBasket.fromJson(b as Json)];
+
+  /// null when the basket isn't theirs or doesn't exist.
+  Future<RecurringBasket?> recurringBasket(String id) async {
+    try {
+      return RecurringBasket.fromJson(await _authed('GET', '/v1/recurring-baskets/${Uri.encodeComponent(id)}') as Json);
+    } on ApiException catch (e) {
+      if (e.status == 404 || e.status == 400) return null;
+      rethrow;
+    }
+  }
+
+  Future<RecurringBasket> createRecurringBasket(RecurringBasketInput input) async =>
+      RecurringBasket.fromJson(await _authed('POST', '/v1/recurring-baskets', body: input.toJson()) as Json);
+
+  Future<RecurringBasket> updateRecurringBasket(String id, RecurringBasketInput input) async =>
+      RecurringBasket.fromJson(await _authed('PATCH', '/v1/recurring-baskets/${Uri.encodeComponent(id)}', body: input.toJson()) as Json);
+
+  /// No delivery before [until] ("2027-01-15", Kigali).
+  Future<RecurringBasket> pauseRecurringBasket(String id, String until) async =>
+      RecurringBasket.fromJson(await _authed('POST', '/v1/recurring-baskets/${Uri.encodeComponent(id)}/pause', body: {'until': until}) as Json);
+
+  Future<RecurringBasket> resumeRecurringBasket(String id) async =>
+      RecurringBasket.fromJson(await _authed('POST', '/v1/recurring-baskets/${Uri.encodeComponent(id)}/resume') as Json);
+
+  Future<RecurringBasket> cancelRecurringBasket(String id, {String? reason}) async => RecurringBasket.fromJson(
+        await _authed('POST', '/v1/recurring-baskets/${Uri.encodeComponent(id)}/cancel', body: {if (reason != null && reason.isNotEmpty) 'reason': reason}) as Json,
+      );
+
+  /// Changes the items of one upcoming delivery only.
+  Future<RecurringBasket> setDeliveryItems(String deliveryId, Map<String, int> items) async => RecurringBasket.fromJson(
+        await _authed('PUT', '/v1/recurring-deliveries/${Uri.encodeComponent(deliveryId)}/items', body: {'items': RecurringBasketInput.itemsJson(items)}) as Json,
+      );
+
+  Future<RecurringBasket> skipDelivery(String deliveryId) async =>
+      RecurringBasket.fromJson(await _authed('POST', '/v1/recurring-deliveries/${Uri.encodeComponent(deliveryId)}/skip') as Json);
 
   /* ── Plumbing ───────────────────────────────────────────────────────── */
 
