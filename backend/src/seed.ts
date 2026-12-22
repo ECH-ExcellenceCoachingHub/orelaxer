@@ -6,6 +6,7 @@
  *
  *   npm run db:seed
  *   ADMIN_PHONE=0788123456 npm run db:seed   # also makes that account an admin
+ *   DRIVER_PHONE=0788654321 npm run db:seed  # and that one a driver
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -178,9 +179,29 @@ async function main() {
     });
   }
 
+  const driverPhone = process.env.DRIVER_PHONE
+    ? normalizeRwandaPhone(process.env.DRIVER_PHONE)
+    : null;
+  if (process.env.DRIVER_PHONE && !driverPhone) {
+    throw new Error('DRIVER_PHONE is not a Rwandan mobile number.');
+  }
+  if (driverPhone) {
+    if (driverPhone === adminPhone) {
+      throw new Error(
+        'ADMIN_PHONE and DRIVER_PHONE must be different numbers.',
+      );
+    }
+    await prisma.user.upsert({
+      where: { phone: driverPhone },
+      create: { phone: driverPhone, name: 'Test driver', role: 'driver' },
+      update: { role: 'driver' },
+    });
+  }
+
   console.log(
     `Sample data ready: ${categories.length} categories, ${products.length} products, ${zones.length} zones` +
-      (adminPhone ? `, admin ${adminPhone}` : ''),
+      (adminPhone ? `, admin ${adminPhone}` : '') +
+      (driverPhone ? `, driver ${driverPhone}` : ''),
   );
 }
 

@@ -8,6 +8,7 @@ import {
   RecurringDeliveryStatus,
   RecurringStatus,
   TranslationStatus,
+  TripStatus,
 } from '../generated/prisma/enums.js';
 
 /**
@@ -33,6 +34,7 @@ const enums: Record<string, Record<string, string>> = {
   booking: BookingStatus,
   recurring: RecurringStatus,
   'recurring-delivery': RecurringDeliveryStatus,
+  trip: TripStatus,
   translation: TranslationStatus,
 };
 

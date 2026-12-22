@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module.js';
 import { SmsModule } from './auth/sms/sms.module.js';
 import { AppConfigModule } from './config/config.module.js';
+import { DispatchModule } from './dispatch/dispatch.module.js';
 import { HealthController } from './health/health.controller.js';
 import { MallModule } from './mall.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -20,6 +21,7 @@ import { UsersController } from './users/users.controller.js';
     AuthModule,
     MallModule,
     RecurringModule,
+    DispatchModule,
   ],
   controllers: [HealthController, UsersController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

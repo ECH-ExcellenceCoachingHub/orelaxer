@@ -78,6 +78,13 @@ enum RecurringDeliveryStatus {
   missed
 }
 
+/// A driver's delivery trip for one day.
+enum TripStatus {
+  planned
+  on_trip
+  finished
+}
+
 enum TranslationStatus {
   draft
   machine_suggested
@@ -119,6 +126,7 @@ model User {
   basketItems      BasketItem[]
   orders           Order[]
   recurringBaskets RecurringBasket[]
+  deliveryRuns     DeliveryRun[]
 
   @@map("users")
 }
@@ -294,8 +302,12 @@ model Order {
   note            String?
   /// Idempotency-Key from the client, so a retried checkout can't create two orders.
   clientRequestId String?        @map("client_request_id")
-  /// Set for orders with a planned delivery day (repeating baskets).
+  /// Set for orders with a planned delivery day (repeating baskets), and
+  /// when the order is put on a delivery run.
   deliveryDate    DateTime?      @map("delivery_date") @db.Date
+  /// 4 digits the customer gives the driver at the door (proof of delivery).
+  /// Set when the order is put on a delivery run.
+  deliveryCode    String?        @map("delivery_code")
   createdAt       DateTime       @default(now()) @map("created_at")
   updatedAt       DateTime       @updatedAt @map("updated_at")
   cancelledAt     DateTime?      @map("cancelled_at")
@@ -305,6 +317,7 @@ model Order {
   lines             OrderLine[]
   payments          Payment[]
   recurringDelivery RecurringDelivery?
+  deliveryStops     DeliveryStop[]
 
   @@unique([userId, clientRequestId])
   @@index([userId, createdAt])
@@ -463,4 +476,82 @@ model RecurringDeliveryItem {
 
   @@id([deliveryId, productId])
   @@map("recurring_delivery_items")
+}
+
+// ---------------------------------------------------------------------------
+// Dispatch, driver app and tracking (phase 4)
+// ---------------------------------------------------------------------------
+
+/// A driver's trip on one day (ADM-030): an ordered list of stops. Admin can
+/// change the stops until the driver starts the trip.
+model DeliveryRun {
+  id         String     @id @default(uuid()) @db.Uuid
+  driverId   String     @map("driver_id") @db.Uuid
+  /// Kigali calendar day.
+  date       DateTime   @db.Date
+  status     TripStatus @default(planned)
+  startedAt  DateTime?  @map("started_at")
+  finishedAt DateTime?  @map("finished_at")
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+
+  driver    User             @relation(fields: [driverId], references: [id])
+  stops     DeliveryStop[]
+  locations DriverLocation[]
+
+  @@index([driverId, date])
+  @@index([date])
+  @@map("delivery_runs")
+}
+
+/// How a stop ended. The order's delivery status follows it.
+enum StopOutcome {
+  delivered
+  failed
+}
+
+/// One order on a run. An order that failed can go on a later run, so an order
+/// may have several stops, but only one without an outcome (partial unique index).
+model DeliveryStop {
+  id          String       @id @default(uuid()) @db.Uuid
+  runId       String       @map("run_id") @db.Uuid
+  orderId     String       @map("order_id") @db.Uuid
+  /// 1, 2, 3 … in driving order.
+  position    Int
+  arrivedAt   DateTime?    @map("arrived_at")
+  completedAt DateTime?    @map("completed_at")
+  outcome     StopOutcome?
+  /// customer_absent, wrong_address, refused, unreachable, unsafe or other.
+  failReason  String?      @map("fail_reason")
+  note        String?
+  /// The customer's code was checked at the door.
+  codeChecked Boolean      @default(false) @map("code_checked")
+  /// SMS that the driver is heading to them was sent.
+  notifiedAt  DateTime?    @map("notified_at")
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  run   DeliveryRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  order Order       @relation(fields: [orderId], references: [id])
+
+  @@unique([runId, position])
+  @@index([orderId])
+  @@map("delivery_stops")
+}
+
+/// GPS points from the driver's phone, accepted only while the trip is on.
+/// Customers see a position only when theirs is the next stop.
+model DriverLocation {
+  id         BigInt   @id @default(autoincrement())
+  runId      String   @map("run_id") @db.Uuid
+  lat        Float
+  lng        Float
+  /// Metres, as reported by the phone.
+  accuracyM  Float?   @map("accuracy_m")
+  recordedAt DateTime @map("recorded_at")
+  receivedAt DateTime @default(now()) @map("received_at")
+
+  run DeliveryRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, recordedAt])
+  @@map("driver_locations")
 }

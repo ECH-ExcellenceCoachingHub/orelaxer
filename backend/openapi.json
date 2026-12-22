@@ -1768,6 +1768,640 @@
           "admin"
         ]
       }
+    },
+    "/v1/admin/drivers": {
+      "get": {
+        "operationId": "AdminDispatchController_drivers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminDriverDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminDispatchController_addDriver",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDriverDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDriverDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/drivers/{id}": {
+      "delete": {
+        "operationId": "AdminDispatchController_removeDriver",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/dispatch": {
+      "get": {
+        "operationId": "AdminDispatchController_board",
+        "parameters": [
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "description": "Kigali day. Defaults to today.",
+            "schema": {
+              "example": "2026-12-25",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/fleet": {
+      "get": {
+        "operationId": "AdminDispatchController_fleet",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RunDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/delivery-runs": {
+      "post": {
+        "operationId": "AdminDispatchController_createRun",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRunDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/delivery-runs/{id}/stops": {
+      "put": {
+        "operationId": "AdminDispatchController_setStops",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunStopsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/delivery-runs/{id}": {
+      "delete": {
+        "operationId": "AdminDispatchController_deleteRun",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/orders/{id}/status": {
+      "patch": {
+        "operationId": "AdminDispatchController_setOrderStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetOrderStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/driver/runs": {
+      "get": {
+        "operationId": "DriverController_runs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RunDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/runs/{id}": {
+      "get": {
+        "operationId": "DriverController_run",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/runs/{id}/start": {
+      "post": {
+        "operationId": "DriverController_start",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/runs/{id}/finish": {
+      "post": {
+        "operationId": "DriverController_finish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/locations": {
+      "post": {
+        "operationId": "DriverController_locations",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationBatchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationResultDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/stops/{id}/arrive": {
+      "post": {
+        "operationId": "DriverController_arrive",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/stops/{id}/deliver": {
+      "post": {
+        "operationId": "DriverController_deliver",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliverStopDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/driver/stops/{id}/fail": {
+      "post": {
+        "operationId": "DriverController_fail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FailStopDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "driver"
+        ]
+      }
+    },
+    "/v1/orders/{id}/tracking": {
+      "get": {
+        "operationId": "TrackingController_tracking",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackingDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "orders"
+        ]
+      }
     }
   },
   "info": {
@@ -3609,6 +4243,640 @@
           "missed",
           "reminded",
           "resumed"
+        ]
+      },
+      "AdminDriverDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string"
+          },
+          "runsToday": {
+            "type": "number",
+            "description": "Runs today (Kigali)."
+          },
+          "onTrip": {
+            "type": "boolean",
+            "description": "A trip is on the road now."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "phone",
+          "runsToday",
+          "onTrip"
+        ]
+      },
+      "AddDriverDto": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "example": "0788123456"
+          },
+          "name": {
+            "type": "string",
+            "example": "Jean Bosco"
+          }
+        },
+        "required": [
+          "phone",
+          "name"
+        ]
+      },
+      "StopOrderDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string",
+            "example": "ORX-000123"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "paymentStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "deliveryStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryStatus"
+              }
+            ]
+          },
+          "zoneName": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPhone": {
+            "type": "string"
+          },
+          "itemCount": {
+            "type": "number"
+          },
+          "totalRwf": {
+            "type": "number"
+          },
+          "deliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-25"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "status",
+          "paymentStatus",
+          "deliveryStatus",
+          "zoneName",
+          "address",
+          "note",
+          "customerName",
+          "contactPhone",
+          "itemCount",
+          "totalRwf",
+          "deliveryDate"
+        ]
+      },
+      "TripStatus": {
+        "type": "string",
+        "enum": [
+          "planned",
+          "on_trip",
+          "finished"
+        ]
+      },
+      "DriverDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "phone"
+        ]
+      },
+      "StopDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "position": {
+            "type": "number"
+          },
+          "arrivedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "completedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "outcome": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "delivered",
+              "failed"
+            ]
+          },
+          "failReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "customer_absent",
+              "wrong_address",
+              "refused",
+              "unreachable",
+              "unsafe",
+              "other"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "codeChecked": {
+            "type": "boolean"
+          },
+          "order": {
+            "$ref": "#/components/schemas/StopOrderDto"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "arrivedAt",
+          "completedAt",
+          "outcome",
+          "failReason",
+          "note",
+          "codeChecked",
+          "order"
+        ]
+      },
+      "LocationDto": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "recordedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lat",
+          "lng",
+          "recordedAt"
+        ]
+      },
+      "RunDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-12-25"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TripStatus"
+              }
+            ]
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "finishedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "driver": {
+            "$ref": "#/components/schemas/DriverDto"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StopDto"
+            }
+          },
+          "lastLocation": {
+            "nullable": true,
+            "description": "Last GPS point (admin and driver only).",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocationDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "status",
+          "startedAt",
+          "finishedAt",
+          "driver",
+          "stops",
+          "lastLocation"
+        ]
+      },
+      "BoardDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-12-25"
+          },
+          "ready": {
+            "description": "Paid orders not on a run yet, due on or before this day.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StopOrderDto"
+            }
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RunDto"
+            }
+          },
+          "drivers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminDriverDto"
+            }
+          }
+        },
+        "required": [
+          "date",
+          "ready",
+          "runs",
+          "drivers"
+        ]
+      },
+      "CreateRunDto": {
+        "type": "object",
+        "properties": {
+          "orderIds": {
+            "description": "Orders in driving order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "driverId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-12-25"
+          }
+        },
+        "required": [
+          "orderIds",
+          "driverId",
+          "date"
+        ]
+      },
+      "RunStopsDto": {
+        "type": "object",
+        "properties": {
+          "orderIds": {
+            "description": "Orders in driving order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "orderIds"
+        ]
+      },
+      "SetOrderStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "procuring",
+              "packed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "LocationPointDto": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "example": -1.9441
+          },
+          "lng": {
+            "type": "number",
+            "example": 30.0619
+          },
+          "accuracyM": {
+            "type": "number",
+            "description": "Metres."
+          },
+          "recordedAt": {
+            "type": "string",
+            "description": "When the phone took the reading."
+          }
+        },
+        "required": [
+          "lat",
+          "lng",
+          "recordedAt"
+        ]
+      },
+      "LocationBatchDto": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "points": {
+            "description": "Sent in batches; queued points arrive late, oldest first.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocationPointDto"
+            }
+          }
+        },
+        "required": [
+          "runId",
+          "points"
+        ]
+      },
+      "LocationResultDto": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "number"
+          },
+          "dropped": {
+            "type": "number",
+            "description": "Points dropped as outside the trip."
+          }
+        },
+        "required": [
+          "accepted",
+          "dropped"
+        ]
+      },
+      "DeliverStopDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "4821",
+            "description": "The code the customer reads out."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "FailStopDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "customer_absent",
+              "wrong_address",
+              "refused",
+              "unreachable",
+              "unsafe",
+              "other"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "TimelineStepDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "received",
+              "paid",
+              "preparing",
+              "ready",
+              "out_for_delivery",
+              "delivered"
+            ]
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "key",
+          "done",
+          "at"
+        ]
+      },
+      "TripViewDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "on_the_way",
+              "next",
+              "paused"
+            ]
+          },
+          "stopsBefore": {
+            "type": "number"
+          },
+          "position": {
+            "nullable": true,
+            "description": "Only when this is the next stop.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocationDto"
+              }
+            ]
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "state",
+          "stopsBefore",
+          "position",
+          "lastSeenAt"
+        ]
+      },
+      "TrackingDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "paymentStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "deliveryStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryStatus"
+              }
+            ]
+          },
+          "deliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-25"
+          },
+          "deliveryCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Give it to the driver at the door. Shown while a driver has the order."
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineStepDto"
+            }
+          },
+          "driver": {
+            "nullable": true,
+            "description": "Only while the order is on the way.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DriverDto"
+              }
+            ]
+          },
+          "trip": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TripViewDto"
+              }
+            ]
+          },
+          "failReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "customer_absent",
+              "wrong_address",
+              "refused",
+              "unreachable",
+              "unsafe",
+              "other"
+            ],
+            "description": "Why the last attempt failed."
+          }
+        },
+        "required": [
+          "orderId",
+          "status",
+          "paymentStatus",
+          "deliveryStatus",
+          "deliveryDate",
+          "deliveryCode",
+          "timeline",
+          "driver",
+          "trip",
+          "failReason"
         ]
       }
     }

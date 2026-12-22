@@ -73,9 +73,17 @@ describe('app wiring', () => {
       '/health/ready',
       '/v1/admin/categories',
       '/v1/admin/categories/{id}',
+      '/v1/admin/delivery-runs',
+      '/v1/admin/delivery-runs/{id}',
+      '/v1/admin/delivery-runs/{id}/stops',
       '/v1/admin/delivery-zones',
       '/v1/admin/delivery-zones/{id}',
+      '/v1/admin/dispatch',
+      '/v1/admin/drivers',
+      '/v1/admin/drivers/{id}',
+      '/v1/admin/fleet',
       '/v1/admin/orders',
+      '/v1/admin/orders/{id}/status',
       '/v1/admin/products',
       '/v1/admin/products/{id}',
       '/v1/admin/recurring-baskets',
@@ -92,11 +100,20 @@ describe('app wiring', () => {
       '/v1/categories',
       '/v1/checkout',
       '/v1/delivery-zones',
+      '/v1/driver/locations',
+      '/v1/driver/runs',
+      '/v1/driver/runs/{id}',
+      '/v1/driver/runs/{id}/finish',
+      '/v1/driver/runs/{id}/start',
+      '/v1/driver/stops/{id}/arrive',
+      '/v1/driver/stops/{id}/deliver',
+      '/v1/driver/stops/{id}/fail',
       '/v1/me',
       '/v1/orders',
       '/v1/orders/{id}',
       '/v1/orders/{id}/cancel',
       '/v1/orders/{id}/payments',
+      '/v1/orders/{id}/tracking',
       '/v1/payments/itecpay/callback',
       '/v1/payments/{id}/refresh',
       '/v1/products',
@@ -118,5 +135,7 @@ describe('app wiring', () => {
     await http().post('/v1/checkout').send({}).expect(401);
     await http().get('/v1/recurring-baskets').expect(401);
     await http().post('/v1/admin/recurring/run').expect(401);
+    await http().get('/v1/driver/runs').expect(401);
+    await http().get('/v1/admin/dispatch').expect(401);
   });
 });

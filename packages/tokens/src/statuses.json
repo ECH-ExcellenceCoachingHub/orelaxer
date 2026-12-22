@@ -69,6 +69,14 @@
         { "id": "missed", "label": "Not delivered", "tone": "error", "icon": "alert" }
       ]
     },
+    "trip": {
+      "description": "A driver's delivery trip for one day. Each order on it keeps its own delivery status.",
+      "values": [
+        { "id": "planned", "label": "Planned", "tone": "neutral", "icon": "clock" },
+        { "id": "on_trip", "label": "On the road", "tone": "info", "icon": "truck" },
+        { "id": "finished", "label": "Finished", "tone": "success", "icon": "check" }
+      ]
+    },
     "translation": {
       "description": "Review state of a French or Kinyarwanda string. Only approved text ships; otherwise English is shown.",
       "values": [

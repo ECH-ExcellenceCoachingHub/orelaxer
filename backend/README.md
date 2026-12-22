@@ -127,6 +127,39 @@ Not yet built:
 - Delivery time windows, holidays, and SMS or push reminders in French and Kinyarwanda.
 - Price-change confirmation after procurement (WB-015). That needs supplier pricing, which comes in phase 6.
 
+## Dispatch, driver app and tracking
+
+| Who | Routes |
+|---|---|
+| Admin | `GET/POST /v1/admin/drivers {phone, name}`, `DELETE /v1/admin/drivers/:id` (gives or takes away the driver role) |
+| Admin | `GET /v1/admin/dispatch?date=` (paid orders ready to go out, the day's trips, drivers), `GET /v1/admin/fleet` (trips on the road, last position) |
+| Admin | `POST /v1/admin/delivery-runs {driverId, date, orderIds}`, `PUT /v1/admin/delivery-runs/:id/stops {orderIds}`, `DELETE /v1/admin/delivery-runs/:id` (before the trip starts) |
+| Admin | `PATCH /v1/admin/orders/:id/status {status}`: confirmed, procuring or packed |
+| Driver | `GET /v1/driver/runs`, `GET /v1/driver/runs/:id`, `POST /v1/driver/runs/:id/start`, `/finish` |
+| Driver | `POST /v1/driver/locations {runId, points}`, `POST /v1/driver/stops/:id/arrive`, `/deliver {code}`, `/fail {reason, note?}` |
+| Customer | `GET /v1/orders/:id/tracking` |
+
+How a delivery moves:
+
+1. **Dispatch:** admin puts paid orders on a driver's trip for a day, in driving order. Each order gets a 4-digit delivery code and its delivery status becomes "Driver assigned". Until the trip starts, admin can add, remove or reorder stops, or delete the trip. An order is on at most one trip at a time; the database enforces this.
+2. **Start:** the driver starts the trip. Its orders become "On the way", each customer gets their code by SMS, and the first customer is told the driver is heading to them.
+3. **GPS:** the app sends points in batches while the trip is on. Points from before the start or after the end are dropped, so a queue sent late can't record anything outside the trip.
+4. **At the door:** "delivered" needs the customer's code. The order becomes Delivered and Completed. "Failed" needs a reason: customer_absent, wrong_address, refused, unreachable, unsafe or other. The customer gets an SMS. Either way, the next customer is told the driver is heading to them.
+5. **Finish:** every stop must have an outcome first. Failed orders become "Returned" and show up on the board again, ready for another trip.
+
+Every driver action is safe to send twice, so the app can queue actions offline and retry them.
+
+What a customer sees on tracking:
+
+- a timeline: received, paid, preparing, ready, on the way, delivered;
+- the delivery code while a driver has the order;
+- the driver's first name and phone only while the order is on the way;
+- how many stops come before theirs;
+- the driver's exact position only when theirs is the next stop, so the route never reveals other customers' addresses;
+- "paused", with the time the driver was last seen, after 5 minutes without GPS.
+
+Payment status is never changed here.
+
 ## Rules
 
 - Order, payment, delivery and booking status are separate fields. A test fails if the database enums and `statuses.json` drift apart.

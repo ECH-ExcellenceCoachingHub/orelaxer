@@ -53,7 +53,8 @@ export async function createTestApp(): Promise<TestApp> {
 
   const prisma = app.get(PrismaService);
   await prisma.$executeRawUnsafe(`
-    TRUNCATE TABLE recurring_delivery_items, recurring_deliveries,
+    TRUNCATE TABLE driver_locations, delivery_stops, delivery_runs,
+      recurring_delivery_items, recurring_deliveries,
       recurring_basket_items, recurring_baskets, payments, order_lines, orders,
       basket_items, products, categories, suppliers, delivery_zones,
       refresh_tokens, otp_challenges, users

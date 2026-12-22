@@ -74,6 +74,14 @@ export const RECURRING_DELIVERY_STATUSES = [
 ] as const satisfies readonly StatusMeta[];
 export type RecurringDeliveryStatus = (typeof RECURRING_DELIVERY_STATUSES)[number]["id"];
 
+/** A driver's delivery trip for one day. Each order on it keeps its own delivery status. */
+export const TRIP_STATUSES = [
+  {"id":"planned","label":"Planned","tone":"neutral","icon":"clock"},
+  {"id":"on_trip","label":"On the road","tone":"info","icon":"truck"},
+  {"id":"finished","label":"Finished","tone":"success","icon":"check"},
+] as const satisfies readonly StatusMeta[];
+export type TripStatus = (typeof TRIP_STATUSES)[number]["id"];
+
 /** Review state of a French or Kinyarwanda string. Only approved text ships; otherwise English is shown. */
 export const TRANSLATION_STATUSES = [
   {"id":"draft","label":"Draft","tone":"neutral","icon":"edit"},
@@ -90,6 +98,7 @@ export const STATUS_KINDS = {
   booking: BOOKING_STATUSES,
   recurring: RECURRING_STATUSES,
   recurringDelivery: RECURRING_DELIVERY_STATUSES,
+  trip: TRIP_STATUSES,
   translation: TRANSLATION_STATUSES,
 } as const;
 export type StatusKind = keyof typeof STATUS_KINDS;

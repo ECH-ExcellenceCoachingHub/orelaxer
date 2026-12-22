@@ -157,6 +157,27 @@ enum RecurringDeliveryStatus implements OrxStatus {
       values.firstWhere((s) => s.wire == wire, orElse: () => throw ArgumentError.value(wire, 'wire', 'Unknown recurring-delivery status'));
 }
 
+/// A driver's delivery trip for one day. Each order on it keeps its own delivery status.
+enum TripStatus implements OrxStatus {
+  planned('planned', 'Planned', OrxTone.neutral, OrxStatusIcon.clock),
+  onTrip('on_trip', 'On the road', OrxTone.info, OrxStatusIcon.truck),
+  finished('finished', 'Finished', OrxTone.success, OrxStatusIcon.check);
+
+  const TripStatus(this.wire, this.label, this.tone, this.icon);
+  @override
+  final String wire;
+  /// English source label. Translated labels come from the reviewed ARB files.
+  @override
+  final String label;
+  @override
+  final OrxTone tone;
+  @override
+  final OrxStatusIcon icon;
+
+  static TripStatus fromWire(String wire) =>
+      values.firstWhere((s) => s.wire == wire, orElse: () => throw ArgumentError.value(wire, 'wire', 'Unknown trip status'));
+}
+
 /// Review state of a French or Kinyarwanda string. Only approved text ships; otherwise English is shown.
 enum TranslationStatus implements OrxStatus {
   draft('draft', 'Draft', OrxTone.neutral, OrxStatusIcon.edit),
