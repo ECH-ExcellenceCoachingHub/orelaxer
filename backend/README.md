@@ -80,7 +80,7 @@ How checkout and payment work:
 
 Nothing is deleted from the catalogue. Switching `active` off hides a record, and `inStock: false` keeps a product visible but out of baskets. Money is whole RWF, and the database rejects zero or negative prices and totals that don't add up.
 
-**Payments in development:** `PAYMENT_PROVIDER=fake` approves every payment, except when the payer number ends in 0, which is declined. For real payments, set `PAYMENT_PROVIDER=itecpay` and the ITEC Pay keys (see `.env.example`). Only mobile money is supported for now; card payments aren't yet.
+**Payments in development:** `PAYMENT_PROVIDER=fake` approves every payment, except when the payer number ends in 0, which is declined. For real payments, set the ITEC Pay keys (`ITECPAY_API_KEY_MOBILE_MONEY`, `ITECPAY_API_KEY_AIRTEL_MONEY`; see `.env.example`). Production uses ITEC Pay by default; on a development machine also set `PAYMENT_PROVIDER=itecpay`, otherwise payments stay fake. Only mobile money is supported for now; card payments aren't yet.
 
 **Sample data:** `npm run db:seed` adds placeholder categories, products and delivery zones. `ADMIN_PHONE=07… npm run db:seed` also makes that number an admin. It refuses to run in production.
 

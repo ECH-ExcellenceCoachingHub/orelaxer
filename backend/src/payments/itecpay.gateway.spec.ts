@@ -7,8 +7,8 @@ import {
 
 const config = testConfig({
   PAYMENT_PROVIDER: 'itecpay',
-  ITECPAY_KEY_MTN: 'mtn-key',
-  ITECPAY_KEY_AIRTEL: 'airtel-key',
+  ITECPAY_API_KEY_MOBILE_MONEY: 'mtn-key',
+  ITECPAY_API_KEY_AIRTEL_MONEY: 'airtel-key',
 });
 
 function respond(body: unknown, status = 200) {

@@ -114,8 +114,8 @@ export class ItecPayGateway implements PaymentGateway {
   private key(method: PaymentMethod): string {
     const key =
       method === 'mtn_momo'
-        ? this.config.get('ITECPAY_KEY_MTN')
-        : this.config.get('ITECPAY_KEY_AIRTEL');
+        ? this.config.get('ITECPAY_API_KEY_MOBILE_MONEY')
+        : this.config.get('ITECPAY_API_KEY_AIRTEL_MONEY');
     if (!key) throw new Error(`No ITEC Pay key configured for ${method}`);
     return key;
   }

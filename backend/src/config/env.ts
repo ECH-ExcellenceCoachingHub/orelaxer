@@ -10,6 +10,18 @@ const csv = z
       .filter(Boolean),
   );
 
+/** A rate from 0 to 1, e.g. 0.03 for 3%. */
+const fraction = z.coerce.number().min(0).max(1).optional();
+
+function paymentProvider(env: {
+  NODE_ENV: string;
+  PAYMENT_PROVIDER?: 'fake' | 'itecpay';
+}): 'fake' | 'itecpay' {
+  return (
+    env.PAYMENT_PROVIDER ?? (env.NODE_ENV === 'production' ? 'itecpay' : 'fake')
+  );
+}
+
 export const envSchema = z
   .object({
     NODE_ENV: z
@@ -38,12 +50,41 @@ export const envSchema = z
 
     /**
      * Who collects payments. "fake" approves in development and tests (a payer
-     * phone ending in 0 is declined) and is refused in production.
+     * phone ending in 0 is declined) and is refused in production. When not
+     * set: ITEC Pay in production, fake everywhere else, so a developer's
+     * machine never charges real money by accident.
      */
-    PAYMENT_PROVIDER: z.enum(['fake', 'itecpay']).default('fake'),
+    PAYMENT_PROVIDER: z.enum(['fake', 'itecpay']).optional(),
     ITECPAY_BASE_URL: z.string().url().default('https://pay.itecpay.rw'),
-    ITECPAY_KEY_MTN: z.string().min(1).optional(),
-    ITECPAY_KEY_AIRTEL: z.string().min(1).optional(),
+    /** ITEC Pay key for MTN MoMo. */
+    ITECPAY_API_KEY_MOBILE_MONEY: z.string().min(1).optional(),
+    ITECPAY_API_KEY_AIRTEL_MONEY: z.string().min(1).optional(),
+    /** Accepted for later: card payments aren't offered yet. */
+    ITECPAY_API_KEY_CARD: z.string().min(1).optional(),
+    /**
+     * Accepted for later. Callbacks are never trusted as they arrive: the API
+     * re-checks every payment with ITEC Pay before changing its status.
+     */
+    ITECPAY_CALLBACK_SECRET: z.string().min(1).optional(),
+    /** Where ITEC Pay should send callbacks: https://<api-host>/v1/payments/itecpay/callback */
+    ITECPAY_CALLBACK_URL: z.string().url().optional(),
+    /** ITEC Pay's fee per method as a fraction (0.03 = 3%). Recorded for reports; customers pay the order total. */
+    ITECPAY_COMMISSION_DEFAULT: fraction,
+    ITECPAY_COMMISSION_MTN_MOMO: fraction,
+    ITECPAY_COMMISSION_AIRTEL_MONEY: fraction,
+    ITECPAY_COMMISSION_CARD: fraction,
+    /**
+     * File storage (S3, served through CloudFront) for product photos and
+     * proof of delivery. Set all of the access key, secret, region and bucket,
+     * or none.
+     */
+    AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
+    AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    AWS_REGION: z.string().min(1).optional(),
+    S3_BUCKET_NAME: z.string().min(1).optional(),
+    S3_BUCKET_URL: z.string().url().optional(),
+    CLOUDFRONT_URL: z.string().url().optional(),
+
     /** A payment still unconfirmed after this long is marked expired. */
     PAYMENT_PENDING_MINUTES: z.coerce.number().int().positive().default(15),
 
@@ -61,6 +102,7 @@ export const envSchema = z
       .transform((v) => (v === undefined ? undefined : v === 'on')),
   })
   .superRefine((env, ctx) => {
+    const provider = paymentProvider(env);
     if (env.NODE_ENV === 'production' && env.SMS_PROVIDER === 'console') {
       ctx.addIssue({
         code: 'custom',
@@ -69,7 +111,7 @@ export const envSchema = z
           'The console SMS provider prints sign-in codes to the log and cannot run in production.',
       });
     }
-    if (env.NODE_ENV === 'production' && env.PAYMENT_PROVIDER === 'fake') {
+    if (env.NODE_ENV === 'production' && provider === 'fake') {
       ctx.addIssue({
         code: 'custom',
         path: ['PAYMENT_PROVIDER'],
@@ -78,18 +120,35 @@ export const envSchema = z
       });
     }
     if (
-      env.PAYMENT_PROVIDER === 'itecpay' &&
-      !env.ITECPAY_KEY_MTN &&
-      !env.ITECPAY_KEY_AIRTEL
+      provider === 'itecpay' &&
+      !env.ITECPAY_API_KEY_MOBILE_MONEY &&
+      !env.ITECPAY_API_KEY_AIRTEL_MONEY
     ) {
       ctx.addIssue({
         code: 'custom',
-        path: ['ITECPAY_KEY_MTN'],
+        path: ['ITECPAY_API_KEY_MOBILE_MONEY'],
         message:
-          'ITEC Pay needs at least one API key (ITECPAY_KEY_MTN or ITECPAY_KEY_AIRTEL).',
+          'ITEC Pay needs at least one API key (ITECPAY_API_KEY_MOBILE_MONEY or ITECPAY_API_KEY_AIRTEL_MONEY).',
       });
     }
-  });
+    const storage = [
+      'AWS_ACCESS_KEY_ID',
+      'AWS_SECRET_ACCESS_KEY',
+      'AWS_REGION',
+      'S3_BUCKET_NAME',
+    ] as const;
+    const set = storage.filter((k) => env[k]);
+    if (set.length > 0 && set.length < storage.length) {
+      for (const k of storage.filter((k) => !env[k])) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [k],
+          message: `File storage is half set up: add ${k}, or remove the other storage settings.`,
+        });
+      }
+    }
+  })
+  .transform((env) => ({ ...env, PAYMENT_PROVIDER: paymentProvider(env) }));
 
 export type Env = z.infer<typeof envSchema>;
 
