@@ -7,6 +7,6 @@
     "tokens:check": "node packages/tokens/build.mjs --check",
     "check:styles": "node packages/tokens/check-styles.mjs",
     "test:tokens": "node --test packages/tokens/*.test.mjs",
-    "check": "npm run tokens:check && npm run check:styles && npm run test:tokens && npm --prefix web run check"
+    "check": "npm run tokens:check && npm run check:styles && npm run test:tokens && npm --prefix web run check && npm --prefix backend run check"
   }
 }

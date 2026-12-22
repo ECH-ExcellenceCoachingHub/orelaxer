@@ -4,13 +4,13 @@ ORELAXER is a Rwandan Mall (groceries and household goods, including weekly bask
 
 | Folder | What it is | Stack |
 |---|---|---|
-| `backend/` (added in phase 2a) | API for every client: accounts, catalogue, baskets, orders, payments, delivery, travel, suppliers | NestJS, PostgreSQL (Neon) via Prisma |
+| [`backend/`](backend/README.md) | API for every client: accounts, catalogue, baskets, orders, payments, delivery, travel, suppliers | NestJS 12, PostgreSQL (Neon) via Prisma |
 | [`web/`](web/README.md) | Public website and Mall, admin dashboard (`/admin`), supplier portal (`/supplier`) | Next.js 16, React 19, Tailwind 4 |
 | [`customer_app/`](customer_app/) | Customer mobile app (Mall, weekly basket, travel, tracking) | Flutter |
 | [`driver_app/`](driver_app/) | Delivery driver app (routes, live GPS, proof of delivery) | Flutter |
 | [`packages/tokens/`](packages/tokens/README.md) | Design tokens and status vocabularies: one source, generated into each project | Node (no dependencies) |
 | [`packages/orx_ui/`](packages/orx_ui/README.md) | Flutter design system shared by both apps | Flutter |
-| `design/` | Design handoff files (not served by any app) | — |
+| `design/` | Design handoff files (not served by any app) | â€” |
 
 ## Rules every project follows
 

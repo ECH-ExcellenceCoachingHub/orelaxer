@@ -1,0 +1,156 @@
+import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
+import {
+  IsBoolean,
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUrl,
+  IsUUID,
+  Length,
+  Matches,
+  Max,
+  Min,
+} from 'class-validator';
+import { SLUG } from '../catalogue/catalogue.dto.js';
+import { PageQueryDto } from '../common/pagination.js';
+import { OrderStatus, PaymentStatus } from '../generated/prisma/enums.js';
+
+const MAX_RWF = 10_000_000;
+
+export class CreateSupplierDto {
+  @ApiProperty() @IsString() @Length(2, 120) name!: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @Length(9, 20)
+  phone?: string;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() active?: boolean;
+}
+export class UpdateSupplierDto extends PartialType(CreateSupplierDto) {}
+
+export class CreateCategoryDto {
+  @ApiProperty({ example: 'fruit-veg' })
+  @Matches(SLUG)
+  @Length(2, 60)
+  slug!: string;
+  @ApiProperty() @IsString() @Length(2, 80) name!: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(10_000)
+  sortOrder?: number;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() active?: boolean;
+}
+export class UpdateCategoryDto extends PartialType(CreateCategoryDto) {}
+
+export class CreateProductDto {
+  @ApiProperty({ example: 'avocado-hass' })
+  @Matches(SLUG)
+  @Length(2, 80)
+  slug!: string;
+  @ApiProperty() @IsString() @Length(2, 120) name!: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @Length(0, 2000)
+  description?: string;
+  @ApiProperty({ example: '1 kg' }) @IsString() @Length(1, 40) unit!: string;
+  @ApiProperty({ description: 'Whole RWF.', example: 2500 })
+  @IsInt()
+  @Min(1)
+  @Max(MAX_RWF)
+  priceRwf!: number;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsUrl({ protocols: ['https'] })
+  imageUrl?: string;
+  @ApiProperty({ format: 'uuid' }) @IsUUID() categoryId!: string;
+  @ApiProperty({ format: 'uuid' }) @IsUUID() supplierId!: string;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() active?: boolean;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() inStock?: boolean;
+}
+export class UpdateProductDto extends PartialType(CreateProductDto) {}
+
+export class CreateZoneDto {
+  @ApiProperty({ example: 'Kigali: Gasabo' })
+  @IsString()
+  @Length(2, 80)
+  name!: string;
+  @ApiProperty({ description: 'Whole RWF.', example: 1500 })
+  @IsInt()
+  @Min(0)
+  @Max(MAX_RWF)
+  feeRwf!: number;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(10_000)
+  sortOrder?: number;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() active?: boolean;
+}
+export class UpdateZoneDto extends PartialType(CreateZoneDto) {}
+
+export class AdminProductQueryDto extends PageQueryDto {
+  @ApiPropertyOptional() @IsOptional() @IsString() @Length(1, 60) q?: string;
+}
+
+export class AdminOrderQueryDto extends PageQueryDto {
+  @ApiPropertyOptional({ enum: OrderStatus, enumName: 'OrderStatus' })
+  @IsOptional()
+  @IsEnum(OrderStatus)
+  status?: OrderStatus;
+
+  @ApiPropertyOptional({ enum: PaymentStatus, enumName: 'PaymentStatus' })
+  @IsOptional()
+  @IsEnum(PaymentStatus)
+  paymentStatus?: PaymentStatus;
+}
+
+/** Admin views include inactive records and the fields customers don't see. */
+export class AdminProductDto {
+  @ApiProperty() id!: string;
+  @ApiProperty() slug!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty() unit!: string;
+  @ApiProperty() priceRwf!: number;
+  @ApiProperty({ type: String, nullable: true }) imageUrl!: string | null;
+  @ApiProperty() active!: boolean;
+  @ApiProperty() inStock!: boolean;
+  @ApiProperty() categoryId!: string;
+  @ApiProperty() supplierId!: string;
+  @ApiProperty() updatedAt!: Date;
+}
+
+export class AdminProductPageDto {
+  @ApiProperty({ type: [AdminProductDto] }) items!: AdminProductDto[];
+  @ApiProperty() total!: number;
+  @ApiProperty() page!: number;
+  @ApiProperty() pageSize!: number;
+}
+
+export class AdminSupplierDto {
+  @ApiProperty() id!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) phone!: string | null;
+  @ApiProperty() active!: boolean;
+}
+
+export class AdminCategoryDto {
+  @ApiProperty() id!: string;
+  @ApiProperty() slug!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty() sortOrder!: number;
+  @ApiProperty() active!: boolean;
+}
+
+export class AdminZoneDto {
+  @ApiProperty() id!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty() feeRwf!: number;
+  @ApiProperty() sortOrder!: number;
+  @ApiProperty() active!: boolean;
+}

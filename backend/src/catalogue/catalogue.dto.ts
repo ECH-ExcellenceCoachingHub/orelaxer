@@ -1,0 +1,77 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
+import type {
+  Category,
+  DeliveryZone,
+  Product,
+} from '../generated/prisma/client.js';
+import { PageQueryDto } from '../common/pagination.js';
+
+export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export class CategoryDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ example: 'fruit-veg' }) slug!: string;
+  @ApiProperty({ example: 'Fruit & vegetables' }) name!: string;
+  @ApiProperty() sortOrder!: number;
+}
+
+export function toCategoryDto(c: Category): CategoryDto {
+  return { id: c.id, slug: c.slug, name: c.name, sortOrder: c.sortOrder };
+}
+
+export class ProductDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ example: 'avocado-hass' }) slug!: string;
+  @ApiProperty({ example: 'Hass avocados' }) name!: string;
+  @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty({ example: '1 kg' }) unit!: string;
+  @ApiProperty({ description: 'Whole RWF.', example: 2500 }) priceRwf!: number;
+  @ApiProperty({ type: String, nullable: true }) imageUrl!: string | null;
+  @ApiProperty() inStock!: boolean;
+  @ApiProperty({ example: 'fruit-veg' }) categorySlug!: string;
+}
+
+export function toProductDto(p: Product & { category: Category }): ProductDto {
+  return {
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    description: p.description,
+    unit: p.unit,
+    priceRwf: p.priceRwf,
+    imageUrl: p.imageUrl,
+    inStock: p.inStock,
+    categorySlug: p.category.slug,
+  };
+}
+
+export class ProductPageDto {
+  @ApiProperty({ type: [ProductDto] }) items!: ProductDto[];
+  @ApiProperty() total!: number;
+  @ApiProperty() page!: number;
+  @ApiProperty() pageSize!: number;
+}
+
+export class ProductQueryDto extends PageQueryDto {
+  @ApiPropertyOptional({ description: 'Category slug.' })
+  @IsOptional()
+  @Matches(SLUG)
+  category?: string;
+
+  @ApiPropertyOptional({ description: 'Search in product names.' })
+  @IsOptional()
+  @IsString()
+  @Length(1, 60)
+  q?: string;
+}
+
+export class DeliveryZoneDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ example: 'Kigali: Gasabo' }) name!: string;
+  @ApiProperty({ description: 'Whole RWF.', example: 1500 }) feeRwf!: number;
+}
+
+export function toZoneDto(z: DeliveryZone): DeliveryZoneDto {
+  return { id: z.id, name: z.name, feeRwf: z.feeRwf };
+}

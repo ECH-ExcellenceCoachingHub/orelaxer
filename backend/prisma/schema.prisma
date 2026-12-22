@@ -1,0 +1,323 @@
+// ORELAXER database schema (PostgreSQL via Prisma).
+//
+// Rules this schema enforces:
+// - Order, payment, delivery and booking status are SEPARATE enums and fields.
+//   Their ids must match packages/tokens/src/statuses.json (checked by
+//   src/common/status-vocabulary.spec.ts).
+// - Money is whole RWF amounts stored as Int, never decimals.
+// - No payment authority (card tokens, mandates) is ever stored.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Status vocabularies (shared with web and Flutter through statuses.json)
+// ---------------------------------------------------------------------------
+
+enum OrderStatus {
+  placed
+  confirmed
+  procuring
+  packed
+  completed
+  cancelled
+}
+
+enum PaymentStatus {
+  unpaid
+  pending
+  paid
+  failed
+  expired
+  refunded
+  partially_refunded
+}
+
+enum DeliveryStatus {
+  not_scheduled
+  scheduled
+  assigned
+  out_for_delivery
+  delivered
+  failed_attempt
+  returned
+  cancelled
+}
+
+enum BookingStatus {
+  requested
+  quoted
+  accepted
+  confirmed
+  completed
+  declined
+  expired
+  cancelled
+}
+
+enum TranslationStatus {
+  draft
+  machine_suggested
+  pending_review
+  approved
+}
+
+// ---------------------------------------------------------------------------
+// Accounts and sign-in
+// ---------------------------------------------------------------------------
+
+enum Role {
+  customer
+  admin
+  supplier
+  driver
+}
+
+enum Language {
+  en
+  fr
+  rw
+}
+
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  /// E.164, e.g. +250788123456. The phone number is the sign-in identity.
+  phone             String    @unique
+  name              String?
+  email             String?   @unique
+  role              Role      @default(customer)
+  preferredLanguage Language  @default(en) @map("preferred_language")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  /// Set when the customer finishes sign-up (name given).
+  onboardedAt       DateTime? @map("onboarded_at")
+
+  refreshTokens RefreshToken[]
+  basketItems   BasketItem[]
+  orders        Order[]
+
+  @@map("users")
+}
+
+/// A one-time sign-in code sent by SMS. Only a keyed hash of the code is stored.
+model OtpChallenge {
+  id         String    @id @default(uuid()) @db.Uuid
+  phone      String
+  codeHash   String    @map("code_hash")
+  attempts   Int       @default(0)
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([phone, createdAt])
+  @@map("otp_challenges")
+}
+
+/// Long-lived refresh token, stored only as a SHA-256 hash and rotated on every
+/// use. Presenting a revoked token ends every session of that user (reuse detection).
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  userAgent String?   @map("user_agent")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+// ---------------------------------------------------------------------------
+// Mall catalogue (prices are whole RWF; CHECK constraints live in the migration)
+// ---------------------------------------------------------------------------
+
+model Supplier {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  phone     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  products Product[]
+
+  @@map("suppliers")
+}
+
+model Category {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique
+  name        String
+  description String?
+  /// What one unit is, e.g. "1 kg", "500 g", "bunch".
+  unit        String
+  priceRwf    Int      @map("price_rwf")
+  imageUrl    String?  @map("image_url")
+  /// Hidden from the Mall when false.
+  active      Boolean  @default(true)
+  /// Shown but can't be added to the basket when false.
+  inStock     Boolean  @default(true) @map("in_stock")
+  categoryId  String   @map("category_id") @db.Uuid
+  supplierId  String   @map("supplier_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  category    Category     @relation(fields: [categoryId], references: [id])
+  supplier    Supplier     @relation(fields: [supplierId], references: [id])
+  basketItems BasketItem[]
+  orderLines  OrderLine[]
+
+  @@index([categoryId, active])
+  @@map("products")
+}
+
+// ---------------------------------------------------------------------------
+// Delivery settings (set by admin, never hard-coded). Days, windows and
+// cut-offs arrive with weekly baskets in phase 3.
+// ---------------------------------------------------------------------------
+
+model DeliveryZone {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  feeRwf    Int      @map("fee_rwf")
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  orders Order[]
+
+  @@map("delivery_zones")
+}
+
+// ---------------------------------------------------------------------------
+// Basket, orders and payments
+// ---------------------------------------------------------------------------
+
+model BasketItem {
+  userId    String   @map("user_id") @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  quantity  Int
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@map("basket_items")
+}
+
+/// Order, payment and delivery status are separate fields on purpose.
+model Order {
+  id              String         @id @default(uuid()) @db.Uuid
+  /// Human-facing order number, shown as ORX-000123.
+  number          Int            @unique @default(autoincrement())
+  userId          String         @map("user_id") @db.Uuid
+  status          OrderStatus    @default(placed)
+  paymentStatus   PaymentStatus  @default(unpaid) @map("payment_status")
+  deliveryStatus  DeliveryStatus @default(not_scheduled) @map("delivery_status")
+  subtotalRwf     Int            @map("subtotal_rwf")
+  deliveryFeeRwf  Int            @map("delivery_fee_rwf")
+  totalRwf        Int            @map("total_rwf")
+  zoneId          String         @map("zone_id") @db.Uuid
+  /// Copied at checkout so later zone edits don't change past orders.
+  zoneName        String         @map("zone_name")
+  address         String
+  contactPhone    String         @map("contact_phone")
+  note            String?
+  /// Idempotency-Key from the client, so a retried checkout can't create two orders.
+  clientRequestId String?        @map("client_request_id")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  cancelledAt     DateTime?      @map("cancelled_at")
+
+  user     User         @relation(fields: [userId], references: [id])
+  zone     DeliveryZone @relation(fields: [zoneId], references: [id])
+  lines    OrderLine[]
+  payments Payment[]
+
+  @@unique([userId, clientRequestId])
+  @@index([userId, createdAt])
+  @@index([status, paymentStatus])
+  @@map("orders")
+}
+
+/// A copy of the product as it was bought: later price or name changes don't
+/// rewrite history.
+model OrderLine {
+  id           String @id @default(uuid()) @db.Uuid
+  orderId      String @map("order_id") @db.Uuid
+  productId    String @map("product_id") @db.Uuid
+  supplierId   String @map("supplier_id") @db.Uuid
+  productName  String @map("product_name")
+  unit         String
+  unitPriceRwf Int    @map("unit_price_rwf")
+  quantity     Int
+  lineTotalRwf Int    @map("line_total_rwf")
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([supplierId])
+  @@map("order_lines")
+}
+
+enum PaymentMethod {
+  mtn_momo
+  airtel_money
+}
+
+/// One attempt to collect money for an order. Status changes only after the
+/// server has verified the outcome with the provider; callbacks are never
+/// trusted on their own. No payment authority (card tokens, mandates) is kept.
+model Payment {
+  id                    String        @id @default(uuid()) @db.Uuid
+  orderId               String        @map("order_id") @db.Uuid
+  provider              String
+  method                PaymentMethod
+  amountRwf             Int           @map("amount_rwf")
+  status                PaymentStatus @default(pending)
+  /// Our reference sent to the provider (req_ref). Unique, so a repeated
+  /// callback can never mark two payments.
+  reference             String        @unique
+  providerTransactionId String?       @unique @map("provider_transaction_id")
+  payerPhone            String        @map("payer_phone")
+  failureReason         String?       @map("failure_reason")
+  lastProviderStatus    String?       @map("last_provider_status")
+  createdAt             DateTime      @default(now()) @map("created_at")
+  updatedAt             DateTime      @updatedAt @map("updated_at")
+  paidAt                DateTime?     @map("paid_at")
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@index([status, createdAt])
+  @@map("payments")
+}
