@@ -4,9 +4,10 @@ import { Suspense } from "react";
 import { Banner, Button, EmptyState, Price, Skeleton, UiIcon } from "@/components/orx";
 import { OrderChips } from "@/components/mall/OrderChips";
 import { CancelOrder } from "@/components/mall/OrderActions";
+import { OrderTracking } from "@/components/mall/OrderTracking";
 import { PaymentPanel } from "@/components/mall/PaymentPanel";
 import { SignInPrompt } from "@/components/mall/SignInPrompt";
-import { getMe, getOrder } from "@/lib/mall/account";
+import { getMe, getOrder, getTracking } from "@/lib/mall/account";
 import { OPEN_PAYMENT_STATES } from "@/lib/mall/types";
 import { fill, formatDateTime, formatDay, localPhone, mallText } from "@/lib/mall/text";
 import { formatRwf } from "@/lib/money";
@@ -15,7 +16,7 @@ const t = mallText();
 
 export const metadata: Metadata = { title: t.orders.title, robots: { index: false } };
 
-/** Order details with its payment step (WEB-006 payment states, SH-018 to SH-025). */
+/** Order details with its payment step (WEB-006, SH-018 to SH-025) and delivery tracking (WEB-008). */
 export default function OrderPage(props: PageProps<"/orders/[id]">) {
   return (
     <Suspense fallback={<Skeleton className="h-96 w-full rounded-md" />}>
@@ -39,6 +40,7 @@ async function OrderBody({ params }: PageProps<"/orders/[id]">) {
   const cancelled = order.status === "cancelled";
   const canPay = !cancelled && (order.paymentStatus === "pending" || OPEN_PAYMENT_STATES.includes(order.paymentStatus));
   const canCancel = order.status === "placed" && OPEN_PAYMENT_STATES.includes(order.paymentStatus);
+  const tracking = !cancelled && order.paymentStatus === "paid" ? await getTracking(order.id) : null;
 
   return (
     <article className="flex flex-col gap-6">
@@ -58,11 +60,12 @@ async function OrderBody({ params }: PageProps<"/orders/[id]">) {
       <div className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
         <div className="flex flex-col gap-6">
           {cancelled && <Banner tone="info">{t.orders.cancelled}</Banner>}
-          {order.paymentStatus === "paid" && (
+          {order.paymentStatus === "paid" && !tracking && (
             <Banner tone="success" title={t.pay.paidTitle}>
               {t.pay.paidBody}
             </Banner>
           )}
+          {tracking && <OrderTracking tracking={tracking} />}
           {(order.paymentStatus === "refunded" || order.paymentStatus === "partially_refunded") && <Banner tone="info">{t.pay.refundedTitle}</Banner>}
 
           {canPay && (

@@ -53,3 +53,20 @@ export function localPhone(e164: string): string {
   const d = e164.replace(/^\+250/, "0");
   return d.length === 10 ? `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}` : e164;
 }
+
+/** "14:05" in Kigali time. */
+export function formatTime(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Kigali" }).format(new Date(iso));
+}
+
+/** Opens a point in the phone's or browser's maps app; no maps key needed. */
+export function mapsLink(lat: number, lng: number): string {
+  return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
+}
+
+/** "2026-12-25" moved by whole days, as a calendar day. */
+export function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}

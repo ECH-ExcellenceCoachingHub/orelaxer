@@ -5,7 +5,7 @@ import { refresh, updateTag } from "next/cache";
 import { api } from "@/lib/mall/api";
 import { accessToken } from "@/lib/mall/account";
 import { adminText } from "@/lib/mall/text";
-import type { AdminSettings, AdminZone, RunResult } from "@/lib/mall/types";
+import type { AdminDriver, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
 
 /**
  * Admin Server Actions. The API checks the admin role on every call; these
@@ -15,7 +15,7 @@ export type FormState = { ok?: boolean; error?: string; message?: string } | nul
 
 const t = adminText();
 
-async function call<T>(path: string, method: "POST" | "PATCH", body?: unknown) {
+async function call<T>(path: string, method: "POST" | "PUT" | "PATCH" | "DELETE", body?: unknown) {
   const token = await accessToken();
   if (!token) redirect("/sign-in?next=/admin");
   const res = await api<T>(path, { method, body, token });
@@ -84,4 +84,64 @@ export async function runRecurring(): Promise<RunState> {
   if (!res.ok) return { error: res.status === 403 ? t.forbidden : res.message };
   refresh();
   return { result: res.data };
+}
+
+/* ── Dispatch (phase 4) ─────────────────────────────────────────────────── */
+
+/** Result of a one-button action: nothing on success, or the API's message. */
+export type ActionResult = { error?: string } | null;
+
+const failed = (res: { status: number; message: string }): ActionResult => ({ error: res.status === 403 ? t.forbidden : res.message });
+
+export async function addDriver(_prev: FormState, form: FormData): Promise<FormState> {
+  const phone = text(form, "phone");
+  const name = text(form, "name");
+  if (!phone) return { error: t.drivers.phoneMissing };
+  if (name.length < 2) return { error: t.drivers.nameMissing };
+  const res = await call<AdminDriver>("/v1/admin/drivers", "POST", { phone, name });
+  if (!res.ok) return failed(res);
+  refresh();
+  return { ok: true, message: t.drivers.added };
+}
+
+export async function removeDriver(id: string): Promise<ActionResult> {
+  const res = await call<void>(`/v1/admin/drivers/${encodeURIComponent(id)}`, "DELETE");
+  if (!res.ok) return failed(res);
+  refresh();
+  return null;
+}
+
+/** Plans a run: the chosen driver takes the ticked orders in list order. */
+export async function createRun(date: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const driverId = text(form, "driverId");
+  const orderIds = form.getAll("orderIds").map(String).filter(Boolean);
+  if (!driverId) return { error: t.dispatch.pickDriver };
+  if (orderIds.length === 0) return { error: t.dispatch.pickOrders };
+  const res = await call<DeliveryRun>("/v1/admin/delivery-runs", "POST", { driverId, date, orderIds });
+  if (!res.ok) return failed(res);
+  refresh();
+  return { ok: true, message: t.dispatch.planned };
+}
+
+/** Replaces a planned run's stops, in this order. */
+export async function setRunStops(runId: string, orderIds: string[]): Promise<ActionResult> {
+  const res = await call<DeliveryRun>(`/v1/admin/delivery-runs/${encodeURIComponent(runId)}/stops`, "PUT", { orderIds });
+  if (!res.ok) return failed(res);
+  refresh();
+  return null;
+}
+
+export async function deleteRun(runId: string): Promise<ActionResult> {
+  const res = await call<void>(`/v1/admin/delivery-runs/${encodeURIComponent(runId)}`, "DELETE");
+  if (!res.ok) return failed(res);
+  refresh();
+  return null;
+}
+
+/** Kitchen progress before dispatch: confirmed, procuring, packed. */
+export async function setOrderStatus(orderId: string, status: "confirmed" | "procuring" | "packed"): Promise<ActionResult> {
+  const res = await call<void>(`/v1/admin/orders/${encodeURIComponent(orderId)}/status`, "PATCH", { status });
+  if (!res.ok) return failed(res);
+  refresh();
+  return null;
 }

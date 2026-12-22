@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { api } from "./api";
 import { ACCESS_COOKIE, ENDED_COOKIE } from "./cookies";
-import type { AdminRecurringBasket, AdminSettings, AdminZone, Basket, Order, RecurringBasket, User } from "./types";
+import type { AdminDriver, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
 
 /**
  * Per-customer reads. Never cached: they depend on the session cookie, so
@@ -52,6 +52,20 @@ export function getAdminRecurring(status?: string, page = 1) {
   const qs = new URLSearchParams({ page: String(page), pageSize: "50" });
   if (status) qs.set("status", status);
   return read<AdminRecurringBasket[]>(`/v1/admin/recurring-baskets?${qs}`);
+}
+
+export const getDrivers = () => read<AdminDriver[]>("/v1/admin/drivers");
+export const getFleet = () => read<DeliveryRun[]>("/v1/admin/fleet");
+/** The day's board; the API picks today (Kigali) when no date is given. */
+export const getDispatchBoard = (date?: string) => read<DispatchBoard>(`/v1/admin/dispatch${date ? `?date=${encodeURIComponent(date)}` : ""}`);
+
+/** Delivery progress for the customer's own order; null when not theirs or signed out. */
+export async function getTracking(id: string): Promise<Tracking | null> {
+  const token = await accessToken();
+  if (!token) return null;
+  const res = await api<Tracking>(`/v1/orders/${encodeURIComponent(id)}/tracking`, { token });
+  if (!res.ok) return null;
+  return res.data;
 }
 
 /** undefined when signed out; null when the order isn't theirs or doesn't exist. */

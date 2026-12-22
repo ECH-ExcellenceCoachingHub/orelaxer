@@ -3,7 +3,7 @@
  * the Mall uses a small part of the API, and these types sit next to the
  * code that reads them. Money is whole RWF; dates are ISO strings.
  */
-import type { DeliveryStatus, OrderStatus, PaymentStatus, RecurringDeliveryStatus, RecurringStatus } from "@/design-tokens/statuses";
+import type { DeliveryStatus, OrderStatus, PaymentStatus, RecurringDeliveryStatus, RecurringStatus, TripStatus } from "@/design-tokens/statuses";
 import type { Rwf } from "@/lib/money";
 
 export type Category = { id: string; slug: string; name: string; sortOrder: number };
@@ -179,3 +179,75 @@ export type AdminRecurringBasket = RecurringBasket & {
 };
 
 export type RunResult = { ordered: number; skipped: number; missed: number; reminded: number; resumed: number };
+
+/* ── Dispatch and tracking (phase 4) ───────────────────────────────────── */
+
+export type Driver = { id: string; name: string | null; phone: string };
+export type AdminDriver = Driver & { runsToday: number; onTrip: boolean };
+
+/** An order as dispatch sees it: where it goes and who to call. */
+export type StopOrder = {
+  id: string;
+  number: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  deliveryStatus: DeliveryStatus;
+  zoneName: string;
+  address: string;
+  note: string | null;
+  customerName: string | null;
+  contactPhone: string;
+  itemCount: number;
+  totalRwf: Rwf;
+  deliveryDate: string | null;
+};
+
+export type FailReason = "customer_absent" | "wrong_address" | "refused" | "unreachable" | "unsafe" | "other";
+
+export type Stop = {
+  id: string;
+  position: number;
+  arrivedAt: string | null;
+  completedAt: string | null;
+  outcome: "delivered" | "failed" | null;
+  failReason: FailReason | null;
+  note: string | null;
+  codeChecked: boolean;
+  order: StopOrder;
+};
+
+export type GpsPoint = { lat: number; lng: number; recordedAt: string };
+
+export type DeliveryRun = {
+  id: string;
+  date: string;
+  status: TripStatus;
+  startedAt: string | null;
+  finishedAt: string | null;
+  driver: Driver;
+  stops: Stop[];
+  lastLocation: GpsPoint | null;
+};
+
+export type DispatchBoard = { date: string; ready: StopOrder[]; runs: DeliveryRun[]; drivers: AdminDriver[] };
+
+export type TimelineKey = "received" | "paid" | "preparing" | "ready" | "out_for_delivery" | "delivered";
+
+export type Tracking = {
+  orderId: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  deliveryStatus: DeliveryStatus;
+  deliveryDate: string | null;
+  /** Shown while a driver has the order; given at the door. */
+  deliveryCode: string | null;
+  timeline: { key: TimelineKey; done: boolean; at: string | null }[];
+  driver: Driver | null;
+  trip: {
+    state: "not_started" | "on_the_way" | "next" | "paused";
+    stopsBefore: number;
+    position: GpsPoint | null;
+    lastSeenAt: string | null;
+  } | null;
+  failReason: FailReason | null;
+};

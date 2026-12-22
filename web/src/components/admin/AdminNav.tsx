@@ -11,7 +11,7 @@ export function AdminNav({ label, items }: { label: string; items: Item[] }) {
   const pathname = usePathname();
   const current = (href: string) => (href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
   return (
-    <nav aria-label={label} className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+    <nav aria-label={label} className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
       <ul className="flex gap-2 overflow-x-auto lg:flex-col">
         {items.map((i) => (
           <li key={i.href} className="shrink-0">
