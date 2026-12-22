@@ -1,9 +1,9 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { ConflictException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import { FakePrisma } from '../testing/fake-prisma.js';
 import { testConfig } from '../testing/test-config.js';
-import { TokenService } from './token.service.js';
+import { ROTATION_GRACE_MS, TokenService } from './token.service.js';
 
 const USER = {
   id: '6f7c5d2e-1111-4a4a-9b9b-000000000001',
@@ -52,11 +52,29 @@ describe('TokenService', () => {
     await expect(service.rotate(second.refreshToken)).resolves.toBeDefined();
   });
 
-  it('reusing a rotated refresh token ends every session of the user', async () => {
+  it('a rotated token sent again at once is refused without ending other sessions', async () => {
+    const { service } = setup();
+    const first = await service.issue(USER);
+    const other = await service.issue(USER);
+    const second = await service.rotate(first.refreshToken);
+
+    // Two browser requests refreshing together.
+    await expect(service.rotate(first.refreshToken)).rejects.toThrow(
+      ConflictException,
+    );
+    await expect(service.rotate(second.refreshToken)).resolves.toBeDefined();
+    await expect(service.rotate(other.refreshToken)).resolves.toBeDefined();
+  });
+
+  it('reusing a rotated refresh token after the grace window ends every session of the user', async () => {
     const { prisma, service } = setup();
     const first = await service.issue(USER);
     const other = await service.issue(USER); // e.g. the phone app
     const second = await service.rotate(first.refreshToken);
+    vi.useFakeTimers({ now: Date.now() + ROTATION_GRACE_MS + 1000 });
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
 
     await expect(service.rotate(first.refreshToken)).rejects.toThrow(
       UnauthorizedException,

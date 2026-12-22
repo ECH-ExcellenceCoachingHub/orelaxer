@@ -6,7 +6,12 @@ import {
   HttpCode,
   Post,
 } from '@nestjs/common';
-import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiConflictResponse,
+  ApiOkResponse,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { normalizeRwandaPhone } from '../common/phone.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -74,6 +79,11 @@ export class AuthController {
   @HttpCode(200)
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @ApiOkResponse({ type: TokensDto })
+  @ApiConflictResponse({
+    description:
+      'The token was rotated moments ago by another request. Keep the newer pair; do not sign out.',
+  })
+  @ApiUnauthorizedResponse({ description: 'The session has ended.' })
   refresh(
     @Body() dto: RefreshDto,
     @Headers('user-agent') userAgent?: string,

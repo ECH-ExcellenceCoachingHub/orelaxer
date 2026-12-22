@@ -1,4 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { createHash, randomBytes } from 'node:crypto';
 import { AppConfig } from '../config/app-config.service.js';
@@ -16,6 +20,18 @@ export type IssuedTokens = {
 };
 
 const INVALID_REFRESH = 'Your session has ended. Sign in again.';
+const ALREADY_ROTATED =
+  'This session was just refreshed by another request. Use the newest token.';
+
+/** How long a just-rotated token may be sent again without counting as theft. */
+export const ROTATION_GRACE_MS = 30_000;
+
+function withinGrace(rotatedAt: Date | null, now: Date): boolean {
+  return (
+    rotatedAt !== null &&
+    now.getTime() - rotatedAt.getTime() < ROTATION_GRACE_MS
+  );
+}
 
 /**
  * Access tokens: short-lived JWTs (HS256), checked without a database call.
@@ -82,6 +98,11 @@ export class TokenService {
     if (!stored) throw new UnauthorizedException(INVALID_REFRESH);
 
     if (stored.revokedAt) {
+      // A browser can send the same token twice when two requests refresh
+      // at once. Inside a short grace window that gets 409 (the client keeps
+      // whatever the other request received); after it, it counts as reuse.
+      if (withinGrace(stored.rotatedAt, now))
+        throw new ConflictException(ALREADY_ROTATED);
       await this.revokeAllForUser(stored.userId);
       throw new UnauthorizedException(INVALID_REFRESH);
     }
@@ -90,12 +111,11 @@ export class TokenService {
 
     const revoked = await this.prisma.refreshToken.updateMany({
       where: { id: stored.id, revokedAt: null },
-      data: { revokedAt: now },
+      data: { revokedAt: now, rotatedAt: now },
     });
     if (revoked.count === 0) {
-      // Used twice at the same moment: treat as reuse.
-      await this.revokeAllForUser(stored.userId);
-      throw new UnauthorizedException(INVALID_REFRESH);
+      // Another request rotated it a moment ago: the same race as above.
+      throw new ConflictException(ALREADY_ROTATED);
     }
 
     return this.issue(stored.user, userAgent);

@@ -88,7 +88,25 @@ describe.skipIf(noTestDb)('auth (e2e)', () => {
       .expect(200)
       .then((r) => r.body as Session);
 
-    // Using the first refresh token again ends every session.
+    // Sent again straight away (two tabs refreshing together): 409, and
+    // the new session survives.
+    await t
+      .http()
+      .post('/v1/auth/refresh')
+      .send({ refreshToken: session.refreshToken })
+      .expect(409);
+    const next = await t
+      .http()
+      .post('/v1/auth/refresh')
+      .send({ refreshToken: rotated.refreshToken })
+      .expect(200)
+      .then((r) => r.body as Session);
+
+    // Once the grace window has passed, reuse ends every session.
+    await t.prisma.refreshToken.updateMany({
+      where: { rotatedAt: { not: null } },
+      data: { rotatedAt: new Date(Date.now() - 5 * 60_000) },
+    });
     await t
       .http()
       .post('/v1/auth/refresh')
@@ -97,7 +115,7 @@ describe.skipIf(noTestDb)('auth (e2e)', () => {
     await t
       .http()
       .post('/v1/auth/refresh')
-      .send({ refreshToken: rotated.refreshToken })
+      .send({ refreshToken: next.refreshToken })
       .expect(401);
 
     // Signing in again works, and the account remembers the profile.

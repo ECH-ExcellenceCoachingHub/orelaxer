@@ -18,6 +18,7 @@ type Refresh = {
   tokenHash: string;
   expiresAt: Date;
   revokedAt: Date | null;
+  rotatedAt: Date | null;
   createdAt: Date;
   userAgent?: string | null;
 };
@@ -86,11 +87,12 @@ export class FakePrisma {
     create: ({
       data,
     }: {
-      data: Omit<Refresh, 'id' | 'revokedAt' | 'createdAt'>;
+      data: Omit<Refresh, 'id' | 'revokedAt' | 'rotatedAt' | 'createdAt'>;
     }) => {
       const row: Refresh = {
         id: randomUUID(),
         revokedAt: null,
+        rotatedAt: null,
         createdAt: new Date(),
         ...data,
       };

@@ -212,6 +212,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "The session has ended."
+          },
+          "409": {
+            "description": "The token was rotated moments ago by another request. Keep the newer pair; do not sign out."
           }
         },
         "tags": [
