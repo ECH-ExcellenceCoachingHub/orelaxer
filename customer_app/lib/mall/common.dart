@@ -1,0 +1,247 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:orx_ui/orx_ui.dart';
+
+import '../api/api_client.dart';
+import '../api/models.dart';
+import '../app_scope.dart';
+import '../l10n/app_localizations.dart';
+import 'product_screen.dart';
+import 'sign_in_screen.dart';
+
+/// Sends a signed-out customer to sign in. true once they are signed in.
+Future<bool> ensureSignedIn(BuildContext context) async {
+  if (AppScope.of(context).session.signedIn) return true;
+  final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const SignInScreen(), fullscreenDialog: true));
+  return ok ?? false;
+}
+
+/// The message to show for something that went wrong.
+String errorMessage(BuildContext context, Object error) {
+  final l = L.of(context);
+  if (error is ApiException) return error.isNetwork ? l.networkError : error.message;
+  if (error is SignedOutException) return l.sessionEnded;
+  return l.genericError;
+}
+
+void showError(BuildContext context, Object error) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(errorMessage(context, error))));
+}
+
+/// "22 Dec 2026, 14:05" in Kigali time, whatever the phone's zone.
+String formatDateTime(DateTime t) => DateFormat('d MMM yyyy, HH:mm').format(t.toUtc().add(const Duration(hours: 2)));
+
+/// Product photos must be full https URLs; anything else is not shown.
+ImageProvider? productImage(String? url) => url != null && url.startsWith('https://') ? NetworkImage(url) : null;
+
+/// Loading, error and data states for one async load.
+class Loader<T> extends StatelessWidget {
+  const Loader({super.key, required this.future, required this.builder, required this.onRetry, this.loading});
+
+  final Future<T>? future;
+  final Widget Function(BuildContext context, T data) builder;
+  final VoidCallback onRetry;
+  final Widget? loading;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<T>(
+      future: future,
+      builder: (context, snap) {
+        if (snap.hasError) return ErrorView(error: snap.error!, onRetry: onRetry);
+        if (snap.connectionState != ConnectionState.done) return loading ?? const Center(child: CircularProgressIndicator());
+        return builder(context, snap.data as T);
+      },
+    );
+  }
+}
+
+class ErrorView extends StatelessWidget {
+  const ErrorView({super.key, required this.error, required this.onRetry});
+  final Object error;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    if (error is SignedOutException) {
+      return OrxEmptyState(
+        icon: Icons.lock_outline,
+        title: l.sessionEnded,
+        action: OrxButton(label: l.signIn, onPressed: () async {
+          if (await ensureSignedIn(context)) onRetry();
+        }),
+      );
+    }
+    return OrxEmptyState(
+      icon: Icons.cloud_off_outlined,
+      title: l.unavailableTitle,
+      message: errorMessage(context, error),
+      action: OrxButton(label: l.retry, onPressed: onRetry),
+    );
+  }
+}
+
+/// Shown instead of account content when signed out (SY-011 when the session just ended).
+class SignInPrompt extends StatelessWidget {
+  const SignInPrompt({super.key, required this.title});
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final ended = AppScope.of(context).session.ended;
+    return ListView(
+      padding: const EdgeInsets.all(OrxSpace.s4),
+      children: [
+        if (ended) OrxBanner(tone: OrxBannerTone.warning, message: l.sessionEnded),
+        OrxEmptyState(
+          icon: Icons.person_outline,
+          title: title,
+          message: l.signedOutHint,
+          action: OrxButton(label: l.signIn, onPressed: () => ensureSignedIn(context)),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Add" that becomes a quantity stepper once the item is in the basket (SH-009).
+class AddToBasket extends StatelessWidget {
+  const AddToBasket({super.key, required this.product, this.expand = false});
+  final Product product;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final l = L.of(context);
+    return ListenableBuilder(
+      listenable: scope.basket,
+      builder: (context, _) {
+        final q = scope.basket.quantityOf(product.id);
+        Future<void> change(int next) async {
+          if (!await ensureSignedIn(context)) return;
+          try {
+            await scope.basket.setQuantity(product.id, next);
+          } catch (e) {
+            if (context.mounted) showError(context, e);
+          }
+        }
+
+        if (q > 0) return OrxQuantityStepper(value: q, onChanged: change, itemName: product.name);
+        return Semantics(
+          label: l.addNamed(product.name),
+          excludeSemantics: true,
+          child: OrxButton(
+            label: expand ? l.addToBasket : l.add,
+            icon: Icons.add,
+            variant: expand ? OrxButtonVariant.primary : OrxButtonVariant.secondary,
+            expand: expand,
+            onPressed: () => change(1),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Two columns on phones, more on wider screens. Each row is as tall as its
+/// tallest card, so large text never clips.
+class ProductGrid extends StatelessWidget {
+  const ProductGrid({super.key, required this.products});
+  final List<Product> products;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverLayoutBuilder(
+      builder: (context, constraints) {
+        const maxTile = 220.0, gap = OrxSpace.s3;
+        final columns = (constraints.crossAxisExtent / maxTile).ceil().clamp(2, 6);
+        final rows = (products.length / columns).ceil();
+        return SliverList.separated(
+          itemCount: rows,
+          separatorBuilder: (_, _) => const SizedBox(height: gap),
+          itemBuilder: (context, r) => IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var c = 0; c < columns; c++) ...[
+                  if (c > 0) const SizedBox(width: gap),
+                  Expanded(child: r * columns + c < products.length ? _ProductTile(product: products[r * columns + c]) : const SizedBox()),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ProductTile extends StatelessWidget {
+  const _ProductTile({required this.product});
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final p = product;
+    return OrxProductCard(
+      name: p.name,
+      size: p.unit,
+      price: p.priceRwf,
+      available: p.inStock,
+      image: productImage(p.imageUrl),
+      outOfStockLabel: l.outOfStock,
+      weeklyLabel: l.weekly,
+      action: p.inStock ? AddToBasket(product: p) : null,
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProductScreen(slug: p.slug, initial: p))),
+    );
+  }
+}
+
+/// Order, payment and delivery status: three separate chips, never merged.
+class OrderChips extends StatelessWidget {
+  const OrderChips({super.key, required this.order});
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Wrap(
+      spacing: OrxSpace.s2,
+      runSpacing: OrxSpace.s2,
+      children: [
+        OrxStatusChip(status: order.status, kindLabel: l.orderLabel),
+        OrxStatusChip(status: order.paymentStatus, kindLabel: l.paymentLabel),
+        if (!order.cancelled) OrxStatusChip(status: order.deliveryStatus, kindLabel: l.deliveryLabel),
+      ],
+    );
+  }
+}
+
+/// Label on the left, amount on the right.
+class AmountRow extends StatelessWidget {
+  const AmountRow({super.key, required this.label, required this.value, this.strong = false});
+  final String label;
+  final String value;
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final style = strong ? t.titleMedium : t.bodyLarge;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: OrxSpace.s1),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: strong ? style : style?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant))),
+          Text(value, style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+        ],
+      ),
+    );
+  }
+}

@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app talks to the ORELAXER API. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="orelaxer_customer"
+        android:label="ORELAXER"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -182,7 +182,7 @@ class OrxTextField extends StatelessWidget {
           autofillHints: autofillHints,
           onChanged: onChanged,
           style: textTheme.bodyLarge,
-          decoration: InputDecoration(hintText: hint, helperText: helper, errorText: error),
+          decoration: InputDecoration(hintText: hint, helperText: helper, helperMaxLines: 3, errorText: error, errorMaxLines: 3),
         ),
       ],
     );

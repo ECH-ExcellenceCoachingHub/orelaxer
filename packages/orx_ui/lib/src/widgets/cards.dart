@@ -10,7 +10,10 @@ import 'status.dart';
 Widget _image(ImageProvider? image, {BoxFit fit = BoxFit.cover, Color? background}) => Builder(
       builder: (context) => Container(
         color: background ?? Theme.of(context).colorScheme.surfaceContainer,
-        child: image == null ? null : Image(image: image, fit: fit, excludeFromSemantics: true),
+        // No photo yet: a quiet placeholder rather than an empty square.
+        child: image == null
+            ? Center(child: Icon(Icons.shopping_basket_outlined, size: OrxSpace.s8, color: Theme.of(context).colorScheme.outlineVariant))
+            : Image(image: image, fit: fit, excludeFromSemantics: true),
       ),
     );
 
@@ -88,10 +91,14 @@ class OrxProductCard extends StatelessWidget {
                   Text(name, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis),
                   if (size != null) Text(size!, style: textTheme.bodySmall),
                   const SizedBox(height: OrxSpace.s2),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                  // Price and action share a line when they fit; on narrow tiles the action wraps below.
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.end,
+                    spacing: OrxSpace.s2,
+                    runSpacing: OrxSpace.s2,
                     children: [
-                      Expanded(child: OrxPrice(amount: price, was: was, estimateLabel: estimate ? estimateLabel : null)),
+                      OrxPrice(amount: price, was: was, estimateLabel: estimate ? estimateLabel : null),
                       if (action != null) action!,
                     ],
                   ),

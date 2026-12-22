@@ -1,37 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:orx_ui/orx_ui.dart';
 
-void main() => runApp(const OrelaxerCustomerApp());
+import 'api/api_client.dart';
+import 'api/session.dart';
+import 'app_scope.dart';
+import 'home_shell.dart';
+import 'l10n/app_localizations.dart';
+import 'mall/basket_controller.dart';
 
-/// ORELAXER Mall & Travel customer app.
-/// Screens arrive in phase 2c (sign-up, Mall, basket, checkout); this is the themed shell.
-class OrelaxerCustomerApp extends StatelessWidget {
-  const OrelaxerCustomerApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ORELAXER',
-      debugShowCheckedModeBanner: false,
-      theme: orxTheme(),
-      home: const _ShellPlaceholder(),
-    );
-  }
+void main() {
+  final api = ApiClient(session: Session(SecureTokenStore()));
+  api.restore();
+  runApp(OrelaxerCustomerApp(api: api, basket: BasketController(api)));
 }
 
-class _ShellPlaceholder extends StatelessWidget {
-  const _ShellPlaceholder();
+/// ORELAXER Mall & Travel customer app. Services come in from main() (or a test).
+class OrelaxerCustomerApp extends StatelessWidget {
+  const OrelaxerCustomerApp({super.key, required this.api, required this.basket});
+
+  final ApiClient api;
+  final BasketController basket;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('ORELAXER')),
-      body: const Center(
-        child: OrxEmptyState(
-          title: 'Mall and Travel',
-          message: 'The customer app screens are being built.',
-          icon: Icons.storefront_outlined,
-        ),
+    return AppScope(
+      api: api,
+      basket: basket,
+      child: MaterialApp(
+        title: 'ORELAXER',
+        debugShowCheckedModeBanner: false,
+        theme: orxTheme(),
+        // English only until French and Kinyarwanda strings are reviewed and approved.
+        localizationsDelegates: const [L.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+        supportedLocales: L.supportedLocales,
+        home: const HomeShell(),
       ),
     );
   }
