@@ -51,6 +51,7 @@ describe("Mall text helpers", () => {
   it("only shows product photos served from /images", () => {
     expect(productImage("/images/mall/rice.webp", "Rice")).toEqual({ src: "/images/mall/rice.webp", alt: "Rice" });
     expect(productImage("https://cdn.example/rice.jpg", "Rice")).toBeUndefined();
+    // Uploaded photos only count from our own photo storage (NEXT_PUBLIC_PRODUCT_IMAGE_URL).
     expect(productImage(null, "Rice")).toBeUndefined();
   });
 });

@@ -45,6 +45,7 @@ async function AdminGate({ children }: { children: React.ReactNode }) {
           { href: "/admin/dispatch", label: t.nav.dispatch },
           { href: "/admin/fleet", label: t.nav.fleet },
           { href: "/admin/drivers", label: t.nav.drivers },
+          { href: "/admin/products", label: t.nav.products },
           { href: "/admin/weekly-baskets", label: t.nav.weekly },
           { href: "/admin/zones", label: t.nav.zones },
           { href: "/admin/settings", label: t.nav.settings },

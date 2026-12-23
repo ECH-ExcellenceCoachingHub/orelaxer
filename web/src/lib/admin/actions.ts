@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
-import { api } from "@/lib/mall/api";
+import { API_URL, api } from "@/lib/mall/api";
 import { accessToken } from "@/lib/mall/account";
 import { adminText } from "@/lib/mall/text";
 import type { AdminDriver, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
@@ -142,6 +142,51 @@ export async function deleteRun(runId: string): Promise<ActionResult> {
 export async function setOrderStatus(orderId: string, status: "confirmed" | "procuring" | "packed"): Promise<ActionResult> {
   const res = await call<void>(`/v1/admin/orders/${encodeURIComponent(orderId)}/status`, "PATCH", { status });
   if (!res.ok) return failed(res);
+  refresh();
+  return null;
+}
+
+/* ── Product photos ─────────────────────────────────────────────────────── */
+
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
+/** Sends the chosen photo to the API, which stores it and sets it on the product. */
+export async function uploadProductImage(productId: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const file = form.get("file");
+  if (!(file instanceof File) || file.size === 0) return { error: t.products.choose };
+  if (file.size > MAX_PHOTO_BYTES) return { error: t.products.tooBig };
+
+  const token = await accessToken();
+  if (!token) redirect("/sign-in?next=/admin/products");
+  const body = new FormData();
+  body.set("file", file, file.name || "photo");
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/v1/admin/products/${encodeURIComponent(productId)}/image`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, accept: "application/json" },
+      body,
+      cache: "no-store",
+      signal: AbortSignal.timeout(60_000),
+    });
+  } catch {
+    return { error: t.products.unreachable };
+  }
+  if (res.status === 401) redirect("/sign-in?next=/admin/products");
+  if (!res.ok) {
+    const parsed = (await res.json().catch(() => null)) as { message?: unknown } | null;
+    const message = typeof parsed?.message === "string" ? parsed.message : res.status === 413 ? t.products.tooBig : t.products.failed;
+    return { error: res.status === 403 ? t.forbidden : message };
+  }
+  updateTag("catalogue");
+  refresh();
+  return { ok: true, message: t.products.saved };
+}
+
+export async function removeProductImage(productId: string): Promise<ActionResult> {
+  const res = await call<void>(`/v1/admin/products/${encodeURIComponent(productId)}/image`, "DELETE");
+  if (!res.ok) return failed(res);
+  updateTag("catalogue");
   refresh();
   return null;
 }

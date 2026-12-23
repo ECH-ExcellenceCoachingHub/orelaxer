@@ -25,9 +25,13 @@ export function fill(template: string, vars: Record<string, string | number>): s
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 
-/** Product photos are served from /images; anything else is not shown. */
+const PRODUCT_IMAGE_BASE = (process.env.NEXT_PUBLIC_PRODUCT_IMAGE_URL ?? "").replace(/\/+$/, "");
+
+/** Product photos come from the site's /images or from our own photo storage; anything else is not shown. */
 export function productImage(url: string | null, alt: string) {
-  return url && url.startsWith("/images/") ? { src: url, alt } : undefined;
+  if (!url) return undefined;
+  const ours = url.startsWith("/images/") || (PRODUCT_IMAGE_BASE !== "" && url.startsWith(`${PRODUCT_IMAGE_BASE}/products/`));
+  return ours ? { src: url, alt } : undefined;
 }
 
 /** "22 Dec 2026, 14:05" in Kigali time, whatever the server's zone. */

@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { api } from "./api";
 import { ACCESS_COOKIE, ENDED_COOKIE } from "./cookies";
-import type { AdminDriver, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
+import type { AdminCategory, AdminDriver, AdminProductPage, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
 
 /**
  * Per-customer reads. Never cached: they depend on the session cookie, so
@@ -52,6 +52,13 @@ export function getAdminRecurring(status?: string, page = 1) {
   const qs = new URLSearchParams({ page: String(page), pageSize: "50" });
   if (status) qs.set("status", status);
   return read<AdminRecurringBasket[]>(`/v1/admin/recurring-baskets?${qs}`);
+}
+
+export const getAdminCategories = () => read<AdminCategory[]>("/v1/admin/categories");
+export function getAdminProducts(q?: string, page = 1) {
+  const qs = new URLSearchParams({ page: String(page), pageSize: "50" });
+  if (q) qs.set("q", q);
+  return read<AdminProductPage>(`/v1/admin/products?${qs}`);
 }
 
 export const getDrivers = () => read<AdminDriver[]>("/v1/admin/drivers");

@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+/** Product photos uploaded in /admin (S3 behind CloudFront). */
+const productImages = process.env.NEXT_PUBLIC_PRODUCT_IMAGE_URL ? new URL(process.env.NEXT_PUBLIC_PRODUCT_IMAGE_URL) : null;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -10,6 +13,13 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2400],
     imageSizes: [96, 160, 256, 384, 512],
     localPatterns: [{ pathname: "/images/**", search: "" }],
+    remotePatterns: productImages
+      ? [{ protocol: "https", hostname: productImages.hostname, pathname: `${productImages.pathname.replace(/\/$/, "")}/products/**` }]
+      : [],
+  },
+  experimental: {
+    // Product photos go through a Server Action; the API takes up to 5 MB.
+    serverActions: { bodySizeLimit: "6mb" },
   },
   turbopack: {
     rules: {

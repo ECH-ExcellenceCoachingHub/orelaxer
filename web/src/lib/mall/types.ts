@@ -251,3 +251,24 @@ export type Tracking = {
   } | null;
   failReason: FailReason | null;
 };
+
+/* ── Admin catalogue ───────────────────────────────────────────────────── */
+
+export type AdminProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  unit: string;
+  priceRwf: Rwf;
+  imageUrl: string | null;
+  active: boolean;
+  inStock: boolean;
+  categoryId: string;
+  supplierId: string;
+  updatedAt: string;
+};
+
+export type AdminProductPage = { items: AdminProduct[]; total: number; page: number; pageSize: number };
+
+export type AdminCategory = { id: string; slug: string; name: string; sortOrder: number; active: boolean };
