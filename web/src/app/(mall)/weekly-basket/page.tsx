@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Banner, Button, Price, Skeleton, StatusChip, UiIcon } from "@/components/orx";
@@ -39,6 +40,8 @@ export default function WeeklyBasketPage() {
 }
 
 async function Baskets() {
+  // Per request, never at build: the build must not depend on the API being up.
+  await connection();
   const [settings, baskets] = await Promise.all([getSettings(), getRecurringBaskets()]);
   const deadline = <p className="text-caption text-fg-muted">{fill(w.deadlineExplained, { hours: settings.recurringCutoffHours })}</p>;
   if (!baskets) {

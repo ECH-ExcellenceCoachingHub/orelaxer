@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Banner, Skeleton } from "@/components/orx";
 import { SignInPrompt } from "@/components/mall/SignInPrompt";
@@ -28,6 +29,8 @@ export default function NewWeeklyBasketPage() {
 }
 
 async function Body() {
+  // Per request, never at build: the build must not depend on the API being up.
+  await connection();
   const [me, settings, zones, products, basket] = await Promise.all([
     getMe(),
     getSettings(),

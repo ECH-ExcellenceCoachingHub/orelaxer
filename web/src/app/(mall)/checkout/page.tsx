@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Banner, Button, EmptyState, Skeleton } from "@/components/orx";
@@ -24,6 +25,8 @@ export default function CheckoutPage() {
 }
 
 async function CheckoutBody() {
+  // Per request, never at build: the build must not depend on the API being up.
+  await connection();
   const [me, basket, zones] = await Promise.all([getMe(), getBasket(), getDeliveryZones()]);
   if (!me || !basket) redirect("/sign-in?next=/checkout");
   if (basket.lines.length === 0) redirect("/basket");

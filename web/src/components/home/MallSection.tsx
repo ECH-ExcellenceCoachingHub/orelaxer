@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { UiIcon, type UiIconName } from "@/components/orx";
 import { Eyebrow } from "@/components/ui/Brand";
@@ -78,6 +79,8 @@ export function MallSection() {
 
 /** Delivery areas, lowest fee and shop departments, as set in the admin. Hidden if the shop can't be reached. */
 async function MallFacts() {
+  // Per request, so a build made while the API is down does not keep the facts hidden.
+  await connection();
   const [zones, categories] = await Promise.all([getDeliveryZones(), getCategories()]).catch(() => [[], []] as const);
   if (zones.length === 0) return null;
   const lowest = Math.min(...zones.map((z) => z.feeRwf));
