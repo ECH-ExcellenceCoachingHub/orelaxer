@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductPhotoForm } from "@/components/admin/ProductPhotoForm";
-import { DataTable, Price, Skeleton, Tag, UiIcon } from "@/components/orx";
+import { Button, DataTable, Price, Skeleton, Tag, UiIcon } from "@/components/orx";
 import { getAdminCategories, getAdminProducts } from "@/lib/mall/account";
 import { adminText, pageNumber, productImage } from "@/lib/mall/text";
 import type { AdminProduct } from "@/lib/mall/types";
@@ -13,13 +13,18 @@ const p = t.products;
 
 export const metadata: Metadata = { title: p.title };
 
-/** Product photos for the shop and the app. */
+/** Everything on sale in the shop and the app: add, edit, photos. */
 export default function ProductsPage({ searchParams }: PageProps<"/admin/products">) {
   return (
     <>
-      <header className="flex flex-col gap-1">
-        <h1 className="text-headline font-semibold text-fg">{p.title}</h1>
-        <p className="text-body-small text-fg-muted">{p.intro}</p>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-headline font-semibold text-fg">{p.title}</h1>
+          <p className="text-body-small text-fg-muted">{p.intro}</p>
+        </div>
+        <Button href="/admin/products/new" icon="plus">
+          {p.add}
+        </Button>
       </header>
       <Suspense fallback={<Skeleton className="h-96 w-full rounded-md" />}>
         <Products searchParams={searchParams} />
@@ -90,7 +95,9 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
             header: p.product,
             render: (r) => (
               <div className="flex flex-col gap-1">
-                <span className="font-semibold">{r.name}</span>
+                <Link href={`/admin/products/${r.id}`} className="font-semibold text-action underline-offset-4 hover:underline">
+                  {r.name}
+                </Link>
                 <span className="text-caption text-fg-muted">
                   {r.unit} · {categoryName.get(r.categoryId) ?? "—"}
                 </span>

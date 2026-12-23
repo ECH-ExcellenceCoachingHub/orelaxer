@@ -172,6 +172,19 @@ export class AdminController {
     return { items, total, page: q.page, pageSize: q.pageSize };
   }
 
+  @Get('products/:id')
+  @ApiOkResponse({ type: AdminProductDto })
+  async product(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<AdminProductDto> {
+    const found = await this.prisma.product.findUnique({
+      where: { id },
+      select: PRODUCT,
+    });
+    if (!found) throw new NotFoundException('That product does not exist.');
+    return found;
+  }
+
   @Post('products')
   @ApiOkResponse({ type: AdminProductDto })
   createProduct(@Body() dto: CreateProductDto): Promise<AdminProductDto> {

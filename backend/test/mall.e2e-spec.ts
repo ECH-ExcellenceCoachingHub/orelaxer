@@ -94,6 +94,19 @@ describe.skipIf(noTestDb)('mall (e2e)', () => {
     avocado = await product('avocado', 'Avocados', 2500);
     milk = await product('fresh-milk', 'Fresh milk', 1200);
 
+    // One product, for the edit screen.
+    const one = await t
+      .http()
+      .get(`/v1/admin/products/${avocado.id}`)
+      .set(as)
+      .expect(200);
+    expect(one.body).toMatchObject({ name: 'Avocados', priceRwf: 2500 });
+    await t
+      .http()
+      .get('/v1/admin/products/00000000-0000-4000-8000-000000000000')
+      .set(as)
+      .expect(404);
+
     // Money is whole RWF.
     await t
       .http()

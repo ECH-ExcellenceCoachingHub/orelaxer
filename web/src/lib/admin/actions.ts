@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
 import { API_URL, api } from "@/lib/mall/api";
 import { accessToken } from "@/lib/mall/account";
-import { adminText } from "@/lib/mall/text";
-import type { AdminDriver, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
+import { SLUG, adminText, slugify } from "@/lib/mall/text";
+import type { AdminDriver, AdminProduct, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
 
 /**
  * Admin Server Actions. The API checks the admin role on every call; these
@@ -189,4 +189,43 @@ export async function removeProductImage(productId: string): Promise<ActionResul
   updateTag("catalogue");
   refresh();
   return null;
+}
+
+/* ── Products ───────────────────────────────────────────────────────────── */
+
+/** Adds a product when `id` is null, otherwise edits it. A new product opens on its own page, ready for a photo. */
+export async function saveProduct(id: string | null, _prev: FormState, form: FormData): Promise<FormState> {
+  const p = t.products;
+  const name = text(form, "name");
+  const unit = text(form, "unit");
+  const priceRwf = whole(form, "priceRwf");
+  const categoryId = text(form, "categoryId");
+  const supplierId = text(form, "supplierId");
+  const slug = text(form, "slug").toLowerCase() || slugify(name);
+  if (name.length < 2) return { error: p.needName };
+  if (!unit) return { error: p.needUnit };
+  if (priceRwf === null || priceRwf < 1) return { error: p.needPrice };
+  if (!categoryId) return { error: p.needCategory };
+  if (!supplierId) return { error: p.needSupplier };
+  if (slug.length < 2 || !SLUG.test(slug)) return { error: p.badSlug };
+
+  const body = {
+    name,
+    slug,
+    unit,
+    priceRwf,
+    categoryId,
+    supplierId,
+    description: orNull(text(form, "description")),
+    active: form.get("active") === "on",
+    inStock: form.get("inStock") === "on",
+  };
+  const res = id
+    ? await call<AdminProduct>(`/v1/admin/products/${encodeURIComponent(id)}`, "PATCH", body)
+    : await call<AdminProduct>("/v1/admin/products", "POST", body);
+  if (!res.ok) return { error: res.status === 409 ? p.slugTaken : res.status === 403 ? t.forbidden : res.message };
+  updateTag("catalogue");
+  if (!id) redirect(`/admin/products/${res.data.id}?added=1`);
+  refresh();
+  return { ok: true, message: p.detailsSaved };
 }

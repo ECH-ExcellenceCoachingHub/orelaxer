@@ -272,3 +272,5 @@ export type AdminProduct = {
 export type AdminProductPage = { items: AdminProduct[]; total: number; page: number; pageSize: number };
 
 export type AdminCategory = { id: string; slug: string; name: string; sortOrder: number; active: boolean };
+
+export type AdminSupplier = { id: string; name: string; phone: string | null; active: boolean };
