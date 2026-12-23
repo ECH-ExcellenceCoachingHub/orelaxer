@@ -9,6 +9,7 @@ import '../app_scope.dart';
 import '../l10n/app_localizations.dart';
 import '../weekly/schedule.dart';
 import 'common.dart';
+import 'order_tracking.dart';
 
 /// SH-024 order confirmation, SH-025 order details, the payment steps
 /// (SH-019 method, SH-020/022 waiting, SH-021 paid, SH-023 failed) and
@@ -25,12 +26,16 @@ class OrderScreen extends StatefulWidget {
 
 class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
   static const _pollEvery = Duration(seconds: 5);
+  static const _trackEvery = Duration(seconds: 30);
 
   Order? _order;
   Object? _error;
   bool _loading = false;
   Timer? _poll;
   bool _checking = false;
+  Tracking? _tracking;
+  Timer? _trackPoll;
+  bool _trackLoading = false;
 
   @override
   void initState() {
@@ -42,7 +47,11 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_order == null && !_loading) _reload();
+    if (_order == null && !_loading) {
+      _reload();
+    } else if (_tracked && _tracking == null) {
+      _loadTracking();
+    }
     _syncPolling();
   }
 
@@ -50,6 +59,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _poll?.cancel();
+    _trackPoll?.cancel();
     super.dispose();
   }
 
@@ -62,7 +72,15 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
     } else {
       _poll?.cancel();
       _poll = null;
+      _trackPoll?.cancel();
+      _trackPoll = null;
     }
+  }
+
+  /// Tracking shows once the order is paid and not cancelled, as on the website.
+  bool get _tracked {
+    final o = _order;
+    return o != null && !o.cancelled && o.paymentStatus == PaymentStatus.paid;
   }
 
   Payment? get _pending {
@@ -78,12 +96,35 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
       _poll?.cancel();
       _poll = null;
     }
+    // WEB-008: refresh every 30 seconds while the delivery is still moving.
+    if (_tracked && (_tracking?.live ?? false)) {
+      _trackPoll ??= Timer.periodic(_trackEvery, (_) => _loadTracking());
+    } else {
+      _trackPoll?.cancel();
+      _trackPoll = null;
+    }
   }
 
   void _set(Order o) {
     if (!mounted) return;
     setState(() => _order = o);
     _syncPolling();
+    if (_tracked) _loadTracking();
+  }
+
+  Future<void> _loadTracking() async {
+    if (_trackLoading || !_tracked) return;
+    _trackLoading = true;
+    try {
+      final t = await AppScope.of(context).api.tracking(widget.orderId);
+      if (!mounted) return;
+      setState(() => _tracking = t);
+      _syncPolling();
+    } catch (e) {
+      // Keep what is shown; the next refresh tries again.
+    } finally {
+      _trackLoading = false;
+    }
   }
 
   Future<void> _reload() async {
@@ -173,6 +214,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
           ),
           gap,
         ],
+        if (_tracked && _tracking != null) ...[OrderTracking(tracking: _tracking!), gap],
         Text(l.items, style: theme.textTheme.titleMedium),
         const Divider(),
         for (final line in o.lines)

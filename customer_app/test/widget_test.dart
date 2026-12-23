@@ -126,6 +126,58 @@ void main() {
     expect(backend.orders.first['status'], 'cancelled');
   });
 
+  testWidgets('a paid order shows its delivery and keeps it fresh (WEB-008)', (tester) async {
+    final backend = await startApp(tester, signedIn: true, tall: true);
+    await placeOrder(tester, backend);
+    expect(find.text('Your delivery code'), findsNothing);
+
+    final id = backend.orders.first['id'] as String;
+    backend.orders.first['paymentStatus'] = 'paid';
+    backend.tracking[id] = tracking(id, 'out_for_delivery', done: 4, code: '4821', trip: {'state': 'on_the_way', 'stopsBefore': 2, 'position': null, 'lastSeenAt': null});
+    await pullToRefresh(tester);
+    expect(find.text('Your delivery code'), findsOneWidget);
+    expect(find.text('4821'), findsOneWidget);
+    expect(find.text('Jean'), findsOneWidget);
+    expect(find.text('Call 0788 000 111'), findsOneWidget);
+    expect(find.text('2 stops before yours.'), findsOneWidget);
+    expect(find.text('On the way'), findsOneWidget);
+
+    backend.tracking[id] = tracking(id, 'out_for_delivery', done: 4, code: '4821', trip: {
+      'state': 'next',
+      'stopsBefore': 0,
+      'position': {'lat': -1.95, 'lng': 30.06, 'recordedAt': '2026-12-22T10:05:00.000Z'},
+      'lastSeenAt': '2026-12-22T10:05:00.000Z',
+    });
+    await tester.pump(const Duration(seconds: 31));
+    await tester.pumpAndSettle();
+    expect(find.text("You're the next stop. Please be ready."), findsOneWidget);
+    expect(find.text('See where the driver is'), findsOneWidget);
+    expect(find.text('Location from 12:05'), findsOneWidget);
+
+    backend.tracking[id] = {...tracking(id, 'failed_attempt', done: 4), 'failReason': 'customer_absent'};
+    await tester.pump(const Duration(seconds: 31));
+    await tester.pumpAndSettle();
+    expect(find.text("We couldn't deliver your order"), findsOneWidget);
+    expect(find.text("Reason: nobody was there. We'll call you to arrange another delivery."), findsOneWidget);
+    expect(find.text('Your delivery code'), findsNothing);
+
+    // Nothing is moving any more, so the screen stops asking.
+    final asked = backend.requests.where((r) => r.endsWith('/tracking')).length;
+    await tester.pump(const Duration(seconds: 61));
+    expect(backend.requests.where((r) => r.endsWith('/tracking')).length, asked);
+  });
+
+  testWidgets('a driver who has not set off yet', (tester) async {
+    final backend = await startApp(tester, signedIn: true, tall: true);
+    await placeOrder(tester, backend);
+    final id = backend.orders.first['id'] as String;
+    backend.orders.first['paymentStatus'] = 'paid';
+    backend.tracking[id] = tracking(id, 'assigned', done: 4, code: '1234', name: null, trip: {'state': 'not_started', 'stopsBefore': 3, 'position': null, 'lastSeenAt': null});
+    await pullToRefresh(tester);
+    expect(find.text('Your driver will set off soon.'), findsOneWidget);
+    expect(find.text('Your driver'), findsNWidgets(2));
+  });
+
   testWidgets('orders list and removing from the basket with undo', (tester) async {
     final backend = await startApp(tester, signedIn: true);
     backend.basket['p2'] = 2;
@@ -157,3 +209,39 @@ void main() {
     expect(find.text('Your session has ended. Sign in again to continue.'), findsWidgets);
   });
 }
+
+/// Places an unpaid order for Rice to Kicukiro and stays on its screen.
+Future<void> placeOrder(WidgetTester tester, FakeBackend backend) async {
+  backend.basket['p3'] = 1;
+  await tester.tap(find.text('Basket').last);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Go to checkout'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byWidgetPredicate((w) => w is DropdownButtonFormField));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Kigali: Kicukiro · RWF 2,000').last);
+  await tester.pumpAndSettle();
+  await tester.enterText(find.descendant(of: find.widgetWithText(OrxTextField, 'Delivery address'), matching: find.byType(TextField)), 'KN 5 Rd, Remera');
+  await tester.tap(find.text('Place order'));
+  await tester.pumpAndSettle();
+}
+
+/// What pulling the order screen down does.
+Future<void> pullToRefresh(WidgetTester tester) async {
+  tester.state<RefreshIndicatorState>(find.byType(RefreshIndicator).last).show();
+  await tester.pumpAndSettle();
+}
+
+/// A tracking answer with the first [done] timeline steps done.
+Map<String, Object?> tracking(String id, String status, {int done = 0, String? code, String? name = 'Jean', Map<String, Object?>? trip}) => {
+      'orderId': id,
+      'deliveryStatus': status,
+      'timeline': [
+        for (final (i, key) in ['received', 'paid', 'preparing', 'ready', 'out_for_delivery', 'delivered'].indexed)
+          {'key': key, 'done': i < done, 'at': i < done ? '2026-12-22T0${i + 6}:00:00.000Z' : null},
+      ],
+      'deliveryCode': code,
+      'driver': status == 'out_for_delivery' || status == 'assigned' ? {'name': name, 'phone': '+250788000111'} : null,
+      'trip': trip,
+      'failReason': null,
+    };

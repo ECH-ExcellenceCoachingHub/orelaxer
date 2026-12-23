@@ -513,3 +513,99 @@ String localPhone(String e164) {
   final d = e164.replaceFirst(RegExp(r'^\+250'), '0');
   return d.length == 10 ? '${d.substring(0, 4)} ${d.substring(4, 7)} ${d.substring(7)}' : e164;
 }
+
+/* ── Delivery tracking (phase 4) ─────────────────────────────────────────── */
+
+DateTime? _optionalTime(Object? v) => v == null ? null : DateTime.parse(v as String);
+
+/// One step of the delivery timeline: received, paid, preparing, ready, out_for_delivery, delivered.
+class TimelineStep {
+  const TimelineStep({required this.key, required this.done, this.at});
+  final String key;
+  final bool done;
+  final DateTime? at;
+
+  factory TimelineStep.fromJson(Json j) => TimelineStep(key: j['key'] as String, done: j['done'] as bool, at: _optionalTime(j['at']));
+}
+
+/// The driver, shown only while the order is on the way.
+class TrackingDriver {
+  const TrackingDriver({required this.phone, this.name});
+  final String? name;
+  final String phone;
+
+  factory TrackingDriver.fromJson(Json j) => TrackingDriver(name: j['name'] as String?, phone: j['phone'] as String);
+}
+
+class GpsPoint {
+  const GpsPoint({required this.lat, required this.lng, required this.recordedAt});
+  final double lat, lng;
+  final DateTime recordedAt;
+
+  factory GpsPoint.fromJson(Json j) =>
+      GpsPoint(lat: (j['lat'] as num).toDouble(), lng: (j['lng'] as num).toDouble(), recordedAt: DateTime.parse(j['recordedAt'] as String));
+}
+
+enum TripState {
+  notStarted('not_started'),
+  onTheWay('on_the_way'),
+  next('next'),
+  paused('paused');
+
+  const TripState(this.wire);
+  final String wire;
+  static TripState fromWire(String w) => values.firstWhere((s) => s.wire == w, orElse: () => onTheWay);
+}
+
+/// Where the trip carrying the order is. The driver's position is given only
+/// when this order is the next stop, so other customers' addresses stay private.
+class TripView {
+  const TripView({required this.state, required this.stopsBefore, this.position, this.lastSeenAt});
+  final TripState state;
+  final int stopsBefore;
+  final GpsPoint? position;
+  final DateTime? lastSeenAt;
+
+  factory TripView.fromJson(Json j) => TripView(
+        state: TripState.fromWire(j['state'] as String),
+        stopsBefore: j['stopsBefore'] as int,
+        position: j['position'] == null ? null : GpsPoint.fromJson(j['position'] as Json),
+        lastSeenAt: _optionalTime(j['lastSeenAt']),
+      );
+}
+
+/// DL-010 to DL-018: a paid order's delivery as the customer sees it.
+class Tracking {
+  const Tracking({
+    required this.orderId,
+    required this.deliveryStatus,
+    required this.timeline,
+    this.deliveryCode,
+    this.driver,
+    this.trip,
+    this.failReason,
+  });
+
+  final String orderId;
+  final DeliveryStatus deliveryStatus;
+  final List<TimelineStep> timeline;
+
+  /// Given to the driver at the door; shown while a driver has the order.
+  final String? deliveryCode;
+  final TrackingDriver? driver;
+  final TripView? trip;
+  final String? failReason;
+
+  /// Still moving: worth checking again for news.
+  bool get live => const [DeliveryStatus.scheduled, DeliveryStatus.assigned, DeliveryStatus.outForDelivery].contains(deliveryStatus);
+
+  factory Tracking.fromJson(Json j) => Tracking(
+        orderId: j['orderId'] as String,
+        deliveryStatus: DeliveryStatus.fromWire(j['deliveryStatus'] as String),
+        timeline: [for (final s in j['timeline'] as List) TimelineStep.fromJson(s as Json)],
+        deliveryCode: j['deliveryCode'] as String?,
+        driver: j['driver'] == null ? null : TrackingDriver.fromJson(j['driver'] as Json),
+        trip: j['trip'] == null ? null : TripView.fromJson(j['trip'] as Json),
+        failReason: j['failReason'] as String?,
+      );
+}

@@ -143,6 +143,16 @@ class ApiClient {
   Future<List<Order>> orders() async => [for (final o in await _authed('GET', '/v1/orders') as List) Order.fromJson(o as Json)];
 
   /// null when the order isn't theirs or doesn't exist.
+  /// A paid order's delivery; null when it isn't theirs or there is nothing to track.
+  Future<Tracking?> tracking(String orderId) async {
+    try {
+      return Tracking.fromJson(await _authed('GET', '/v1/orders/${Uri.encodeComponent(orderId)}/tracking') as Json);
+    } on ApiException catch (e) {
+      if (e.status == 404 || e.status == 400 || e.status == 409) return null;
+      rethrow;
+    }
+  }
+
   Future<Order?> order(String id) async {
     try {
       return Order.fromJson(await _authed('GET', '/v1/orders/${Uri.encodeComponent(id)}') as Json);

@@ -1407,6 +1407,180 @@ abstract class L {
   /// **'We couldn\'t find that weekly basket.'**
   String get weeklyNotFound;
 
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get trackTitle;
+
+  /// No description provided for @trackReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Order received'**
+  String get trackReceived;
+
+  /// No description provided for @trackPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get trackPaid;
+
+  /// No description provided for @trackPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being prepared'**
+  String get trackPreparing;
+
+  /// No description provided for @trackReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for delivery'**
+  String get trackReady;
+
+  /// No description provided for @trackOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get trackOnTheWay;
+
+  /// No description provided for @trackDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get trackDelivered;
+
+  /// No description provided for @trackCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your delivery code'**
+  String get trackCodeTitle;
+
+  /// No description provided for @trackCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to the driver when they hand over your order. Don\'t share it with anyone before then.'**
+  String get trackCodeBody;
+
+  /// No description provided for @trackDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get trackDriver;
+
+  /// No description provided for @trackDriverFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get trackDriverFallback;
+
+  /// No description provided for @trackCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String trackCall(String name);
+
+  /// No description provided for @trackNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver will set off soon.'**
+  String get trackNotStarted;
+
+  /// No description provided for @trackStopsBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop before yours.} other{{count} stops before yours.}}'**
+  String trackStopsBefore(int count);
+
+  /// No description provided for @trackNext.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re the next stop. Please be ready.'**
+  String get trackNext;
+
+  /// No description provided for @trackWhereNow.
+  ///
+  /// In en, this message translates to:
+  /// **'See where the driver is'**
+  String get trackWhereNow;
+
+  /// No description provided for @trackUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Location from {time}'**
+  String trackUpdated(String time);
+
+  /// No description provided for @trackPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'We haven\'t had a location from your driver since {time}. They may be in an area without signal.'**
+  String trackPaused(String time);
+
+  /// No description provided for @trackFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t deliver your order'**
+  String get trackFailedTitle;
+
+  /// No description provided for @trackFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}. We\'ll call you to arrange another delivery.'**
+  String trackFailedBody(String reason);
+
+  /// No description provided for @trackReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is back with us. We\'ll call you to arrange another delivery.'**
+  String get trackReturned;
+
+  /// No description provided for @trackRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen updates on its own while your order is on the way.'**
+  String get trackRefreshing;
+
+  /// No description provided for @trackReasonAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'nobody was there'**
+  String get trackReasonAbsent;
+
+  /// No description provided for @trackReasonAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'the address was wrong'**
+  String get trackReasonAddress;
+
+  /// No description provided for @trackReasonRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'the order was refused'**
+  String get trackReasonRefused;
+
+  /// No description provided for @trackReasonUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'we couldn\'t reach you'**
+  String get trackReasonUnreachable;
+
+  /// No description provided for @trackReasonUnsafe.
+  ///
+  /// In en, this message translates to:
+  /// **'it wasn\'t safe to deliver'**
+  String get trackReasonUnsafe;
+
+  /// No description provided for @trackReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'the driver couldn\'t complete it'**
+  String get trackReasonOther;
+
+  /// No description provided for @trackCallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the phone app. Call {phone}.'**
+  String trackCallFailed(String phone);
+
   /// No description provided for @back.
   ///
   /// In en, this message translates to:

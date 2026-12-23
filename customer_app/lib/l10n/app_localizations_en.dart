@@ -752,5 +752,113 @@ class LEn extends L {
   String get weeklyNotFound => 'We couldn\'t find that weekly basket.';
 
   @override
+  String get trackTitle => 'Delivery';
+
+  @override
+  String get trackReceived => 'Order received';
+
+  @override
+  String get trackPaid => 'Paid';
+
+  @override
+  String get trackPreparing => 'Being prepared';
+
+  @override
+  String get trackReady => 'Ready for delivery';
+
+  @override
+  String get trackOnTheWay => 'On the way';
+
+  @override
+  String get trackDelivered => 'Delivered';
+
+  @override
+  String get trackCodeTitle => 'Your delivery code';
+
+  @override
+  String get trackCodeBody =>
+      'Give this code to the driver when they hand over your order. Don\'t share it with anyone before then.';
+
+  @override
+  String get trackDriver => 'Your driver';
+
+  @override
+  String get trackDriverFallback => 'Your driver';
+
+  @override
+  String trackCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get trackNotStarted => 'Your driver will set off soon.';
+
+  @override
+  String trackStopsBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops before yours.',
+      one: '1 stop before yours.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trackNext => 'You\'re the next stop. Please be ready.';
+
+  @override
+  String get trackWhereNow => 'See where the driver is';
+
+  @override
+  String trackUpdated(String time) {
+    return 'Location from $time';
+  }
+
+  @override
+  String trackPaused(String time) {
+    return 'We haven\'t had a location from your driver since $time. They may be in an area without signal.';
+  }
+
+  @override
+  String get trackFailedTitle => 'We couldn\'t deliver your order';
+
+  @override
+  String trackFailedBody(String reason) {
+    return 'Reason: $reason. We\'ll call you to arrange another delivery.';
+  }
+
+  @override
+  String get trackReturned =>
+      'Your order is back with us. We\'ll call you to arrange another delivery.';
+
+  @override
+  String get trackRefreshing =>
+      'This screen updates on its own while your order is on the way.';
+
+  @override
+  String get trackReasonAbsent => 'nobody was there';
+
+  @override
+  String get trackReasonAddress => 'the address was wrong';
+
+  @override
+  String get trackReasonRefused => 'the order was refused';
+
+  @override
+  String get trackReasonUnreachable => 'we couldn\'t reach you';
+
+  @override
+  String get trackReasonUnsafe => 'it wasn\'t safe to deliver';
+
+  @override
+  String get trackReasonOther => 'the driver couldn\'t complete it';
+
+  @override
+  String trackCallFailed(String phone) {
+    return 'Couldn\'t open the phone app. Call $phone.';
+  }
+
+  @override
   String get back => 'Back';
 }

@@ -36,6 +36,9 @@ class FakeBackend {
   String? userName;
   final basket = <String, int>{};
   final orders = <Map<String, Object?>>[];
+
+  /// What GET /v1/orders/{id}/tracking answers, by order id; a missing entry is 404.
+  final tracking = <String, Map<String, Object?>>{};
   final _refresh = <String, bool>{}; // token -> still valid
   final _access = <String>{};
   int _n = 0;
@@ -154,6 +157,11 @@ class FakeBackend {
     if (weekly != null) return json(weekly.$1, weekly.$2);
     if (path.contains('recurring')) return error(404, 'Repeating basket not found.');
     if (path == '/v1/orders') return json(orders);
+    final track = RegExp(r'^/v1/orders/([^/]+)/tracking$').firstMatch(path);
+    if (track != null) {
+      final t = tracking[track.group(1)];
+      return t == null ? error(404, 'Not found') : json(t);
+    }
     final orderMatch = RegExp(r'^/v1/orders/([^/]+)(/cancel|/payments)?$').firstMatch(path);
     if (orderMatch != null) {
       final found = orders.where((o) => o['id'] == orderMatch.group(1));

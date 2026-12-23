@@ -1,6 +1,6 @@
 # ORELAXER customer app
 
-The Flutter app for ORELAXER customers. It includes the Mall for now: browse, basket, checkout, mobile-money payment and orders. Travel comes in a later phase.
+The Flutter app for ORELAXER customers. It includes the Mall for now: browse, basket, checkout, mobile-money payment, orders, weekly baskets and delivery tracking. Travel comes in a later phase.
 
 It uses the shared design system in `../packages/orx_ui` and talks to the API in `../backend`.
 
@@ -44,6 +44,17 @@ Sessions:
 - If the server refuses the refresh, the app signs out and says the session ended.
 
 Order, payment and delivery statuses are separate fields, shown as separate chips. Delivery zones, fees and weekly delivery days always come from the API. Weekly basket dates are Kigali days; each delivery becomes an unpaid order at its deadline, and the customer pays it like any other order.
+
+### Delivery tracking
+
+Once an order is paid (and not cancelled), its screen shows the delivery from `GET /v1/orders/{id}/tracking`, the same data as the website's order page:
+- the timeline: received, paid, preparing, ready, on the way, delivered;
+- the delivery code for the driver, while a driver has the order;
+- the driver's name, with a Call button that opens the phone app;
+- where the trip is: not started yet, the number of stops before this one, or "you're the next stop". Only for the next stop is there a link to the driver's last location in Google Maps, so other customers' addresses stay private. If the driver's phone has stopped sending locations, it says since when;
+- a banner when a delivery attempt failed (with the reason) or the order went back to the store.
+
+The screen checks again every 30 seconds while the delivery is scheduled, assigned or on the way, and stops when the app is in the background. Pulling down refreshes it at once. Opening the phone app and maps needs the `tel` and `https` entries in `<queries>` (Android) and `LSApplicationQueriesSchemes` (iOS).
 
 ## Checks
 
