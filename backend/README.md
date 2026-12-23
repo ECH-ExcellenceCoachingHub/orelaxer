@@ -84,6 +84,12 @@ Nothing is deleted from the catalogue. Switching `active` off hides a record, an
 
 **Sample data:** `npm run db:seed` adds placeholder categories, products and delivery zones. `ADMIN_PHONE=07… npm run db:seed` also makes that number an admin. It refuses to run in production.
 
+## Product photos
+
+Admins upload a photo per product (`POST /v1/admin/products/{id}/image`, multipart field `file`; `DELETE` removes it). The API checks the file really is a JPEG, PNG or WebP (5 MB at most), stores it in S3 under `products/{productId}/{random}.{ext}` and saves the public address (CloudFront when `CLOUDFRONT_URL` is set) on the product. A replaced or removed photo is deleted from S3.
+
+Set `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` and `S3_BUCKET_NAME` (the bucket's exact name). Without them uploads answer 503. At startup the API checks the bucket and logs an error if uploads would fail. The website shows uploaded photos only from `NEXT_PUBLIC_PRODUCT_IMAGE_URL` (set it to the same CloudFront address).
+
 ## Settings and repeating baskets
 
 Admins control these settings, and nothing in the code fixes them:

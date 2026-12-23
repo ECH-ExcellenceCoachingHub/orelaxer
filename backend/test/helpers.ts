@@ -6,6 +6,10 @@ import { AppModule } from '../src/app.module.js';
 import { SMS_SENDER } from '../src/auth/sms/sms-sender.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { configureApp } from '../src/setup.js';
+import {
+  MemoryObjectStore,
+  OBJECT_STORE,
+} from '../src/storage/object-store.js';
 
 // test/e2e-env.ts points DATABASE_URL at TEST_DATABASE_URL.
 export const noTestDb = !process.env.TEST_DATABASE_URL;
@@ -28,13 +32,18 @@ export type TestApp = {
   signIn: (phone: string) => Promise<Session>;
   /** Signs in and gives the account the admin role. */
   signInAdmin: (phone: string) => Promise<Session>;
+  /** Uploaded files, kept in memory instead of S3. */
+  files: MemoryObjectStore;
 };
 
 /** Boots the app against the test database, emptied first. */
 export async function createTestApp(): Promise<TestApp> {
   const sent: string[] = [];
   const outbox: { to: string; message: string }[] = [];
+  const files = new MemoryObjectStore();
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+    .overrideProvider(OBJECT_STORE)
+    .useValue(files)
     .overrideProvider(SMS_SENDER)
     .useValue({
       send: (to: string, message: string) => {
@@ -91,7 +100,7 @@ export async function createTestApp(): Promise<TestApp> {
   };
 
   const texts = () => [...outbox];
-  return { app, prisma, http, lastCode, texts, signIn, signInAdmin };
+  return { app, prisma, http, lastCode, texts, signIn, signInAdmin, files };
 }
 
 export function bearer(s: Session) {
