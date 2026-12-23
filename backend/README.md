@@ -166,6 +166,22 @@ What a customer sees on tracking:
 
 Payment status is never changed here.
 
+## Deploying (Render)
+
+Create a Web Service with:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `backend` |
+| Build command | `npm ci && npm run build && npm run db:deploy` |
+| Start command | `npm run start:prod` |
+
+Use `start:prod` (`node dist/main.js`), never `npm run start`: `nest start` compiles TypeScript at every start and runs out of memory on a small instance. The compiled API uses about 150 MB.
+
+`db:deploy` applies new migrations on each deploy; it never resets data. The API listens on `PORT`, which Render sets.
+
+Set the same variables as `.env.example`, with the real values. Until a real SMS provider is added, leave `NODE_ENV` unset: with `NODE_ENV=production` the API refuses to start, because the only SMS provider prints sign-in codes to the log. In that state, set `PAYMENT_PROVIDER=itecpay` explicitly, since outside production it defaults to the fake gateway, which approves every payment.
+
 ## Rules
 
 - Order, payment, delivery and booking status are separate fields. A test fails if the database enums and `statuses.json` drift apart.
