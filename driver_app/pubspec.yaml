@@ -37,6 +37,13 @@ dependencies:
   # Shared ORELAXER design system (theme, tokens, status enums, widgets).
   orx_ui:
     path: ../packages/orx_ui
+  http: ^1.7.0
+  flutter_secure_storage: ^11.2.0
+  intl: ^0.20.2
+  geolocator: ^14.1.2
+  url_launcher: ^6.3.2
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:
@@ -59,6 +66,8 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  # Interface strings: lib/l10n/app_en.arb (see l10n.yaml).
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   # assets:

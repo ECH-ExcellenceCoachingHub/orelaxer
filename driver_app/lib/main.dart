@@ -1,37 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:orx_ui/orx_ui.dart';
 
-void main() => runApp(const OrelaxerDriverApp());
+import 'api/api_client.dart';
+import 'api/session.dart';
+import 'app_scope.dart';
+import 'gps/location_source.dart';
+import 'gps/tracker.dart';
+import 'home.dart';
+import 'l10n/app_localizations.dart';
 
-/// ORELAXER delivery driver app.
-/// Routes, proof of delivery and live GPS arrive in phase 4; this is the themed shell.
-class OrelaxerDriverApp extends StatelessWidget {
-  const OrelaxerDriverApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ORELAXER Driver',
-      debugShowCheckedModeBanner: false,
-      theme: orxTheme(),
-      home: const _ShellPlaceholder(),
-    );
-  }
+void main() {
+  final api = ApiClient(session: Session(SecureTokenStore()));
+  api.restore();
+  runApp(OrelaxerDriverApp(api: api, tracker: LocationTracker(api: api, source: const DeviceLocationSource())));
 }
 
-class _ShellPlaceholder extends StatelessWidget {
-  const _ShellPlaceholder();
+/// ORELAXER delivery driver app: today's trips, proof of delivery and live GPS.
+class OrelaxerDriverApp extends StatelessWidget {
+  const OrelaxerDriverApp({super.key, required this.api, required this.tracker});
+
+  final ApiClient api;
+  final LocationTracker tracker;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('ORELAXER Driver')),
-      body: const Center(
-        child: OrxEmptyState(
-          title: 'No deliveries yet',
-          message: 'Your delivery route will appear here.',
-          icon: Icons.local_shipping_outlined,
-        ),
+    return AppScope(
+      api: api,
+      tracker: tracker,
+      child: MaterialApp(
+        title: 'ORELAXER Driver',
+        debugShowCheckedModeBanner: false,
+        theme: orxTheme(),
+        // English only until French and Kinyarwanda strings are reviewed and approved.
+        localizationsDelegates: const [L.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+        supportedLocales: L.supportedLocales,
+        home: const DriverHome(),
       ),
     );
   }

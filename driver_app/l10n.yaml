@@ -1,0 +1,7 @@
+# Interface strings. English is the source; French and Kinyarwanda ARB files are
+# added only once a reviewer has approved them (until then English shows).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: L
+nullable-getter: false
