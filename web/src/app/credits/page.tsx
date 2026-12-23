@@ -4,6 +4,7 @@ import { allPhotos, photo } from "@/content/images";
 import { heroFilm } from "@/content/videos";
 import { SimpleHero } from "@/components/ui/PageHero";
 import { pageMetadata } from "@/lib/seo";
+import { getSitePhotos } from "@/lib/site-photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "Image credits & licences",
@@ -11,9 +12,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/credits",
 });
 
-export default function CreditsPage() {
+export default async function CreditsPage() {
   // Open-licensed photos only; ORELAXER's own vehicle photos have no source to credit.
-  const photos = allPhotos().filter((p) => p.source);
+  // Photos replaced in the admin are no longer shown, so they drop off this list.
+  const replaced = await getSitePhotos();
+  const photos = allPhotos().filter((p) => p.source && !replaced[p.key]);
   return (
     <>
       <SimpleHero

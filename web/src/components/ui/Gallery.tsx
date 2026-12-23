@@ -1,5 +1,6 @@
-import { photo, type ImageKey } from "@/content/images";
-import { Photo } from "./Photo";
+import type { ImageKey } from "@/content/images";
+import { sitePhoto } from "@/lib/site-photos";
+import { Photo, creditLine } from "./Photo";
 import { Reveal } from "./Reveal";
 import { cn } from "@/lib/cn";
 
@@ -13,7 +14,8 @@ const PATTERN = [
 ];
 
 /** Editorial gallery: a rhythm of wide and tall frames with captions and credits. */
-export function Gallery({ images, title = "Gallery" }: { images: ImageKey[]; title?: string }) {
+export async function Gallery({ images, title = "Gallery" }: { images: ImageKey[]; title?: string }) {
+  const metas = await Promise.all(images.map(sitePhoto));
   return (
     <section aria-label={title} className="section-y">
       <div className="container-x">
@@ -21,7 +23,7 @@ export function Gallery({ images, title = "Gallery" }: { images: ImageKey[]; tit
         <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12">
           {images.map((img, i) => {
             const p = PATTERN[i % PATTERN.length];
-            const meta = photo(img);
+            const meta = metas[i];
             return (
               <Reveal as="li" key={img} delay={(i % 2) * 120} className={p.col}>
                 <figure>
@@ -30,7 +32,7 @@ export function Gallery({ images, title = "Gallery" }: { images: ImageKey[]; tit
                   </Reveal>
                   <figcaption className="t-caption mt-3 flex flex-wrap justify-between gap-x-4 text-stone">
                     <span>{meta.caption}</span>
-                    <span className="opacity-80">Photo: {meta.credit} · {meta.licence}</span>
+                    <span className="opacity-80">Photo: {creditLine(meta)}</span>
                   </figcaption>
                 </figure>
               </Reveal>

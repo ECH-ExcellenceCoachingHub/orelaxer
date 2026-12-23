@@ -5,7 +5,7 @@ import { refresh, updateTag } from "next/cache";
 import { API_URL, api } from "@/lib/mall/api";
 import { accessToken } from "@/lib/mall/account";
 import { SLUG, adminText, slugify } from "@/lib/mall/text";
-import type { AdminDriver, AdminProduct, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
+import type { AdminCategory, AdminDriver, AdminProduct, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
 
 /**
  * Admin Server Actions. The API checks the admin role on every call; these
@@ -228,4 +228,71 @@ export async function saveProduct(id: string | null, _prev: FormState, form: For
   if (!id) redirect(`/admin/products/${res.data.id}?added=1`);
   refresh();
   return { ok: true, message: p.detailsSaved };
+}
+
+/* ── Categories ─────────────────────────────────────────────────────────── */
+
+/** Adds a category when `id` is null, otherwise edits it. */
+export async function saveCategory(id: string | null, _prev: FormState, form: FormData): Promise<FormState> {
+  const c = t.categories;
+  const name = text(form, "name");
+  const slug = text(form, "slug").toLowerCase() || slugify(name);
+  const sortOrder = whole(form, "sortOrder") ?? 0;
+  if (name.length < 2) return { error: c.needName };
+  if (slug.length < 2 || !SLUG.test(slug)) return { error: c.badSlug };
+  const body = { name, slug, sortOrder, active: form.get("active") === "on" };
+  const res = id
+    ? await call<AdminCategory>(`/v1/admin/categories/${encodeURIComponent(id)}`, "PATCH", body)
+    : await call<AdminCategory>("/v1/admin/categories", "POST", body);
+  if (!res.ok) return { error: res.status === 409 ? c.slugTaken : res.status === 403 ? t.forbidden : res.message };
+  updateTag("catalogue");
+  if (!id) redirect("/admin/categories?added=1");
+  refresh();
+  return { ok: true, message: c.saved };
+}
+
+/* ── Website photos ─────────────────────────────────────────────────────── */
+
+/** A new photo (optional once one is set) and its caption, description and credit. */
+export async function saveSitePhoto(key: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const p = t.photos;
+  const file = form.get("file");
+  const hasFile = file instanceof File && file.size > 0;
+  if (hasFile && file.size > MAX_PHOTO_BYTES) return { error: p.tooBig };
+
+  const token = await accessToken();
+  if (!token) redirect(`/sign-in?next=/admin/photos/${key}`);
+  const body = new FormData();
+  if (hasFile) body.set("file", file, file.name || "photo");
+  for (const field of ["caption", "alt", "credit"]) body.set(field, text(form, field));
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/v1/admin/site-photos/${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, accept: "application/json" },
+      body,
+      cache: "no-store",
+      signal: AbortSignal.timeout(60_000),
+    });
+  } catch {
+    return { error: t.products.unreachable };
+  }
+  if (res.status === 401) redirect(`/sign-in?next=/admin/photos/${key}`);
+  if (!res.ok) {
+    const parsed = (await res.json().catch(() => null)) as { message?: unknown } | null;
+    const message = typeof parsed?.message === "string" ? parsed.message : res.status === 413 ? p.tooBig : p.failed;
+    return { error: res.status === 403 ? t.forbidden : message };
+  }
+  updateTag("site-photos");
+  refresh();
+  return { ok: true, message: p.saved };
+}
+
+/** Puts the website's own photo and text back. */
+export async function restoreSitePhoto(key: string): Promise<ActionResult> {
+  const res = await call<void>(`/v1/admin/site-photos/${encodeURIComponent(key)}`, "DELETE");
+  if (!res.ok && res.status !== 404) return failed(res);
+  updateTag("site-photos");
+  refresh();
+  return null;
 }

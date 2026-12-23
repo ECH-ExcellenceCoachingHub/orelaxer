@@ -9,6 +9,7 @@ import { HealthController } from './health/health.controller.js';
 import { MallModule } from './mall.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { RecurringModule } from './recurring/recurring.module.js';
+import { SitePhotosModule } from './site-photos/site-photos.module.js';
 import { UsersController } from './users/users.controller.js';
 
 @Module({
@@ -22,6 +23,7 @@ import { UsersController } from './users/users.controller.js';
     MallModule,
     RecurringModule,
     DispatchModule,
+    SitePhotosModule,
   ],
   controllers: [HealthController, UsersController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

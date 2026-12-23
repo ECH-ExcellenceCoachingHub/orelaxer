@@ -90,6 +90,7 @@ describe('app wiring', () => {
       '/v1/admin/recurring-baskets',
       '/v1/admin/recurring/run',
       '/v1/admin/settings',
+      '/v1/admin/site-photos/{key}',
       '/v1/admin/suppliers',
       '/v1/admin/suppliers/{id}',
       '/v1/auth/logout',
@@ -127,6 +128,7 @@ describe('app wiring', () => {
       '/v1/recurring-deliveries/{id}/items',
       '/v1/recurring-deliveries/{id}/skip',
       '/v1/settings',
+      '/v1/site-photos',
     ]);
   });
 

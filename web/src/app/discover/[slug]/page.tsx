@@ -13,6 +13,7 @@ import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { FinalCta } from "@/components/home/FinalCta";
 import { JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
+import { sitePhoto } from "@/lib/site-photos";
 
 /**
  * Every part of this page depends on the slug, so there is no shared App Shell
@@ -41,6 +42,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
   const { slug } = await params;
   const d = getDestination(slug);
   if (!d) notFound();
+  const firstShot = await sitePhoto(d.gallery[0]);
 
   const exps = d.experiences.map(getExperience).filter((e) => !!e);
   const related = destinations.filter((x) => x.slug !== d.slug).sort((a, b) => Number(b.category === d.category) - Number(a.category === d.category)).slice(0, 3);
@@ -107,7 +109,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
             <Reveal variant="sunrise" className="arch relative aspect-[4/5] bg-sand">
               <Photo image={d.gallery[0]} fill sizes="(min-width:1024px) 38vw, 100vw" />
             </Reveal>
-            <p className="t-caption mt-3 text-stone">{photo(d.gallery[0]).caption} · Photo: {photo(d.gallery[0]).credit}</p>
+            <p className="t-caption mt-3 text-stone">{firstShot.caption} · Photo: {firstShot.credit}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <Eyebrow>Main attractions</Eyebrow>

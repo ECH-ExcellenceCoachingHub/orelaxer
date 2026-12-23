@@ -2,6 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { api } from "./api";
 import { ACCESS_COOKIE, ENDED_COOKIE } from "./cookies";
+import type { SitePhoto } from "@/lib/site-photo";
 import type { AdminCategory, AdminDriver, AdminProduct, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
 
 /**
@@ -94,5 +95,12 @@ export async function getOrder(id: string): Promise<Order | null | undefined> {
   if (res.status === 401) return undefined;
   if (res.status === 404 || res.status === 400) return null;
   if (!res.ok) throw new Error(`Account request failed (${res.status}): order`);
+  return res.data;
+}
+
+/** Website photos replaced in the admin, fresh (the public list is cached). */
+export async function getAdminSitePhotos(): Promise<SitePhoto[]> {
+  const res = await api<SitePhoto[]>("/v1/site-photos");
+  if (!res.ok) throw new Error(`Account request failed (${res.status}): website photos`);
   return res.data;
 }

@@ -11,10 +11,11 @@ import { PAYMENT_GATEWAY } from './payments/gateway.js';
 import { ItecPayGateway } from './payments/itecpay.gateway.js';
 import { PaymentsCallbackController } from './payments/payments-callback.controller.js';
 import { PaymentsService } from './payments/payments.service.js';
-import { objectStoreProvider } from './storage/object-store.js';
+import { StorageModule } from './storage/storage.module.js';
 
 /** The Mall: catalogue, basket, orders and payments, plus their admin side. */
 @Module({
+  imports: [StorageModule],
   controllers: [
     CatalogueController,
     BasketController,
@@ -26,7 +27,6 @@ import { objectStoreProvider } from './storage/object-store.js';
   providers: [
     OrdersService,
     PaymentsService,
-    objectStoreProvider,
     {
       provide: PAYMENT_GATEWAY,
       inject: [AppConfig],

@@ -10,6 +10,7 @@ import { HorizonRule, ReflectionBars } from "@/components/ui/Brand";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { CONTENT_UPDATED, JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
+import { sitePhoto } from "@/lib/site-photos";
 
 /**
  * Every part of this page depends on the slug, so there is no shared App Shell
@@ -33,6 +34,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) notFound();
+  const hero = await sitePhoto(a.hero);
   const dests = a.related.destinations.map(getDestination).filter((d) => d !== undefined);
   const exps = a.related.experiences.map(getExperience).filter((e) => e !== undefined);
   const more = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
@@ -54,7 +56,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
             <Photo image={a.hero} fill priority sizes="(min-width:1440px) 1360px, 100vw" quality={85} />
           </div>
           <figcaption className="t-caption mt-3 flex flex-wrap justify-between gap-x-4 text-stone">
-            <span>{photo(a.hero).caption}</span>
+            <span>{hero.caption}</span>
             <PhotoCredit image={a.hero} />
           </figcaption>
         </figure>

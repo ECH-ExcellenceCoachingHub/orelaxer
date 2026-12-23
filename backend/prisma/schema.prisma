@@ -555,3 +555,21 @@ model DriverLocation {
   @@index([runId, recordedAt])
   @@map("driver_locations")
 }
+
+/// A website photo replaced in the admin. The website's own photo (by key)
+/// shows again when the row is deleted.
+model SitePhoto {
+  /// The website's photo name, e.g. "kivu-golden-canoe".
+  key       String   @id
+  imageUrl  String   @map("image_url")
+  width     Int
+  height    Int
+  /// Overrides for the website's own text; null keeps it.
+  alt       String?
+  caption   String?
+  /// Who took it, and the licence if any, e.g. "Jane Doe, CC BY 4.0".
+  credit    String?
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_photos")
+}

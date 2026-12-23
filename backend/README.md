@@ -90,6 +90,18 @@ Admins upload a photo per product (`POST /v1/admin/products/{id}/image`, multipa
 
 Set `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` and `S3_BUCKET_NAME` (the bucket's exact name). Without them uploads answer 503. At startup the API checks the bucket and logs an error if uploads would fail. The website shows uploaded photos only from `NEXT_PUBLIC_PRODUCT_IMAGE_URL` (set it to the same CloudFront address).
 
+## Website photos
+
+Every photo on the website has a name (e.g. `kivu-golden-canoe`). Admins can replace one with their own photo on `/admin/photos`:
+
+| Who | Endpoint |
+| --- | --- |
+| Anyone | `GET /v1/site-photos`: the replaced photos (name, address, width, height, caption, alt text, credit) |
+| Admin | `POST /v1/admin/site-photos/{name}`, multipart: `file` (required the first time), `caption`, `alt`, `credit`. Empty text keeps the website's own |
+| Admin | `DELETE /v1/admin/site-photos/{name}`: puts the website's own photo back |
+
+Files go to S3 under `site-photos/{name}/{random}.{ext}`, checked like product photos; the API reads the width and height from the file. A replaced file is deleted from S3. The website caches the list for a few minutes and the admin refreshes it on every change, so a page never waits on, or fails because of, this call.
+
 ## Settings and repeating baskets
 
 Admins control these settings, and nothing in the code fixes them:

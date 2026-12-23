@@ -1,6 +1,10 @@
 import Image from "next/image";
-import { photo, type ImageKey } from "@/content/images";
+import type { ImageKey, Photo as PhotoData } from "@/content/images";
 import { cn } from "@/lib/cn";
+import { sitePhoto } from "@/lib/site-photos";
+
+/** "Jane Doe · CC BY-SA 4.0", or just the name when there is no licence. */
+export const creditLine = (p: PhotoData) => (p.licence ? `${p.credit} · ${p.licence}` : p.credit);
 
 type PhotoProps = {
   image: ImageKey;
@@ -21,10 +25,10 @@ type PhotoProps = {
 /**
  * Brand photograph. Optimised via next/image (AVIF/WebP, responsive srcset,
  * lazy by default). Credits are always available: either shown as a caption
- * or listed on /credits.
+ * or listed on /credits. A photo replaced in the admin shows instead.
  */
-export function Photo({ image, sizes, className, imgClassName, fill, priority, caption, quality = 75, alt }: PhotoProps) {
-  const p = photo(image);
+export async function Photo({ image, sizes, className, imgClassName, fill, priority, caption, quality = 75, alt }: PhotoProps) {
+  const p = await sitePhoto(image);
   const img = (
     <Image
       src={p.src}
@@ -57,19 +61,18 @@ export function Photo({ image, sizes, className, imgClassName, fill, priority, c
       <div className={cn(fill && "relative h-full w-full")}>{img}</div>
       <figcaption className="t-caption mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-stone">
         <span>{p.caption}</span>
-        <span className="opacity-80">
-          Photo: {p.credit} · {p.licence}
-        </span>
+        <span className="opacity-80">Photo: {creditLine(p)}</span>
       </figcaption>
     </figure>
   );
 }
 
-export function PhotoCredit({ image, className }: { image: ImageKey; className?: string }) {
-  const p = photo(image);
+export async function PhotoCredit({ image, className }: { image: ImageKey; className?: string }) {
+  const p = await sitePhoto(image);
   return (
     <p className={cn("text-caption leading-snug tracking-wide", className)}>
-      {p.caption} · Photo: {p.credit} ({p.licence})
+      {p.caption} · Photo: {p.credit}
+      {p.licence ? ` (${p.licence})` : ""}
     </p>
   );
 }
