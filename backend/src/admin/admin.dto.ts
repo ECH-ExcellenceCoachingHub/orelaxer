@@ -104,6 +104,22 @@ export class CreateProductDto {
 }
 export class UpdateProductDto extends PartialType(CreateProductDto) {}
 
+/** Another size of a product: its own amount, price and stock. The rest is shared. */
+export class CreateSizeDto {
+  @ApiProperty({ example: '5 L' }) @IsString() @Length(1, 40) unit!: string;
+  @ApiPropertyOptional({ type: String, nullable: true })
+  @IsOptional()
+  @IsString()
+  @Length(0, 40)
+  unitRw?: string | null;
+  @ApiProperty({ description: 'Whole RWF.', example: 12500 })
+  @IsInt()
+  @Min(1)
+  @Max(MAX_RWF)
+  priceRwf!: number;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() inStock?: boolean;
+}
+
 export class CreateZoneDto {
   @ApiProperty({ example: 'Kigali: Gasabo' })
   @IsString()
@@ -169,11 +185,31 @@ export class AdminProductDto {
   @ApiProperty() inStock!: boolean;
   @ApiProperty() categoryId!: string;
   @ApiProperty() supplierId!: string;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Set when this is a size of another product.',
+  })
+  parentId!: string | null;
   @ApiProperty() updatedAt!: Date;
 }
 
+export class AdminProductListItemDto extends AdminProductDto {
+  @ApiProperty({ description: 'How many other sizes it has.' })
+  sizeCount!: number;
+}
+
+export class AdminProductDetailDto extends AdminProductDto {
+  @ApiProperty({
+    type: [AdminProductDto],
+    description: 'Its other sizes (empty for a size itself).',
+  })
+  sizes!: AdminProductDto[];
+}
+
 export class AdminProductPageDto {
-  @ApiProperty({ type: [AdminProductDto] }) items!: AdminProductDto[];
+  @ApiProperty({ type: [AdminProductListItemDto] })
+  items!: AdminProductListItemDto[];
   @ApiProperty() total!: number;
   @ApiProperty() page!: number;
   @ApiProperty() pageSize!: number;

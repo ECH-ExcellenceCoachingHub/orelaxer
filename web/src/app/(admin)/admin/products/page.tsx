@@ -5,8 +5,8 @@ import { Suspense } from "react";
 import { ProductPhotoForm } from "@/components/admin/ProductPhotoForm";
 import { Button, DataTable, Price, Skeleton, Tag, UiIcon } from "@/components/orx";
 import { getAdminCategories, getAdminProducts } from "@/lib/mall/account";
-import { adminText, pageNumber, productImage } from "@/lib/mall/text";
-import type { AdminProduct } from "@/lib/mall/types";
+import { adminText, fill, pageNumber, productImage } from "@/lib/mall/text";
+import type { AdminProductListItem } from "@/lib/mall/types";
 
 const t = adminText();
 const p = t.products;
@@ -63,7 +63,7 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
         </button>
       </form>
 
-      <DataTable<AdminProduct>
+      <DataTable<AdminProductListItem>
         caption={p.tableCaption}
         rows={data.items}
         rowKey={(r) => r.id}
@@ -99,7 +99,8 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
                   {r.name}
                 </Link>
                 <span className="text-caption text-fg-muted">
-                  {r.unit} · {categoryName.get(r.categoryId) ?? "—"}
+                  {r.unit}
+                  {r.sizeCount > 0 && ` ${fill(p.otherSizes, { count: r.sizeCount })}`} · {categoryName.get(r.categoryId) ?? "—"}
                 </span>
                 <span className="flex flex-wrap gap-1">
                   {!r.active && <Tag tone="neutral" icon="cross" label={p.hidden} />}

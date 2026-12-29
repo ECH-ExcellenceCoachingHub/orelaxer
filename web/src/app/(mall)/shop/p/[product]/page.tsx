@@ -70,6 +70,34 @@ async function ProductBody({ params }: PageProps<"/shop/p/[product]">) {
             <h1 className="text-headline font-semibold text-fg">{product.name}</h1>
             <p className="text-body text-fg-muted">{product.unit}</p>
           </div>
+          {product.sizes && product.sizes.length > 1 && (
+            <nav aria-label={t.product.size} className="flex flex-col gap-2">
+              <p className="text-body-small font-semibold text-fg">{t.product.size}</p>
+              <ul className="flex flex-wrap gap-2">
+                {product.sizes.map((s) => {
+                  const current = s.id === product.id;
+                  return (
+                    <li key={s.id}>
+                      <Link
+                        href={`/shop/p/${s.slug}`}
+                        replace
+                        scroll={false}
+                        aria-current={current ? "page" : undefined}
+                        className={
+                          current
+                            ? "inline-flex min-h-touch items-center rounded-full border border-action bg-action px-4 text-body-small font-semibold text-fg-inverse"
+                            : "inline-flex min-h-touch items-center rounded-full border border-control-border bg-card px-4 text-body-small font-semibold text-fg hover:bg-info-tint"
+                        }
+                      >
+                        {s.unit}
+                        {!s.inStock && <span className="sr-only"> ({t.product.outOfStock})</span>}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
           <Price amount={product.priceRwf} className="text-price" />
           {product.description && <p className="text-body text-fg">{product.description}</p>}
           {product.inStock ? (

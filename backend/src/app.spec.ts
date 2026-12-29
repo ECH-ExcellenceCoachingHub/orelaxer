@@ -87,6 +87,7 @@ describe('app wiring', () => {
       '/v1/admin/products',
       '/v1/admin/products/{id}',
       '/v1/admin/products/{id}/image',
+      '/v1/admin/products/{id}/sizes',
       '/v1/admin/recurring-baskets',
       '/v1/admin/recurring/run',
       '/v1/admin/settings',

@@ -167,19 +167,24 @@ class _ProductPickerState extends State<ProductPicker> {
                   _page = _load();
                 }),
                 builder: (context, page) {
-                  if (page.items.isEmpty) return OrxEmptyState(icon: Icons.search_off, title: l.weeklyNoProducts);
+                  // Each size is its own row: a weekly basket holds one exact size.
+                  final rows = [
+                    for (final p in page.items)
+                      if (p.hasSizes) ...[for (final s in p.sizes) p.inSize(s)] else p,
+                  ];
+                  if (rows.isEmpty) return OrxEmptyState(icon: Icons.search_off, title: l.weeklyNoProducts);
                   return ListView.separated(
                     padding: const EdgeInsets.symmetric(horizontal: OrxSpace.s4),
-                    itemCount: page.items.length,
+                    itemCount: rows.length,
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, i) {
-                      final p = page.items[i];
+                      final p = rows[i];
                       return ListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(p.name),
                         subtitle: Text(p.inStock ? '${p.unit} · ${formatRwf(p.priceRwf)}' : '${p.unit} · ${l.outOfStock}'),
                         trailing: Semantics(
-                          label: l.addNamed(p.name),
+                          label: l.addNamed(p.hasSizes ? '${p.name} ${p.unit}' : p.name),
                           excludeSemantics: true,
                           child: OrxButton(label: l.add, icon: Icons.add, variant: OrxButtonVariant.secondary, onPressed: () => Navigator.of(context).pop(p)),
                         ),

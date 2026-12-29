@@ -38,6 +38,9 @@ export const mallEn = {
     retry: "Try again",
   },
   product: {
+    size: "Size",
+    chooseSize: "Choose size",
+    chooseSizeOf: "Choose a size of {name}",
     add: "Add",
     addToBasket: "Add to basket",
     addNamed: "Add {name} to basket",

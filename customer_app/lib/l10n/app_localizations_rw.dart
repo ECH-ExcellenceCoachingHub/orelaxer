@@ -1757,4 +1757,18 @@ class LRw extends L {
   @override
   String get searchUnavailable =>
       'Suggestions aren\'t available right now. Press search to try again.';
+
+  @override
+  String get size => 'Size';
+
+  @override
+  String get priceFrom => 'From';
+
+  @override
+  String get chooseSize => 'Choose size';
+
+  @override
+  String chooseSizeOf(String name) {
+    return 'Choose a size of $name';
+  }
 }

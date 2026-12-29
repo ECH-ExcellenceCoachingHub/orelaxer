@@ -576,5 +576,10 @@
   "moreProducts": "You may also like",
   "searchSeeAll": "See all results for “{query}”",
   "@searchSeeAll": {"placeholders": {"query": {"type": "String"}}},
-  "searchUnavailable": "Suggestions aren't available right now. Press search to try again."
+  "searchUnavailable": "Suggestions aren't available right now. Press search to try again.",
+  "size": "Size",
+  "priceFrom": "From",
+  "chooseSize": "Choose size",
+  "chooseSizeOf": "Choose a size of {name}",
+  "@chooseSizeOf": {"placeholders": {"name": {"type": "String"}}}
 }

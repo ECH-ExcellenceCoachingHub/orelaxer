@@ -120,8 +120,14 @@ class _SuggestionTile extends StatelessWidget {
         ),
       ),
       title: Text.rich(highlight(product.name, query, theme.textTheme.bodyLarge, const TextStyle(fontWeight: FontWeight.w700))),
-      subtitle: Text(product.inStock ? product.unit : '${product.unit} · ${L.of(context).outOfStock}'),
-      trailing: Text(formatRwf(product.priceRwf), style: OrxTypography.of(context).price),
+      subtitle: Text(() {
+        final size = product.hasSizes ? product.sizes.map((s) => s.unit).join(' · ') : product.unit;
+        return product.anyInStock ? size : '$size · ${L.of(context).outOfStock}';
+      }()),
+      trailing: Text(
+        product.hasSizes ? '${L.of(context).priceFrom} ${formatRwf(product.lowestPriceRwf)}' : formatRwf(product.priceRwf),
+        style: OrxTypography.of(context).price,
+      ),
     );
   }
 }

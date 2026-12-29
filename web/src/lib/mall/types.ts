@@ -18,7 +18,12 @@ export type Product = {
   imageUrl: string | null;
   inStock: boolean;
   categorySlug: string;
+  /** Every size on sale, this one included, cheapest first. Under two: no choice. Older APIs leave it out. */
+  sizes?: ProductSize[];
 };
+
+/** One size a product comes in; each size is bought as its own product id. */
+export type ProductSize = { id: string; slug: string; unit: string; priceRwf: Rwf; inStock: boolean };
 
 export type ProductPage = { items: Product[]; total: number; page: number; pageSize: number };
 
@@ -269,10 +274,18 @@ export type AdminProduct = {
   inStock: boolean;
   categoryId: string;
   supplierId: string;
+  /** Set when this is a size of another product. */
+  parentId: string | null;
   updatedAt: string;
 };
 
-export type AdminProductPage = { items: AdminProduct[]; total: number; page: number; pageSize: number };
+/** In the product list: how many other sizes it has. */
+export type AdminProductListItem = AdminProduct & { sizeCount: number };
+
+/** One product with its other sizes (empty for a size itself). */
+export type AdminProductDetail = AdminProduct & { sizes: AdminProduct[] };
+
+export type AdminProductPage = { items: AdminProductListItem[]; total: number; page: number; pageSize: number };
 
 export type AdminCategory = { id: string; slug: string; name: string; nameRw: string | null; sortOrder: number; active: boolean };
 

@@ -29,6 +29,15 @@ export function toCategoryDto(
   };
 }
 
+/** One size a product comes in, e.g. 3 L. Each size is bought as its own product id. */
+export class ProductSizeDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ example: 'cooking-oil-3l' }) slug!: string;
+  @ApiProperty({ example: '3 L' }) unit!: string;
+  @ApiProperty({ description: 'Whole RWF.', example: 8000 }) priceRwf!: number;
+  @ApiProperty() inStock!: boolean;
+}
+
 export class ProductDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ example: 'avocado-hass' }) slug!: string;
@@ -39,12 +48,32 @@ export class ProductDto {
   @ApiProperty({ type: String, nullable: true }) imageUrl!: string | null;
   @ApiProperty() inStock!: boolean;
   @ApiProperty({ example: 'fruit-veg' }) categorySlug!: string;
+  @ApiProperty({
+    type: [ProductSizeDto],
+    description:
+      'Every size on sale, this one included, cheapest first. Fewer than two: no choice to make.',
+  })
+  sizes!: ProductSizeDto[];
 }
 
+/**
+ * [family] is the main product and its sizes, as loaded; inactive ones are left out.
+ */
 export function toProductDto(
   p: Product & { category: Category },
   language: Language = 'en',
+  family: Product[] = [p],
 ): ProductDto {
+  const sizes = family
+    .filter((s) => s.active)
+    .sort((a, b) => a.priceRwf - b.priceRwf)
+    .map((s) => ({
+      id: s.id,
+      slug: s.slug,
+      unit: pick(language, s.unit, s.unitRw),
+      priceRwf: s.priceRwf,
+      inStock: s.inStock,
+    }));
   return {
     id: p.id,
     slug: p.slug,
@@ -55,6 +84,7 @@ export function toProductDto(
     imageUrl: p.imageUrl,
     inStock: p.inStock,
     categorySlug: p.category.slug,
+    sizes,
   };
 }
 

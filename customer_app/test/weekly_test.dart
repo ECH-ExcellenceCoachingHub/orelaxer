@@ -171,7 +171,8 @@ void main() {
     expect(find.text('Add at least one item.'), findsOneWidget);
 
     await tapText(tester, 'Add items');
-    await tester.tap(find.descendant(of: find.widgetWithText(ListTile, 'Cooking oil'), matching: find.text('Add')));
+    // Each size of Cooking oil is its own row; take the 3 L.
+    await tester.tap(find.descendant(of: find.ancestor(of: find.text('3 L · RWF 8,000'), matching: find.byType(ListTile)), matching: find.text('Add')));
     await tester.pumpAndSettle();
     await tapText(tester, 'Save changes');
     expect(find.text('Changes saved.'), findsOneWidget);

@@ -41,6 +41,7 @@ const PRODUCT = {
   descriptionRw: true,
   unit: true,
   unitRw: true,
+  parentId: true,
   priceRwf: true,
   imageUrl: true,
   active: true,
@@ -107,11 +108,19 @@ export class ProductImagesController implements OnApplicationBootstrap {
 
     const key = `products/${id}/${randomUUID()}.${type.ext}`;
     await store.put(key, file.buffer, type.contentType);
-    const updated = await this.prisma.product.update({
-      where: { id },
-      data: { imageUrl: store.publicUrl(key) },
-      select: PRODUCT,
-    });
+    // Sizes show the main product's photo.
+    const imageUrl = store.publicUrl(key);
+    const [updated] = await this.prisma.$transaction([
+      this.prisma.product.update({
+        where: { id },
+        data: { imageUrl },
+        select: PRODUCT,
+      }),
+      this.prisma.product.updateMany({
+        where: { parentId: id },
+        data: { imageUrl },
+      }),
+    ]);
     await this.removeOld(store, product.imageUrl);
     return updated;
   }
@@ -126,11 +135,17 @@ export class ProductImagesController implements OnApplicationBootstrap {
       select: { imageUrl: true },
     });
     if (!product) throw new NotFoundException('Product not found.');
-    const updated = await this.prisma.product.update({
-      where: { id },
-      data: { imageUrl: null },
-      select: PRODUCT,
-    });
+    const [updated] = await this.prisma.$transaction([
+      this.prisma.product.update({
+        where: { id },
+        data: { imageUrl: null },
+        select: PRODUCT,
+      }),
+      this.prisma.product.updateMany({
+        where: { parentId: id },
+        data: { imageUrl: null },
+      }),
+    ]);
     if (this.store) await this.removeOld(this.store, product.imageUrl);
     return updated;
   }

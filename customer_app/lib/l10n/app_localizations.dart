@@ -3168,6 +3168,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Suggestions aren\'t available right now. Press search to try again.'**
   String get searchUnavailable;
+
+  /// No description provided for @size.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get size;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get priceFrom;
+
+  /// No description provided for @chooseSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose size'**
+  String get chooseSize;
+
+  /// No description provided for @chooseSizeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a size of {name}'**
+  String chooseSizeOf(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

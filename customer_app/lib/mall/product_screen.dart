@@ -63,6 +63,29 @@ class _DetailsState extends State<_Details> {
   final _scroll = ScrollController();
   bool _overPhoto = true;
 
+  /// The size the customer picked; null until they pick one.
+  String? _sizeId;
+
+  /// The product in the chosen size. Before a choice: the size that was opened,
+  /// or the first one in stock when that one has run out.
+  Product get _shown {
+    final base = widget.product;
+    if (!base.hasSizes) return base;
+    ProductSize? pick;
+    for (final s in base.sizes) {
+      if (s.id == _sizeId) pick = s;
+    }
+    if (pick == null && !base.inStock) {
+      for (final s in base.sizes) {
+        if (s.inStock) {
+          pick = s;
+          break;
+        }
+      }
+    }
+    return pick == null ? base : base.inSize(pick);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -90,7 +113,7 @@ class _DetailsState extends State<_Details> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final theme = Theme.of(context);
-    final p = widget.product;
+    final p = _shown;
     final image = productImage(p.imageUrl);
     final size = MediaQuery.sizeOf(context);
     final photoHeight = (size.width * 0.9).clamp(240.0, size.height * 0.5);
@@ -166,7 +189,25 @@ class _DetailsState extends State<_Details> {
                 const SizedBox(height: OrxSpace.s2),
                 Text(p.name, style: theme.textTheme.titleLarge),
                 const SizedBox(height: OrxSpace.s1),
-                Text(p.unit, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                if (p.hasSizes) ...[
+                  const SizedBox(height: OrxSpace.s3),
+                  Text(l.size, style: theme.textTheme.titleSmall),
+                  const SizedBox(height: OrxSpace.s2),
+                  Wrap(
+                    spacing: OrxSpace.s2,
+                    runSpacing: OrxSpace.s2,
+                    children: [
+                      for (final s in p.sizes)
+                        ChoiceChip(
+                          label: Text(s.unit),
+                          tooltip: s.inStock ? null : l.outOfStock,
+                          selected: s.id == p.id,
+                          onSelected: (_) => setState(() => _sizeId = s.id),
+                        ),
+                    ],
+                  ),
+                ] else
+                  Text(p.unit, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                 const SizedBox(height: OrxSpace.s3),
                 OrxPrice(amount: p.priceRwf),
                 if (!p.inStock) ...[const SizedBox(height: OrxSpace.s4), OrxBanner(tone: OrxBannerTone.warning, message: l.outOfStockHint)],
@@ -192,7 +233,7 @@ class _DetailsState extends State<_Details> {
               builder: (context, snap) {
                 final others = [
                   for (final o in snap.data?.$1.items ?? const <Product>[])
-                    if (o.id != p.id) o,
+                    if (o.id != p.id && !p.sizes.any((s) => s.id == o.id)) o,
                 ];
                 if (others.isEmpty) return const SizedBox.shrink();
                 final category = _categoryName(snap.data?.$2, p.categorySlug);

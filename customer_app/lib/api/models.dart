@@ -25,12 +25,37 @@ class Product {
     required this.categorySlug,
     this.description,
     this.imageUrl,
+    this.sizes = const [],
   });
 
   final String id, slug, name, unit, categorySlug;
   final String? description, imageUrl;
   final int priceRwf;
   final bool inStock;
+
+  /// Every size on sale, this one included, cheapest first. Under two: no choice to make.
+  final List<ProductSize> sizes;
+
+  bool get hasSizes => sizes.length > 1;
+
+  /// In stock in at least one size.
+  bool get anyInStock => hasSizes ? sizes.any((s) => s.inStock) : inStock;
+
+  int get lowestPriceRwf => hasSizes ? sizes.map((s) => s.priceRwf).reduce((a, b) => a < b ? a : b) : priceRwf;
+
+  /// The same product in another of its sizes: that size's id, amount, price and stock.
+  Product inSize(ProductSize s) => Product(
+    id: s.id,
+    slug: s.slug,
+    name: name,
+    unit: s.unit,
+    priceRwf: s.priceRwf,
+    inStock: s.inStock,
+    categorySlug: categorySlug,
+    description: description,
+    imageUrl: imageUrl,
+    sizes: sizes,
+  );
 
   factory Product.fromJson(Json j) => Product(
         id: j['id'] as String,
@@ -42,7 +67,19 @@ class Product {
         categorySlug: j['categorySlug'] as String,
         description: j['description'] as String?,
         imageUrl: j['imageUrl'] as String?,
+        sizes: [for (final s in j['sizes'] as List? ?? const []) ProductSize.fromJson(s as Json)],
       );
+}
+
+/// One size a product comes in, e.g. 3 L. Each size is bought as its own product id.
+class ProductSize {
+  const ProductSize({required this.id, required this.slug, required this.unit, required this.priceRwf, required this.inStock});
+  final String id, slug, unit;
+  final int priceRwf;
+  final bool inStock;
+
+  factory ProductSize.fromJson(Json j) =>
+      ProductSize(id: j['id'] as String, slug: j['slug'] as String, unit: j['unit'] as String, priceRwf: j['priceRwf'] as int, inStock: j['inStock'] as bool);
 }
 
 class ProductPage {

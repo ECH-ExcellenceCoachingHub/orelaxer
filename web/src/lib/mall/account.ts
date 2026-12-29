@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { api } from "./api";
 import { ACCESS_COOKIE, ENDED_COOKIE } from "./cookies";
 import type { SitePhoto } from "@/lib/site-photo";
-import type { AdminCategory, AdminDriver, AdminProduct, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
+import type { AdminCategory, AdminDriver, AdminProductDetail, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
 
 /**
  * Per-customer reads. Never cached: they depend on the session cookie, so
@@ -66,10 +66,10 @@ export function getAdminRecurring(status?: string, page = 1) {
 export const getAdminCategories = () => read<AdminCategory[]>("/v1/admin/categories");
 export const getAdminSuppliers = () => read<AdminSupplier[]>("/v1/admin/suppliers");
 /** undefined when signed out; null when there is no such product. */
-export async function getAdminProduct(id: string): Promise<AdminProduct | null | undefined> {
+export async function getAdminProduct(id: string): Promise<AdminProductDetail | null | undefined> {
   const token = await accessToken();
   if (!token) return undefined;
-  const res = await api<AdminProduct>(`/v1/admin/products/${encodeURIComponent(id)}`, { token });
+  const res = await api<AdminProductDetail>(`/v1/admin/products/${encodeURIComponent(id)}`, { token });
   if (res.status === 401) return undefined;
   if (res.status === 404 || res.status === 400) return null;
   if (!res.ok) throw new Error(`Account request failed (${res.status}): product`);

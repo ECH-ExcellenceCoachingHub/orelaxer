@@ -15,12 +15,13 @@ import { Roles } from '../auth/decorators.js';
 import { pageArgs } from '../common/pagination.js';
 import { normalizeRwandaPhone } from '../common/phone.js';
 import { rethrowAsHttp } from '../common/prisma-errors.js';
-import type { Prisma } from '../generated/prisma/client.js';
+import type { Prisma, Product } from '../generated/prisma/client.js';
 import { ORDER_INCLUDE, OrderDto, toOrderDto } from '../orders/orders.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
   AdminCategoryDto,
   AdminOrderQueryDto,
+  AdminProductDetailDto,
   AdminProductDto,
   AdminProductPageDto,
   AdminProductQueryDto,
@@ -28,6 +29,7 @@ import {
   AdminZoneDto,
   CreateCategoryDto,
   CreateProductDto,
+  CreateSizeDto,
   CreateSupplierDto,
   CreateZoneDto,
   UpdateCategoryDto,
@@ -68,8 +70,19 @@ const PRODUCT = {
   inStock: true,
   categoryId: true,
   supplierId: true,
+  parentId: true,
   updatedAt: true,
 } as const;
+
+/** What every size shares with its main product; the rest (amount, price, stock) is per size. */
+const SHARED = [
+  'name',
+  'nameRw',
+  'description',
+  'descriptionRw',
+  'categoryId',
+  'supplierId',
+] as const;
 
 /**
  * Catalogue, delivery settings and orders for the admin dashboard.
@@ -161,37 +174,89 @@ export class AdminController {
   async products(
     @Query() q: AdminProductQueryDto,
   ): Promise<AdminProductPageDto> {
-    const where: Prisma.ProductWhereInput = q.q
-      ? {
-          OR: [
-            { name: { contains: q.q, mode: 'insensitive' } },
-            { nameRw: { contains: q.q, mode: 'insensitive' } },
-          ],
-        }
-      : {};
-    const [items, total] = await this.prisma.$transaction([
+    // Main products only; their sizes are listed on each product's page.
+    const where: Prisma.ProductWhereInput = {
+      parentId: null,
+      ...(q.q
+        ? {
+            OR: [
+              { name: { contains: q.q, mode: 'insensitive' } },
+              { nameRw: { contains: q.q, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
+    };
+    const [rows, total] = await this.prisma.$transaction([
       this.prisma.product.findMany({
         where,
-        select: PRODUCT,
+        select: { ...PRODUCT, _count: { select: { sizes: true } } },
         orderBy: { name: 'asc' },
         ...pageArgs(q),
       }),
       this.prisma.product.count({ where }),
     ]);
+    const items = rows.map(({ _count, ...p }) => ({
+      ...p,
+      sizeCount: _count.sizes,
+    }));
     return { items, total, page: q.page, pageSize: q.pageSize };
   }
 
   @Get('products/:id')
-  @ApiOkResponse({ type: AdminProductDto })
+  @ApiOkResponse({ type: AdminProductDetailDto })
   async product(
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<AdminProductDto> {
+  ): Promise<AdminProductDetailDto> {
     const found = await this.prisma.product.findUnique({
       where: { id },
-      select: PRODUCT,
+      select: {
+        ...PRODUCT,
+        sizes: { select: PRODUCT, orderBy: { priceRwf: 'asc' } },
+      },
     });
     if (!found) throw new NotFoundException('That product does not exist.');
     return found;
+  }
+
+  /** Adds another size (e.g. 5 L) to a main product, sharing its name, copy, category and photo. */
+  @Post('products/:id/sizes')
+  @ApiOkResponse({ type: AdminProductDto })
+  async addSize(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: CreateSizeDto,
+  ): Promise<AdminProductDto> {
+    const main = await this.prisma.product.findUnique({ where: { id } });
+    if (!main) throw new NotFoundException('That product does not exist.');
+    if (main.parentId) {
+      throw new BadRequestException(
+        'Add sizes to the main product, not to one of its sizes.',
+      );
+    }
+    const base = `${main.slug}-${sizeSlug(dto.unit)}`.slice(0, 76);
+    for (let n = 1; n <= 20; n++) {
+      const slug = n === 1 ? base : `${base}-${n}`;
+      const taken = await this.prisma.product.findUnique({
+        where: { slug },
+        select: { id: true },
+      });
+      if (taken) continue;
+      return this.prisma.product.create({
+        data: {
+          slug,
+          unit: dto.unit,
+          unitRw: dto.unitRw ?? null,
+          priceRwf: dto.priceRwf,
+          inStock: dto.inStock ?? true,
+          parentId: main.id,
+          imageUrl: main.imageUrl,
+          ...pickShared(main),
+        },
+        select: PRODUCT,
+      });
+    }
+    throw new BadRequestException(
+      'Could not make a web address for that size.',
+    );
   }
 
   @Post('products')
@@ -209,12 +274,41 @@ export class AdminController {
 
   @Patch('products/:id')
   @ApiOkResponse({ type: AdminProductDto })
-  updateProduct(
+  async updateProduct(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateProductDto,
   ): Promise<AdminProductDto> {
+    const current = await this.prisma.product.findUnique({
+      where: { id },
+      select: { parentId: true },
+    });
+    if (!current) throw new NotFoundException('That product does not exist.');
+    // A size takes its shared details from the main product.
+    const data: UpdateProductDto = { ...dto };
+    if (current.parentId) for (const key of SHARED) delete data[key];
     return this.update('product', () =>
-      this.prisma.product.update({ where: { id }, data: dto, select: PRODUCT }),
+      this.prisma.$transaction(async (tx) => {
+        const updated = await tx.product.update({
+          where: { id },
+          data,
+          select: PRODUCT,
+        });
+        if (!current.parentId) {
+          const shared = Object.fromEntries(
+            SHARED.filter((k) => data[k] !== undefined).map((k) => [
+              k,
+              data[k],
+            ]),
+          );
+          if (Object.keys(shared).length) {
+            await tx.product.updateMany({
+              where: { parentId: id },
+              data: shared,
+            });
+          }
+        }
+        return updated;
+      }),
     );
   }
 
@@ -299,4 +393,27 @@ function withSortedDays<T extends { deliveryDays?: number[] }>(dto: T): T {
   return dto.deliveryDays
     ? { ...dto, deliveryDays: [...dto.deliveryDays].sort((a, b) => a - b) }
     : dto;
+}
+
+/** "5 L" -> "5l", "500 g" -> "500g", for a size's web address. */
+export function sizeSlug(unit: string): string {
+  return (
+    unit
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .replace(/(\d)-(?=[a-z])/g, '$1') || 'size'
+  );
+}
+
+function pickShared(p: Product): Pick<Product, (typeof SHARED)[number]> {
+  return {
+    name: p.name,
+    nameRw: p.nameRw,
+    description: p.description,
+    descriptionRw: p.descriptionRw,
+    categoryId: p.categoryId,
+    supplierId: p.supplierId,
+  };
 }

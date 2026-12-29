@@ -22,6 +22,9 @@ class FakeBackend {
     _p('p2', 'cooking-oil', 'Cooking oil', '3 L', 8000, 'pantry'),
     _p('p3', 'eggs', 'Eggs', 'tray of 30', 4500, 'dairy-eggs'),
     _p('p4', 'fresh-milk', 'Fresh milk', '1 L', 800, 'dairy-eggs', inStock: false),
+    // Other sizes of Cooking oil (p2).
+    _p('p5', 'cooking-oil-1l', 'Cooking oil', '1 L', 3000, 'pantry', parentId: 'p2', inStock: false),
+    _p('p6', 'cooking-oil-5l', 'Cooking oil', '5 L', 12500, 'pantry', parentId: 'p2'),
   ];
   final zones = [
     {'id': 'z1', 'name': 'Kigali: Gasabo', 'feeRwf': 1500, 'deliveryDays': [2, 5]},
@@ -47,8 +50,9 @@ class FakeBackend {
   final _access = <String>{};
   int _n = 0;
 
-  static Map<String, Object?> _p(String id, String slug, String name, String unit, int price, String cat, {bool inStock = true, String? nameRw}) => {
+  static Map<String, Object?> _p(String id, String slug, String name, String unit, int price, String cat, {bool inStock = true, String? nameRw, String? parentId}) => {
     'id': id,
+    'parentId': ?parentId,
     'slug': slug,
     'name': name,
     'nameRw': ?nameRw,
@@ -64,8 +68,21 @@ class FakeBackend {
   String? lastLanguage;
 
   /// A product as the API sends it: the Kinyarwanda name when asked for and set.
-  static Map<String, Object?> _shown(Map<String, Object?> p, String? language) =>
-      {...p, 'name': language == 'rw' && p['nameRw'] != null ? p['nameRw'] : p['name']}..remove('nameRw');
+  /// With every size of its family, cheapest first, like the API.
+  Map<String, Object?> _shown(Map<String, Object?> p, String? language) {
+    final main = p['parentId'] ?? p['id'];
+    final family = products.where((o) => o['id'] == main || o['parentId'] == main).toList()
+      ..sort((a, b) => (a['priceRwf'] as int).compareTo(b['priceRwf'] as int));
+    return {
+      ...p,
+      'name': language == 'rw' && p['nameRw'] != null ? p['nameRw'] : p['name'],
+      'sizes': [
+        for (final s in family) {'id': s['id'], 'slug': s['slug'], 'unit': s['unit'], 'priceRwf': s['priceRwf'], 'inStock': s['inStock']},
+      ],
+    }
+      ..remove('nameRw')
+      ..remove('parentId');
+  }
 
   /// Forget every access token, as if they had all expired.
   void expireAccessTokens() => _access.clear();
@@ -94,7 +111,8 @@ class FakeBackend {
     if (r.method == 'GET' && path == '/v1/settings') return json(settings);
     if (r.method == 'GET' && path == '/v1/products') {
       final q = r.url.queryParameters;
-      var items = products.where((p) => q['category'] == null || p['categorySlug'] == q['category']);
+      // One entry per product: sizes come inside their main product.
+      var items = products.where((p) => p['parentId'] == null && (q['category'] == null || p['categorySlug'] == q['category']));
       // Like the API: search matches the English and the Kinyarwanda name.
       if (q['q'] != null) {
         final term = q['q']!.toLowerCase();

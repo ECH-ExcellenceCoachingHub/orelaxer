@@ -250,16 +250,28 @@ class _ProductTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final p = product;
+    void open() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProductScreen(slug: p.slug, initial: p)));
+    // Several sizes: the card lists them and the choice is made on the product page.
     return OrxProductCard(
       name: p.name,
-      size: p.unit,
-      price: p.priceRwf,
-      available: p.inStock,
+      size: p.hasSizes ? p.sizes.map((s) => s.unit).join(' · ') : p.unit,
+      price: p.lowestPriceRwf,
+      estimate: p.hasSizes,
+      estimateLabel: l.priceFrom,
+      available: p.anyInStock,
       image: productImage(p.imageUrl),
       outOfStockLabel: l.outOfStock,
       weeklyLabel: l.weekly,
-      action: p.inStock ? AddToBasket(product: p) : null,
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProductScreen(slug: p.slug, initial: p))),
+      action: !p.anyInStock
+          ? null
+          : p.hasSizes
+          ? Semantics(
+              label: l.chooseSizeOf(p.name),
+              excludeSemantics: true,
+              child: OrxButton(label: l.chooseSize, variant: OrxButtonVariant.secondary, onPressed: open),
+            )
+          : AddToBasket(product: p),
+      onTap: open,
     );
   }
 }

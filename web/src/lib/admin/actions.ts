@@ -233,6 +233,31 @@ export async function saveProduct(id: string | null, _prev: FormState, form: For
   return { ok: true, message: p.detailsSaved };
 }
 
+/* ── Sizes ──────────────────────────────────────────────────────────────── */
+
+/** Adds another size (e.g. 5 L) to product `mainId` when `id` is null, otherwise edits size `id`. */
+export async function saveSize(mainId: string, id: string | null, _prev: FormState, form: FormData): Promise<FormState> {
+  const p = t.products;
+  const unit = text(form, "unit");
+  const priceRwf = whole(form, "priceRwf");
+  if (!unit) return { error: p.needUnit };
+  if (priceRwf === null || priceRwf < 1) return { error: p.needPrice };
+  const body = {
+    unit,
+    unitRw: orNull(text(form, "unitRw")),
+    priceRwf,
+    inStock: form.get("inStock") === "on",
+    ...(id ? { active: form.get("active") === "on" } : {}),
+  };
+  const res = id
+    ? await call<AdminProduct>(`/v1/admin/products/${encodeURIComponent(id)}`, "PATCH", body)
+    : await call<AdminProduct>(`/v1/admin/products/${encodeURIComponent(mainId)}/sizes`, "POST", body);
+  if (!res.ok) return { error: res.status === 403 ? t.forbidden : res.message };
+  updateTag("catalogue");
+  refresh();
+  return { ok: true, message: id ? p.sizeSaved : p.sizeAdded };
+}
+
 /* ── Categories ─────────────────────────────────────────────────────────── */
 
 /** Adds a category when `id` is null, otherwise edits it. */

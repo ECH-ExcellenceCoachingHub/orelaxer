@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProductCard, ProductCardSkeleton, Skeleton } from "@/components/orx";
+import { Button, ProductCard, ProductCardSkeleton, Skeleton } from "@/components/orx";
 import type { Basket, Product } from "@/lib/mall/types";
 import { fill, mallText, productImage } from "@/lib/mall/text";
 import { cn } from "@/lib/cn";
@@ -21,27 +21,37 @@ export function ProductGrid({
   const inBasket = new Map(basket?.lines.map((l) => [l.productId, l.quantity]) ?? []);
   return (
     <ul className={GRID}>
-      {products.map((p) => (
-        <li key={p.id} className="flex">
-          <ProductCard
-            className="flex-1"
-            labels={{ outOfStock: t.product.outOfStock, weekly: t.product.weekly }}
-            product={{
-              href: `/shop/p/${p.slug}`,
-              name: p.name,
-              size: p.unit,
-              image: productImage(p.imageUrl, p.name),
-              price: p.priceRwf,
-              available: p.inStock,
-            }}
-            action={
-              p.inStock ? (
-                <AddToBasket productId={p.id} name={p.name} quantity={inBasket.get(p.id) ?? 0} signedIn={basket !== null} returnTo={returnTo} />
-              ) : undefined
-            }
-          />
-        </li>
-      ))}
+      {products.map((p) => {
+        // Several sizes: the card lists them and the choice is made on the product page.
+        const sizes = p.sizes ?? [];
+        const choose = sizes.length > 1;
+        const available = choose ? sizes.some((s) => s.inStock) : p.inStock;
+        return (
+          <li key={p.id} className="flex">
+            <ProductCard
+              className="flex-1"
+              labels={{ outOfStock: t.product.outOfStock, weekly: t.product.weekly }}
+              product={{
+                href: `/shop/p/${p.slug}`,
+                name: p.name,
+                size: choose ? sizes.map((s) => s.unit).join(" · ") : p.unit,
+                image: productImage(p.imageUrl, p.name),
+                price: choose ? Math.min(...sizes.map((s) => s.priceRwf)) : p.priceRwf,
+                available,
+              }}
+              action={
+                !available ? undefined : choose ? (
+                  <Button href={`/shop/p/${p.slug}`} variant="secondary" aria-label={fill(t.product.chooseSizeOf, { name: p.name })}>
+                    {t.product.chooseSize}
+                  </Button>
+                ) : (
+                  <AddToBasket productId={p.id} name={p.name} quantity={inBasket.get(p.id) ?? 0} signedIn={basket !== null} returnTo={returnTo} />
+                )
+              }
+            />
+          </li>
+        );
+      })}
     </ul>
   );
 }

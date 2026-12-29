@@ -6,7 +6,7 @@ import 'helpers.dart';
 
 void main() {
   testWidgets('app starts on the Mall with the ORELAXER theme', (tester) async {
-    await startApp(tester);
+    await startApp(tester, tall: true);
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.theme!.colorScheme.primary, OrxColors.kivuBlue);
     expect(find.text('Groceries delivered in Kigali'), findsOneWidget);
@@ -87,6 +87,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('3 L'), findsWidgets);
     expect(find.byIcon(Icons.local_shipping_outlined), findsOneWidget);
+  });
+
+  testWidgets('a product with sizes: the card offers a choice, the page switches size and adds that size', (tester) async {
+    final backend = await startApp(tester, tall: true, signedIn: true);
+    // One card for Cooking oil, listing its sizes from the cheapest price.
+    expect(find.text('1 L · 3 L · 5 L'), findsOneWidget);
+    expect(find.text('Choose size'), findsOneWidget);
+
+    await tester.tap(find.text('Choose size'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ChoiceChip, '1 L'), findsOneWidget);
+    expect(find.text('RWF 8,000'), findsWidgets);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, '5 L'));
+    await tester.pumpAndSettle();
+    expect(find.text('RWF 12,500'), findsWidgets);
+    expect(find.text('RWF 8,000'), findsNothing);
+
+    await tester.tap(find.text('Add to basket'));
+    await tester.pumpAndSettle();
+    expect(backend.basket, {'p6': 1});
+    expect(find.byType(OrxQuantityStepper), findsOneWidget);
   });
 
   testWidgets('basket → checkout → decline → pay → paid', (tester) async {

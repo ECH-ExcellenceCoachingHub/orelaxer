@@ -52,8 +52,10 @@ export class CatalogueController {
     @Lang() language: Language,
   ): Promise<ProductPageDto> {
     const term = q.q?.trim();
+    // One card per product: sizes are offered on the main product.
     const where: Prisma.ProductWhereInput = {
       active: true,
+      parentId: null,
       category: { active: true, ...(q.category ? { slug: q.category } : {}) },
       ...(term
         ? {
@@ -67,13 +69,13 @@ export class CatalogueController {
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.product.findMany({
         where,
-        include: { category: true },
+        include: { category: true, sizes: true },
         orderBy: [{ inStock: 'desc' }, { name: 'asc' }],
         ...pageArgs(q),
       }),
       this.prisma.product.count({ where }),
     ]);
-    const items = rows.map((p) => toProductDto(p, language));
+    const items = rows.map((p) => toProductDto(p, language, [p, ...p.sizes]));
     return {
       items: term ? startsWithFirst(items, term) : items,
       total,
@@ -89,12 +91,23 @@ export class CatalogueController {
     @Param('slug') slug: string,
     @Lang() language: Language,
   ): Promise<ProductDto> {
+    // A size is shown only while its main product is.
     const p = await this.prisma.product.findFirst({
-      where: { slug, active: true, category: { active: true } },
-      include: { category: true },
+      where: {
+        slug,
+        active: true,
+        category: { active: true },
+        OR: [{ parentId: null }, { parent: { active: true } }],
+      },
+      include: {
+        category: true,
+        sizes: true,
+        parent: { include: { sizes: true } },
+      },
     });
     if (!p) throw new NotFoundException('Product not found.');
-    return toProductDto(p, language);
+    const family = p.parent ? [p.parent, ...p.parent.sizes] : [p, ...p.sizes];
+    return toProductDto(p, language, family);
   }
 
   @Get('delivery-zones')

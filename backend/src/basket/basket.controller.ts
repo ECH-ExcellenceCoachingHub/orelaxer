@@ -96,7 +96,12 @@ export class BasketController {
     }
 
     const product = await this.prisma.product.findFirst({
-      where: { id: productId, active: true, category: { active: true } },
+      where: {
+        id: productId,
+        active: true,
+        category: { active: true },
+        OR: [{ parentId: null }, { parent: { active: true } }],
+      },
       select: { inStock: true, name: true },
     });
     if (!product) throw new NotFoundException('Product not found.');
