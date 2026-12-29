@@ -258,8 +258,11 @@ export type AdminProduct = {
   id: string;
   slug: string;
   name: string;
+  nameRw: string | null;
   description: string | null;
+  descriptionRw: string | null;
   unit: string;
+  unitRw: string | null;
   priceRwf: Rwf;
   imageUrl: string | null;
   active: boolean;
@@ -271,6 +274,6 @@ export type AdminProduct = {
 
 export type AdminProductPage = { items: AdminProduct[]; total: number; page: number; pageSize: number };
 
-export type AdminCategory = { id: string; slug: string; name: string; sortOrder: number; active: boolean };
+export type AdminCategory = { id: string; slug: string; name: string; nameRw: string | null; sortOrder: number; active: boolean };
 
 export type AdminSupplier = { id: string; name: string; phone: string | null; active: boolean };

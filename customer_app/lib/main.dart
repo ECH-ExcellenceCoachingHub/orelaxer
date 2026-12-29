@@ -62,6 +62,13 @@ class OrelaxerCustomerApp extends StatelessWidget {
           locale: locale,
           builder: (context, child) {
             AppDates.use(L.of(context));
+            // Product and category names come from the API in the chosen language.
+            // On a change the basket reloads; HomeShell rebuilds the shop lists.
+            final code = Localizations.localeOf(context).languageCode;
+            if (api.language != code) {
+              api.language = code;
+              WidgetsBinding.instance.addPostFrameCallback((_) => basket.load());
+            }
             return child!;
           },
           home: const HomeShell(),

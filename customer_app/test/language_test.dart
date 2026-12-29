@@ -58,4 +58,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.code, 'rw');
   });
+
+  testWidgets('in Kinyarwanda the API is asked for Kinyarwanda names, and search finds them', (tester) async {
+    final backend = await startApp(tester, tall: true);
+    expect(backend.lastLanguage, 'en');
+    await tester.tap(find.byTooltip('Language').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ikinyarwanda'));
+    await tester.pumpAndSettle();
+
+    expect(backend.lastLanguage, 'rw');
+    expect(find.text('Umuceri'), findsWidgets);
+
+    await tester.tap(find.byType(SearchBar).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'umu');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, 'Umuceri'), findsOneWidget);
+  });
 }

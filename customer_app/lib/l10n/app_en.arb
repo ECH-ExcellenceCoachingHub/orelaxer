@@ -563,5 +563,18 @@
   "servicesIntro": "Everything you need for Rwanda, arranged by one local team: where to go, what to do, where to stay and how to get there.",
   "seeAll": "See all",
 
-  "stillConnecting": "Still connecting. When the shop has been quiet it can take up to a minute to wake up."
+  "stillConnecting": "Still connecting. When the shop has been quiet it can take up to a minute to wake up.",
+
+  "inStock": "In stock",
+  "aboutProduct": "About this product",
+  "deliveredInKigali": "Delivered in Kigali",
+  "deliveredInKigaliHint": "Choose your zone and delivery day at checkout. The fee is shown before you pay.",
+  "payMobileMoney": "Pay with mobile money",
+  "payMobileMoneyHint": "MTN MoMo or Airtel Money. No card needed.",
+  "moreFrom": "More from {category}",
+  "@moreFrom": {"placeholders": {"category": {"type": "String"}}},
+  "moreProducts": "You may also like",
+  "searchSeeAll": "See all results for “{query}”",
+  "@searchSeeAll": {"placeholders": {"query": {"type": "String"}}},
+  "searchUnavailable": "Suggestions aren't available right now. Press search to try again."
 }

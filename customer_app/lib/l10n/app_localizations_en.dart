@@ -1700,4 +1700,40 @@ class LEn extends L {
   @override
   String get stillConnecting =>
       'Still connecting. When the shop has been quiet it can take up to a minute to wake up.';
+
+  @override
+  String get inStock => 'In stock';
+
+  @override
+  String get aboutProduct => 'About this product';
+
+  @override
+  String get deliveredInKigali => 'Delivered in Kigali';
+
+  @override
+  String get deliveredInKigaliHint =>
+      'Choose your zone and delivery day at checkout. The fee is shown before you pay.';
+
+  @override
+  String get payMobileMoney => 'Pay with mobile money';
+
+  @override
+  String get payMobileMoneyHint => 'MTN MoMo or Airtel Money. No card needed.';
+
+  @override
+  String moreFrom(String category) {
+    return 'More from $category';
+  }
+
+  @override
+  String get moreProducts => 'You may also like';
+
+  @override
+  String searchSeeAll(String query) {
+    return 'See all results for “$query”';
+  }
+
+  @override
+  String get searchUnavailable =>
+      'Suggestions aren\'t available right now. Press search to try again.';
 }

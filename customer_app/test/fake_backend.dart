@@ -18,7 +18,7 @@ class FakeBackend {
     {'id': 'c2', 'slug': 'dairy-eggs', 'name': 'Dairy & eggs', 'sortOrder': 2},
   ];
   final products = <Map<String, Object?>>[
-    _p('p1', 'rice-5kg', 'Rice', '5 kg', 7500, 'pantry'),
+    _p('p1', 'rice-5kg', 'Rice', '5 kg', 7500, 'pantry', nameRw: 'Umuceri'),
     _p('p2', 'cooking-oil', 'Cooking oil', '3 L', 8000, 'pantry'),
     _p('p3', 'eggs', 'Eggs', 'tray of 30', 4500, 'dairy-eggs'),
     _p('p4', 'fresh-milk', 'Fresh milk', '1 L', 800, 'dairy-eggs', inStock: false),
@@ -47,8 +47,25 @@ class FakeBackend {
   final _access = <String>{};
   int _n = 0;
 
-  static Map<String, Object?> _p(String id, String slug, String name, String unit, int price, String cat, {bool inStock = true}) =>
-      {'id': id, 'slug': slug, 'name': name, 'description': null, 'unit': unit, 'priceRwf': price, 'imageUrl': null, 'inStock': inStock, 'categorySlug': cat};
+  static Map<String, Object?> _p(String id, String slug, String name, String unit, int price, String cat, {bool inStock = true, String? nameRw}) => {
+    'id': id,
+    'slug': slug,
+    'name': name,
+    'nameRw': ?nameRw,
+    'description': null,
+    'unit': unit,
+    'priceRwf': price,
+    'imageUrl': null,
+    'inStock': inStock,
+    'categorySlug': cat,
+  };
+
+  /// Accept-Language of the most recent request.
+  String? lastLanguage;
+
+  /// A product as the API sends it: the Kinyarwanda name when asked for and set.
+  static Map<String, Object?> _shown(Map<String, Object?> p, String? language) =>
+      {...p, 'name': language == 'rw' && p['nameRw'] != null ? p['nameRw'] : p['name']}..remove('nameRw');
 
   /// Forget every access token, as if they had all expired.
   void expireAccessTokens() => _access.clear();
@@ -64,6 +81,7 @@ class FakeBackend {
   Future<http.Response> _handle(http.Request r) async {
     final path = r.url.path;
     requests.add('${r.method} $path');
+    lastLanguage = r.headers['accept-language'];
     final body = r.body.isEmpty ? const <String, Object?>{} : jsonDecode(r.body) as Map<String, Object?>;
     final authed = _access.contains(r.headers['authorization']?.replaceFirst('Bearer ', ''));
 
@@ -77,14 +95,18 @@ class FakeBackend {
     if (r.method == 'GET' && path == '/v1/products') {
       final q = r.url.queryParameters;
       var items = products.where((p) => q['category'] == null || p['categorySlug'] == q['category']);
-      if (q['q'] != null) items = items.where((p) => (p['name'] as String).toLowerCase().contains(q['q']!.toLowerCase()));
-      final list = items.toList();
+      // Like the API: search matches the English and the Kinyarwanda name.
+      if (q['q'] != null) {
+        final term = q['q']!.toLowerCase();
+        items = items.where((p) => [p['name'], p['nameRw']].any((n) => n is String && n.toLowerCase().contains(term)));
+      }
+      final list = [for (final p in items) _shown(p, lastLanguage)];
       return json({'items': list, 'total': list.length, 'page': 1, 'pageSize': 24});
     }
     if (r.method == 'GET' && path.startsWith('/v1/products/')) {
       final slug = path.split('/').last;
       final p = products.where((p) => p['slug'] == slug);
-      return p.isEmpty ? error(404, 'Not found') : json(p.first);
+      return p.isEmpty ? error(404, 'Not found') : json(_shown(p.first, lastLanguage));
     }
 
     // Auth

@@ -6,6 +6,7 @@ import '../app_scope.dart';
 import '../language.dart';
 import '../l10n/app_localizations.dart';
 import 'common.dart';
+import 'product_search.dart';
 
 /// SH-001 Mall home: search, categories and every product.
 class ShopScreen extends StatefulWidget {
@@ -24,12 +25,6 @@ class _ShopScreenState extends State<ShopScreen> {
     _categories ??= AppScope.of(context).api.categories();
   }
 
-  void _openSearch(String q) {
-    final query = q.trim();
-    if (query.isEmpty) return;
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProductListScreen.search(query)));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -45,13 +40,7 @@ class _ShopScreenState extends State<ShopScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SearchBar(
-                    hintText: l.searchHint,
-                    leading: const Icon(Icons.search),
-                    textInputAction: TextInputAction.search,
-                    onSubmitted: _openSearch,
-                    elevation: const WidgetStatePropertyAll(0),
-                  ),
+                  const ProductSearchBar(),
                   const SizedBox(height: OrxSpace.s4),
                   Text(l.shopTitle, style: t.titleLarge),
                   const SizedBox(height: OrxSpace.s1),

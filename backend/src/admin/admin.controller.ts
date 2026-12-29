@@ -41,6 +41,7 @@ const CATEGORY = {
   id: true,
   slug: true,
   name: true,
+  nameRw: true,
   sortOrder: true,
   active: true,
 } as const;
@@ -56,8 +57,11 @@ const PRODUCT = {
   id: true,
   slug: true,
   name: true,
+  nameRw: true,
   description: true,
+  descriptionRw: true,
   unit: true,
+  unitRw: true,
   priceRwf: true,
   imageUrl: true,
   active: true,
@@ -158,7 +162,12 @@ export class AdminController {
     @Query() q: AdminProductQueryDto,
   ): Promise<AdminProductPageDto> {
     const where: Prisma.ProductWhereInput = q.q
-      ? { name: { contains: q.q, mode: 'insensitive' } }
+      ? {
+          OR: [
+            { name: { contains: q.q, mode: 'insensitive' } },
+            { nameRw: { contains: q.q, mode: 'insensitive' } },
+          ],
+        }
       : {};
     const [items, total] = await this.prisma.$transaction([
       this.prisma.product.findMany({

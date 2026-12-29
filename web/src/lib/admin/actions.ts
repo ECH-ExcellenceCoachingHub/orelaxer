@@ -217,6 +217,9 @@ export async function saveProduct(id: string | null, _prev: FormState, form: For
     categoryId,
     supplierId,
     description: orNull(text(form, "description")),
+    nameRw: orNull(text(form, "nameRw")),
+    unitRw: orNull(text(form, "unitRw")),
+    descriptionRw: orNull(text(form, "descriptionRw")),
     active: form.get("active") === "on",
     inStock: form.get("inStock") === "on",
   };
@@ -240,7 +243,7 @@ export async function saveCategory(id: string | null, _prev: FormState, form: Fo
   const sortOrder = whole(form, "sortOrder") ?? 0;
   if (name.length < 2) return { error: c.needName };
   if (slug.length < 2 || !SLUG.test(slug)) return { error: c.badSlug };
-  const body = { name, slug, sortOrder, active: form.get("active") === "on" };
+  const body = { name, nameRw: orNull(text(form, "nameRw")), slug, sortOrder, active: form.get("active") === "on" };
   const res = id
     ? await call<AdminCategory>(`/v1/admin/categories/${encodeURIComponent(id)}`, "PATCH", body)
     : await call<AdminCategory>("/v1/admin/categories", "POST", body);

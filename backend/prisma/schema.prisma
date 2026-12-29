@@ -185,6 +185,8 @@ model Category {
   id        String   @id @default(uuid()) @db.Uuid
   slug      String   @unique
   name      String
+  /// Kinyarwanda name, shown when the customer chose Kinyarwanda. Falls back to name.
+  nameRw    String?  @map("name_rw")
   sortOrder Int      @default(0) @map("sort_order")
   active    Boolean  @default(true)
   createdAt DateTime @default(now()) @map("created_at")
@@ -196,22 +198,26 @@ model Category {
 }
 
 model Product {
-  id          String   @id @default(uuid()) @db.Uuid
-  slug        String   @unique
-  name        String
-  description String?
+  id            String   @id @default(uuid()) @db.Uuid
+  slug          String   @unique
+  name          String
+  description   String?
   /// What one unit is, e.g. "1 kg", "500 g", "bunch".
-  unit        String
-  priceRwf    Int      @map("price_rwf")
-  imageUrl    String?  @map("image_url")
+  unit          String
+  /// Kinyarwanda copy, entered by the admin. Each falls back to the English field when empty.
+  nameRw        String?  @map("name_rw")
+  descriptionRw String?  @map("description_rw")
+  unitRw        String?  @map("unit_rw")
+  priceRwf      Int      @map("price_rwf")
+  imageUrl      String?  @map("image_url")
   /// Hidden from the Mall when false.
-  active      Boolean  @default(true)
+  active        Boolean  @default(true)
   /// Shown but can't be added to the basket when false.
-  inStock     Boolean  @default(true) @map("in_stock")
-  categoryId  String   @map("category_id") @db.Uuid
-  supplierId  String   @map("supplier_id") @db.Uuid
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  inStock       Boolean  @default(true) @map("in_stock")
+  categoryId    String   @map("category_id") @db.Uuid
+  supplierId    String   @map("supplier_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
 
   category               Category                @relation(fields: [categoryId], references: [id])
   supplier               Supplier                @relation(fields: [supplierId], references: [id])

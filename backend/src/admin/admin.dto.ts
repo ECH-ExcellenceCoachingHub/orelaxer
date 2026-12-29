@@ -38,6 +38,15 @@ export class CreateCategoryDto {
   @Length(2, 60)
   slug!: string;
   @ApiProperty() @IsString() @Length(2, 80) name!: string;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'Kinyarwanda name. Empty: customers see the English name.',
+  })
+  @IsOptional()
+  @IsString()
+  @Length(0, 80)
+  nameRw?: string | null;
   @ApiPropertyOptional()
   @IsOptional()
   @IsInt()
@@ -54,12 +63,31 @@ export class CreateProductDto {
   @Length(2, 80)
   slug!: string;
   @ApiProperty() @IsString() @Length(2, 120) name!: string;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'Kinyarwanda name. Empty: customers see the English name.',
+  })
+  @IsOptional()
+  @IsString()
+  @Length(0, 120)
+  nameRw?: string | null;
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
   @Length(0, 2000)
   description?: string;
+  @ApiPropertyOptional({ type: String, nullable: true })
+  @IsOptional()
+  @IsString()
+  @Length(0, 2000)
+  descriptionRw?: string | null;
   @ApiProperty({ example: '1 kg' }) @IsString() @Length(1, 40) unit!: string;
+  @ApiPropertyOptional({ type: String, nullable: true, example: 'ikiro 1' })
+  @IsOptional()
+  @IsString()
+  @Length(0, 40)
+  unitRw?: string | null;
   @ApiProperty({ description: 'Whole RWF.', example: 2500 })
   @IsInt()
   @Min(1)
@@ -130,8 +158,11 @@ export class AdminProductDto {
   @ApiProperty() id!: string;
   @ApiProperty() slug!: string;
   @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) nameRw!: string | null;
   @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty({ type: String, nullable: true }) descriptionRw!: string | null;
   @ApiProperty() unit!: string;
+  @ApiProperty({ type: String, nullable: true }) unitRw!: string | null;
   @ApiProperty() priceRwf!: number;
   @ApiProperty({ type: String, nullable: true }) imageUrl!: string | null;
   @ApiProperty() active!: boolean;
@@ -159,6 +190,7 @@ export class AdminCategoryDto {
   @ApiProperty() id!: string;
   @ApiProperty() slug!: string;
   @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) nameRw!: string | null;
   @ApiProperty() sortOrder!: number;
   @ApiProperty() active!: boolean;
 }

@@ -57,6 +57,10 @@ class ApiClient {
   final http.Client _http;
   Future<bool>? _refreshing;
 
+  /// Language code for product and category names ('en' or 'rw'), sent as
+  /// Accept-Language. The app sets it from the language the customer chose.
+  String language = 'en';
+
   /// How long one attempt may take. The API's free hosting sleeps when idle
   /// and takes about 30 seconds to wake, so this is longer than that.
   static const _timeout = Duration(seconds: 45);
@@ -322,7 +326,12 @@ class ApiClient {
 
   Future<Object?> _sendOnce(String method, String path, {Object? body, Map<String, String> headers = const {}}) async {
     final request = http.Request(method, Uri.parse('$baseUrl$path'))
-      ..headers.addAll({'accept': 'application/json', if (body != null) 'content-type': 'application/json', ...headers});
+      ..headers.addAll({
+        'accept': 'application/json',
+        'accept-language': language,
+        if (body != null) 'content-type': 'application/json',
+        ...headers,
+      });
     if (body != null) request.body = jsonEncode(body);
 
     final http.Response res;

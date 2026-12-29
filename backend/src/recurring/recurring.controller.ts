@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { AuthUser } from '../auth/auth-user.js';
+import { Lang, type Language } from '../common/language.js';
 import { CurrentUser, Roles } from '../auth/decorators.js';
 import { pageArgs } from '../common/pagination.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -39,9 +40,14 @@ export class RecurringController {
 
   @Get('recurring-baskets')
   @ApiOkResponse({ type: [RecurringBasketDto] })
-  async list(@CurrentUser() user: AuthUser): Promise<RecurringBasketDto[]> {
+  async list(
+    @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
+  ): Promise<RecurringBasketDto[]> {
     const now = this.recurring.now();
-    return (await this.recurring.list(user.id)).map((b) => toBasketDto(b, now));
+    return (await this.recurring.list(user.id)).map((b) =>
+      toBasketDto(b, now, language),
+    );
   }
 
   /** Starts a basket. The first delivery is the next chosen day whose deadline hasn't passed. */
@@ -50,18 +56,20 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   create(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Body() dto: CreateRecurringBasketDto,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.create(user.id, dto));
+    return this.dto(this.recurring.create(user.id, dto), language);
   }
 
   @Get('recurring-baskets/:id')
   @ApiOkResponse({ type: RecurringBasketDto })
   get(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.get(user.id, id));
+    return this.dto(this.recurring.get(user.id, id), language);
   }
 
   /** Changes every future delivery, including the upcoming one while it's editable. */
@@ -69,10 +77,11 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   update(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateRecurringBasketDto,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.update(user.id, id, dto));
+    return this.dto(this.recurring.update(user.id, id, dto), language);
   }
 
   @Post('recurring-baskets/:id/pause')
@@ -80,10 +89,11 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   pause(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: PauseRecurringBasketDto,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.pause(user.id, id, dto.until));
+    return this.dto(this.recurring.pause(user.id, id, dto.until), language);
   }
 
   @Post('recurring-baskets/:id/resume')
@@ -91,9 +101,10 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   resume(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.resume(user.id, id));
+    return this.dto(this.recurring.resume(user.id, id), language);
   }
 
   @Post('recurring-baskets/:id/cancel')
@@ -101,10 +112,11 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   cancel(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: CancelRecurringBasketDto,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.cancel(user.id, id, dto.reason));
+    return this.dto(this.recurring.cancel(user.id, id, dto.reason), language);
   }
 
   /** Changes the items of one delivery only. */
@@ -112,10 +124,14 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   setItems(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: DeliveryItemsDto,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.setDeliveryItems(user.id, id, dto.items));
+    return this.dto(
+      this.recurring.setDeliveryItems(user.id, id, dto.items),
+      language,
+    );
   }
 
   @Post('recurring-deliveries/:id/skip')
@@ -123,15 +139,17 @@ export class RecurringController {
   @ApiOkResponse({ type: RecurringBasketDto })
   skip(
     @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<RecurringBasketDto> {
-    return this.dto(this.recurring.skip(user.id, id));
+    return this.dto(this.recurring.skip(user.id, id), language);
   }
 
   private async dto(
     basket: ReturnType<RecurringService['get']>,
+    language: Language,
   ): Promise<RecurringBasketDto> {
-    return toBasketDto(await basket, this.recurring.now());
+    return toBasketDto(await basket, this.recurring.now(), language);
   }
 }
 

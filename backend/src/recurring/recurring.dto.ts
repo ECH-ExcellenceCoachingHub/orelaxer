@@ -27,6 +27,7 @@ import {
 } from '../generated/prisma/enums.js';
 import { formatOrderNumber } from '../orders/orders.dto.js';
 import { toDateString } from './schedule.js';
+import { type Language, pick } from '../common/language.js';
 
 export const MAX_ITEMS = 40;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -255,7 +256,9 @@ const PRODUCT = {
   id: true,
   slug: true,
   name: true,
+  nameRw: true,
   unit: true,
+  unitRw: true,
   priceRwf: true,
   imageUrl: true,
   active: true,
@@ -306,13 +309,14 @@ export function isAvailable(p: LineProduct): boolean {
 
 function toLines(
   items: { product: LineProduct; quantity: number }[],
+  language: Language,
 ): RecurringLineDto[] {
   return items
     .map(({ product: p, quantity }) => ({
       productId: p.id,
       slug: p.slug,
-      name: p.name,
-      unit: p.unit,
+      name: pick(language, p.name, p.nameRw),
+      unit: pick(language, p.unit, p.unitRw),
       priceRwf: p.priceRwf,
       imageUrl: p.imageUrl,
       available: isAvailable(p),
@@ -326,8 +330,9 @@ export function toDeliveryDto(
   d: DeliveryWithDetails,
   feeRwf: number,
   now: Date,
+  language: Language = 'en',
 ): RecurringDeliveryDto {
-  const items = toLines(d.items);
+  const items = toLines(d.items, language);
   const subtotalRwf = items
     .filter((l) => l.available)
     .reduce((sum, l) => sum + l.lineTotalRwf, 0);
@@ -355,6 +360,7 @@ export function toDeliveryDto(
 export function toBasketDto(
   b: BasketWithDetails,
   now: Date,
+  language: Language = 'en',
 ): RecurringBasketDto {
   const next = b.deliveries.find((d) => d.status === 'upcoming');
   return {
@@ -375,11 +381,11 @@ export function toBasketDto(
     pausedUntil: b.pausedUntil ? toDateString(b.pausedUntil) : null,
     cancelledAt: b.cancelledAt,
     createdAt: b.createdAt,
-    items: toLines(b.items),
-    next: next ? toDeliveryDto(next, b.zone.feeRwf, now) : null,
+    items: toLines(b.items, language),
+    next: next ? toDeliveryDto(next, b.zone.feeRwf, now, language) : null,
     past: b.deliveries
       .filter((d) => d !== next)
       .slice(0, 5)
-      .map((d) => toDeliveryDto(d, b.zone.feeRwf, now)),
+      .map((d) => toDeliveryDto(d, b.zone.feeRwf, now, language)),
   };
 }

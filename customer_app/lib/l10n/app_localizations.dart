@@ -3108,6 +3108,66 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Still connecting. When the shop has been quiet it can take up to a minute to wake up.'**
   String get stillConnecting;
+
+  /// No description provided for @inStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get inStock;
+
+  /// No description provided for @aboutProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'About this product'**
+  String get aboutProduct;
+
+  /// No description provided for @deliveredInKigali.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered in Kigali'**
+  String get deliveredInKigali;
+
+  /// No description provided for @deliveredInKigaliHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your zone and delivery day at checkout. The fee is shown before you pay.'**
+  String get deliveredInKigaliHint;
+
+  /// No description provided for @payMobileMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with mobile money'**
+  String get payMobileMoney;
+
+  /// No description provided for @payMobileMoneyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MTN MoMo or Airtel Money. No card needed.'**
+  String get payMobileMoneyHint;
+
+  /// No description provided for @moreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'More from {category}'**
+  String moreFrom(String category);
+
+  /// No description provided for @moreProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'You may also like'**
+  String get moreProducts;
+
+  /// No description provided for @searchSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all results for “{query}”'**
+  String searchSeeAll(String query);
+
+  /// No description provided for @searchUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions aren\'t available right now. Press search to try again.'**
+  String get searchUnavailable;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

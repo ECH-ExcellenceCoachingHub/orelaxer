@@ -29,11 +29,12 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _tab,
         children: [
-          const ShopScreen(),
+          // Keyed by language: product names come from the API in that language.
+          ShopScreen(key: ValueKey(l.localeName)),
           const TravelScreen(),
           BasketScreen(onStartShopping: () => setState(() => _tab = 0)),
           // A fresh list each time the tab is opened.
-          WeeklyScreen(key: ValueKey(_weeklyVisits)),
+          WeeklyScreen(key: ValueKey('$_weeklyVisits-${l.localeName}')),
           OrdersScreen(key: ValueKey(_ordersVisits)),
         ],
       ),

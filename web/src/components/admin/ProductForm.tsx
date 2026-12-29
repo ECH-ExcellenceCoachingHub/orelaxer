@@ -24,7 +24,7 @@ export function ProductForm({
 }) {
   const [state, action, pending] = useActionState(saveProduct.bind(null, product?.id ?? null), null);
   const p = t.products;
-  const ids = { category: useId(), supplier: useId(), description: useId() };
+  const ids = { category: useId(), supplier: useId(), description: useId(), descriptionRw: useId(), rw: useId() };
   // A single supplier needs no choice.
   const onlySupplier = suppliers.length === 1 ? suppliers[0].id : "";
 
@@ -86,6 +86,30 @@ export function ProductForm({
           {p.descriptionHint}
         </p>
       </div>
+      <fieldset aria-describedby={ids.rw} className="flex flex-col gap-5 rounded-md border border-hairline p-4">
+        <legend className="px-1 text-body-small font-semibold text-fg">{p.rwSection}</legend>
+        <p id={ids.rw} className="text-caption text-fg-muted">
+          {p.rwIntro}
+        </p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <TextField name="nameRw" label={p.nameRw} hint={p.nameRwHint} lang="rw" maxLength={120} defaultValue={product?.nameRw ?? ""} />
+          <TextField name="unitRw" label={p.unitRw} hint={p.unitRwHint} lang="rw" maxLength={40} defaultValue={product?.unitRw ?? ""} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor={ids.descriptionRw} className="text-body-small font-semibold text-fg">
+            {p.descriptionRw}
+          </label>
+          <textarea
+            id={ids.descriptionRw}
+            name="descriptionRw"
+            lang="rw"
+            rows={3}
+            maxLength={2000}
+            defaultValue={product?.descriptionRw ?? ""}
+            className={`${control} min-h-24 resize-y`}
+          />
+        </div>
+      </fieldset>
       <TextField name="slug" label={p.slug} hint={p.slugHint} maxLength={80} pattern="[a-z0-9]+(-[a-z0-9]+)*" defaultValue={product?.slug ?? ""} />
       <CheckField name="active" label={p.active} hint={p.activeHint} defaultChecked={product?.active ?? true} />
       <CheckField name="inStock" label={p.inStockField} hint={p.inStockHint} defaultChecked={product?.inStock ?? true} />

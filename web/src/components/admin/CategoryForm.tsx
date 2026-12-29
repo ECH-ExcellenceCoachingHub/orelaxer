@@ -15,6 +15,7 @@ export function CategoryForm({ category, t }: { category: AdminCategory | null; 
     <form action={action} className="flex flex-col gap-5">
       <FormMessage state={state} />
       <TextField name="name" label={c.name} hint={c.nameHint} required minLength={2} maxLength={80} defaultValue={category?.name ?? ""} />
+      <TextField name="nameRw" label={c.nameRw} hint={c.nameRwHint} lang="rw" maxLength={80} defaultValue={category?.nameRw ?? ""} />
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField name="slug" label={c.slug} hint={c.slugHint} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" defaultValue={category?.slug ?? ""} />
         <TextField name="sortOrder" label={c.sortOrder} type="number" inputMode="numeric" min={0} defaultValue={category?.sortOrder ?? 0} />

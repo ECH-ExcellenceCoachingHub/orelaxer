@@ -6,6 +6,7 @@ import type {
   Product,
 } from '../generated/prisma/client.js';
 import { PageQueryDto } from '../common/pagination.js';
+import { type Language, pick, pickOptional } from '../common/language.js';
 
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -16,8 +17,16 @@ export class CategoryDto {
   @ApiProperty() sortOrder!: number;
 }
 
-export function toCategoryDto(c: Category): CategoryDto {
-  return { id: c.id, slug: c.slug, name: c.name, sortOrder: c.sortOrder };
+export function toCategoryDto(
+  c: Category,
+  language: Language = 'en',
+): CategoryDto {
+  return {
+    id: c.id,
+    slug: c.slug,
+    name: pick(language, c.name, c.nameRw),
+    sortOrder: c.sortOrder,
+  };
 }
 
 export class ProductDto {
@@ -32,13 +41,16 @@ export class ProductDto {
   @ApiProperty({ example: 'fruit-veg' }) categorySlug!: string;
 }
 
-export function toProductDto(p: Product & { category: Category }): ProductDto {
+export function toProductDto(
+  p: Product & { category: Category },
+  language: Language = 'en',
+): ProductDto {
   return {
     id: p.id,
     slug: p.slug,
-    name: p.name,
-    description: p.description,
-    unit: p.unit,
+    name: pick(language, p.name, p.nameRw),
+    description: pickOptional(language, p.description, p.descriptionRw),
+    unit: pick(language, p.unit, p.unitRw),
     priceRwf: p.priceRwf,
     imageUrl: p.imageUrl,
     inStock: p.inStock,
@@ -59,7 +71,9 @@ export class ProductQueryDto extends PageQueryDto {
   @Matches(SLUG)
   category?: string;
 
-  @ApiPropertyOptional({ description: 'Search in product names.' })
+  @ApiPropertyOptional({
+    description: 'Search in product names, English and Kinyarwanda.',
+  })
   @IsOptional()
   @IsString()
   @Length(1, 60)

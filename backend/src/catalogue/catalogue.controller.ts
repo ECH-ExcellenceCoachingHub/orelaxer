@@ -1,6 +1,7 @@
 import {
   Controller,
   Get,
+  Header,
   NotFoundException,
   Param,
   Query,
@@ -8,6 +9,7 @@ import {
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { Public } from '../auth/decorators.js';
 import { pageArgs } from '../common/pagination.js';
+import { Lang, type Language } from '../common/language.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
@@ -21,7 +23,10 @@ import {
   toZoneDto,
 } from './catalogue.dto.js';
 
-/** The Mall as customers see it: only active categories, products and zones. */
+/**
+ * The Mall as customers see it: only active categories, products and zones.
+ * Names follow Accept-Language (English or Kinyarwanda); search matches both.
+ */
 @ApiTags('mall')
 @Public()
 @Controller()
@@ -29,22 +34,35 @@ export class CatalogueController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get('categories')
+  @Header('Vary', 'Accept-Language')
   @ApiOkResponse({ type: [CategoryDto] })
-  async categories(): Promise<CategoryDto[]> {
+  async categories(@Lang() language: Language): Promise<CategoryDto[]> {
     const rows = await this.prisma.category.findMany({
       where: { active: true },
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
     });
-    return rows.map(toCategoryDto);
+    return rows.map((c) => toCategoryDto(c, language));
   }
 
   @Get('products')
+  @Header('Vary', 'Accept-Language')
   @ApiOkResponse({ type: ProductPageDto })
-  async products(@Query() q: ProductQueryDto): Promise<ProductPageDto> {
+  async products(
+    @Query() q: ProductQueryDto,
+    @Lang() language: Language,
+  ): Promise<ProductPageDto> {
+    const term = q.q?.trim();
     const where: Prisma.ProductWhereInput = {
       active: true,
       category: { active: true, ...(q.category ? { slug: q.category } : {}) },
-      ...(q.q ? { name: { contains: q.q, mode: 'insensitive' } } : {}),
+      ...(term
+        ? {
+            OR: [
+              { name: { contains: term, mode: 'insensitive' } },
+              { nameRw: { contains: term, mode: 'insensitive' } },
+            ],
+          }
+        : {}),
     };
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.product.findMany({
@@ -55,8 +73,9 @@ export class CatalogueController {
       }),
       this.prisma.product.count({ where }),
     ]);
+    const items = rows.map((p) => toProductDto(p, language));
     return {
-      items: rows.map(toProductDto),
+      items: term ? startsWithFirst(items, term) : items,
       total,
       page: q.page,
       pageSize: q.pageSize,
@@ -64,14 +83,18 @@ export class CatalogueController {
   }
 
   @Get('products/:slug')
+  @Header('Vary', 'Accept-Language')
   @ApiOkResponse({ type: ProductDto })
-  async product(@Param('slug') slug: string): Promise<ProductDto> {
+  async product(
+    @Param('slug') slug: string,
+    @Lang() language: Language,
+  ): Promise<ProductDto> {
     const p = await this.prisma.product.findFirst({
       where: { slug, active: true, category: { active: true } },
       include: { category: true },
     });
     if (!p) throw new NotFoundException('Product not found.');
-    return toProductDto(p);
+    return toProductDto(p, language);
   }
 
   @Get('delivery-zones')
@@ -83,4 +106,11 @@ export class CatalogueController {
     });
     return rows.map(toZoneDto);
   }
+}
+
+/** Search results whose shown name starts with the words typed come first. */
+function startsWithFirst(items: ProductDto[], term: string): ProductDto[] {
+  const t = term.toLowerCase();
+  const rank = (p: ProductDto) => (p.name.toLowerCase().startsWith(t) ? 0 : 1);
+  return [...items].sort((a, b) => rank(a) - rank(b));
 }

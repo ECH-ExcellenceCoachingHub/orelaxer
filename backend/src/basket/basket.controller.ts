@@ -19,6 +19,7 @@ import {
 import { IsInt, Max, Min } from 'class-validator';
 import type { AuthUser } from '../auth/auth-user.js';
 import { CurrentUser } from '../auth/decorators.js';
+import { Lang, type Language, pick } from '../common/language.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 export const MAX_QUANTITY = 99;
@@ -71,8 +72,11 @@ export class BasketController {
 
   @Get()
   @ApiOkResponse({ type: BasketDto })
-  get(@CurrentUser() user: AuthUser): Promise<BasketDto> {
-    return this.read(user.id);
+  get(
+    @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
+  ): Promise<BasketDto> {
+    return this.read(user.id, language);
   }
 
   /** Sets the quantity of one product. 0 removes it. */
@@ -82,12 +86,13 @@ export class BasketController {
     @CurrentUser() user: AuthUser,
     @Param('productId', ParseUUIDPipe) productId: string,
     @Body() dto: SetQuantityDto,
+    @Lang() language: Language,
   ): Promise<BasketDto> {
     if (dto.quantity === 0) {
       await this.prisma.basketItem.deleteMany({
         where: { userId: user.id, productId },
       });
-      return this.read(user.id);
+      return this.read(user.id, language);
     }
 
     const product = await this.prisma.product.findFirst({
@@ -104,18 +109,24 @@ export class BasketController {
       create: { userId: user.id, productId, quantity: dto.quantity },
       update: { quantity: dto.quantity },
     });
-    return this.read(user.id);
+    return this.read(user.id, language);
   }
 
   @Delete()
   @HttpCode(200)
   @ApiOkResponse({ type: BasketDto })
-  async clear(@CurrentUser() user: AuthUser): Promise<BasketDto> {
+  async clear(
+    @CurrentUser() user: AuthUser,
+    @Lang() language: Language,
+  ): Promise<BasketDto> {
     await this.prisma.basketItem.deleteMany({ where: { userId: user.id } });
-    return this.read(user.id);
+    return this.read(user.id, language);
   }
 
-  private async read(userId: string): Promise<BasketDto> {
+  private async read(
+    userId: string,
+    language: Language = 'en',
+  ): Promise<BasketDto> {
     const items = await this.prisma.basketItem.findMany({
       where: { userId },
       include: {
@@ -126,8 +137,8 @@ export class BasketController {
     const lines = items.map(({ product: p, quantity }) => ({
       productId: p.id,
       slug: p.slug,
-      name: p.name,
-      unit: p.unit,
+      name: pick(language, p.name, p.nameRw),
+      unit: pick(language, p.unit, p.unitRw),
       imageUrl: p.imageUrl,
       unitPriceRwf: p.priceRwf,
       quantity,

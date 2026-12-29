@@ -74,6 +74,21 @@ void main() {
     expect(find.text('No products match “zzz”'), findsOneWidget);
   });
 
+  testWidgets('search suggests products letter by letter and opens one', (tester) async {
+    await startApp(tester);
+    await tester.tap(find.byType(SearchBar).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'oi');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, 'Cooking oil'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Rice'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ListTile, 'Cooking oil'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 L'), findsWidgets);
+    expect(find.byIcon(Icons.local_shipping_outlined), findsOneWidget);
+  });
+
   testWidgets('basket → checkout → decline → pay → paid', (tester) async {
     final backend = await startApp(tester, signedIn: true, tall: true);
     await tester.tap(addButtonFor('Rice'));
