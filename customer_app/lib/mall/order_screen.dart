@@ -171,7 +171,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
         if (o == null) {
           if (_error is ApiException && (_error as ApiException).status == 404) return OrxEmptyState(icon: Icons.search_off, title: l.orderNotFound);
           if (_error != null) return ErrorView(error: _error!, onRetry: _reload);
-          return const Center(child: CircularProgressIndicator());
+          return const LoadingView();
         }
         return RefreshIndicator(onRefresh: _reload, child: _body(context, o));
       }(),

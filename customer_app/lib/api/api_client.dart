@@ -39,8 +39,13 @@ class SignedOutException implements Exception {
 /// has run out, one refresh is shared by every waiting call, and a refused
 /// refresh ends the session.
 class ApiClient {
-  ApiClient({required this.session, String baseUrl = apiUrlFromEnvironment, http.Client? client, this.phoneVerifier})
-      : baseUrl = baseUrl.replaceFirst(RegExp(r'/$'), ''),
+  ApiClient({
+    required this.session,
+    String baseUrl = apiUrlFromEnvironment,
+    http.Client? client,
+    this.phoneVerifier,
+    this.retryDelays = const [Duration(seconds: 2), Duration(seconds: 4)],
+  })  : baseUrl = baseUrl.replaceFirst(RegExp(r'/$'), ''),
         _http = client ?? http.Client();
 
   final Session session;
@@ -52,7 +57,14 @@ class ApiClient {
   final http.Client _http;
   Future<bool>? _refreshing;
 
-  static const _timeout = Duration(seconds: 15);
+  /// How long one attempt may take. The API's free hosting sleeps when idle
+  /// and takes about 30 seconds to wake, so this is longer than that.
+  static const _timeout = Duration(seconds: 45);
+
+  /// Pauses before retrying a request that is safe to repeat (GET, or one
+  /// with an Idempotency-Key) when the API can't be reached or answers
+  /// 502/503/504 while it wakes up. Other requests are never repeated.
+  final List<Duration> retryDelays;
 
   /* ── Catalogue (public) ─────────────────────────────────────────────── */
 
@@ -296,6 +308,19 @@ class ApiClient {
   }
 
   Future<Object?> _send(String method, String path, {Object? body, Map<String, String> headers = const {}}) async {
+    final repeatable = method == 'GET' || headers.keys.any((k) => k.toLowerCase() == 'idempotency-key');
+    for (var attempt = 0; ; attempt++) {
+      try {
+        return await _sendOnce(method, path, body: body, headers: headers);
+      } on ApiException catch (e) {
+        final waking = e.isNetwork || e.status == 502 || e.status == 503 || e.status == 504;
+        if (!repeatable || !waking || attempt >= retryDelays.length) rethrow;
+        await Future<void>.delayed(retryDelays[attempt]);
+      }
+    }
+  }
+
+  Future<Object?> _sendOnce(String method, String path, {Object? body, Map<String, String> headers = const {}}) async {
     final request = http.Request(method, Uri.parse('$baseUrl$path'))
       ..headers.addAll({'accept': 'application/json', if (body != null) 'content-type': 'application/json', ...headers});
     if (body != null) request.body = jsonEncode(body);

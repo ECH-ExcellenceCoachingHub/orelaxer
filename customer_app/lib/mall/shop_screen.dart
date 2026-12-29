@@ -197,7 +197,7 @@ class _ProductListState extends State<ProductList> {
       if (_error != null && _items.isEmpty)
         SliverFillRemaining(hasScrollBody: false, child: ErrorView(error: _error!, onRetry: () => _load(reset: true)))
       else if (_items.isEmpty && _loading)
-        const SliverFillRemaining(hasScrollBody: false, child: Center(child: CircularProgressIndicator()))
+        const SliverFillRemaining(hasScrollBody: false, child: LoadingView())
       else if (_items.isEmpty)
         SliverFillRemaining(hasScrollBody: false, child: widget.empty ?? OrxEmptyState(title: l.emptyCategory))
       else ...[

@@ -1717,4 +1717,8 @@ class LRw extends L {
 
   @override
   String get seeAll => 'Reba byose';
+
+  @override
+  String get stillConnecting =>
+      'Still connecting. When the shop has been quiet it can take up to a minute to wake up.';
 }

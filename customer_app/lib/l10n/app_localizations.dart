@@ -3102,6 +3102,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'See all'**
   String get seeAll;
+
+  /// No description provided for @stillConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Still connecting. When the shop has been quiet it can take up to a minute to wake up.'**
+  String get stillConnecting;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

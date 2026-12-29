@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:orx_ui/orx_ui.dart';
 
@@ -49,6 +51,52 @@ String formatDateTime(DateTime t) => AppDates.dateTime(t.toUtc().add(const Durat
 /// Product photos must be full https URLs; anything else is not shown.
 ImageProvider? productImage(String? url) => url != null && url.startsWith('https://') ? NetworkImage(url) : null;
 
+/// A loading spinner. After a few seconds it says the shop may be waking up:
+/// the API sleeps when idle and can take up to a minute to answer.
+class LoadingView extends StatefulWidget {
+  const LoadingView({super.key});
+
+  @override
+  State<LoadingView> createState() => _LoadingViewState();
+}
+
+class _LoadingViewState extends State<LoadingView> {
+  Timer? _timer;
+  bool _slow = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 8), () => setState(() => _slow = true));
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(OrxSpace.s6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircularProgressIndicator(),
+            if (_slow) ...[
+              const SizedBox(height: OrxSpace.s4),
+              Text(l.stillConnecting, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Loading, error and data states for one async load.
 class Loader<T> extends StatelessWidget {
   const Loader({super.key, required this.future, required this.builder, required this.onRetry, this.loading});
@@ -64,7 +112,7 @@ class Loader<T> extends StatelessWidget {
       future: future,
       builder: (context, snap) {
         if (snap.hasError) return ErrorView(error: snap.error!, onRetry: onRetry);
-        if (snap.connectionState != ConnectionState.done) return loading ?? const Center(child: CircularProgressIndicator());
+        if (snap.connectionState != ConnectionState.done) return loading ?? const LoadingView();
         return builder(context, snap.data as T);
       },
     );

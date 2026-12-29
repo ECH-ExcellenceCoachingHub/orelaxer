@@ -40,7 +40,7 @@ class _ProductScreenState extends State<ProductScreen> {
           }
           final p = snap.data;
           if (p == null) {
-            if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
+            if (snap.connectionState != ConnectionState.done) return const LoadingView();
             return OrxEmptyState(icon: Icons.search_off, title: l.productNotFound, message: l.productNotFoundHint);
           }
           return _Details(product: p);

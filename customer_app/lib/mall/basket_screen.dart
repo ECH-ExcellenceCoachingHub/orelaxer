@@ -27,7 +27,7 @@ class BasketScreen extends StatelessWidget {
           if (!scope.session.signedIn) return SignInPrompt(title: l.basketSignedOutTitle);
           final c = scope.basket;
           if (c.error != null && c.basket.lines.isEmpty) return ErrorView(error: c.error!, onRetry: c.load);
-          if (c.loading && c.basket.lines.isEmpty) return const Center(child: CircularProgressIndicator());
+          if (c.loading && c.basket.lines.isEmpty) return const LoadingView();
 
           final lines = [
             for (final line in c.basket.lines)

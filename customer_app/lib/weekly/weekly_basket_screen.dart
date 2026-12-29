@@ -156,7 +156,7 @@ class _WeeklyBasketScreenState extends State<WeeklyBasketScreen> {
         builder: (context) {
           if (_notFound) return OrxEmptyState(icon: Icons.search_off, title: l.weeklyNotFound);
           if (_error != null) return ErrorView(error: _error!, onRetry: _reload);
-          if (b == null) return const Center(child: CircularProgressIndicator());
+          if (b == null) return const LoadingView();
           return RefreshIndicator(onRefresh: _reload, child: _body(context, b));
         },
       ),

@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:orelaxer_customer/api/api_client.dart';
 import 'package:orelaxer_customer/api/models.dart';
 import 'package:orelaxer_customer/api/session.dart';
@@ -79,5 +81,54 @@ void main() {
     expect(PaymentMethod.guess('+250 732 000 111'), PaymentMethod.airtelMoney);
     expect(PaymentMethod.guess('0612'), isNull);
     expect(localPhone('+250788123456'), '0788 123 456');
+  });
+
+  group('while the API wakes up', () {
+    (ApiClient, List<String>) sleepy(int failures, {int status = 503}) {
+      final seen = <String>[];
+      final client = MockClient((req) async {
+        if (req.url.path == '/v1/auth/methods') return http.Response('{"signIn":"sms"}', 200);
+        seen.add('${req.method} ${req.url.path} ${req.headers['Idempotency-Key'] ?? ''}'.trim());
+        if (seen.length <= failures) return http.Response('', status);
+        return http.Response(req.url.path == '/v1/categories' ? '[]' : '{}', 200);
+      });
+      final api = ApiClient(session: Session(MemoryTokenStore()), baseUrl: 'http://api.test', client: client, retryDelays: const [Duration.zero, Duration.zero]);
+      return (api, seen);
+    }
+
+    test('a read is tried again and succeeds once the API answers', () async {
+      final (api, seen) = sleepy(2);
+      expect(await api.categories(), isEmpty);
+      expect(seen, hasLength(3));
+    });
+
+    test('a read gives up after two retries', () async {
+      final (api, seen) = sleepy(5, status: 502);
+      await expectLater(api.categories(), throwsA(isA<ApiException>().having((e) => e.status, 'status', 502)));
+      expect(seen, hasLength(3));
+    });
+
+    test('a client error is not retried', () async {
+      final (api, seen) = sleepy(5, status: 404);
+      await expectLater(api.categories(), throwsA(isA<ApiException>()));
+      expect(seen, hasLength(1));
+    });
+
+    test('a request that is not safe to repeat is sent once', () async {
+      final (api, seen) = sleepy(5);
+      await expectLater(api.requestCode('0788123456'), throwsA(isA<ApiException>()));
+      expect(seen, hasLength(1));
+    });
+
+    test('checkout with an idempotency key is retried with the same key', () async {
+      final (api, seen) = sleepy(1);
+      await api.session.saveTokens({'accessToken': 'a', 'accessTokenExpiresIn': 900, 'refreshToken': 'r'});
+      try {
+        await api.checkout(zoneId: 'z', address: 'Kigali', idempotencyKey: 'key-1');
+      } on Object {
+        // The fake answer is not a full order; only the requests matter here.
+      }
+      expect(seen, ['POST /v1/checkout key-1', 'POST /v1/checkout key-1']);
+    });
   });
 }

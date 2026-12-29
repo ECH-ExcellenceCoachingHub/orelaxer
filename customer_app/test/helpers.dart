@@ -34,7 +34,7 @@ Future<FakeBackend> startApp(
 
   final backend = FakeBackend()..userName = name;
   setup?.call(backend);
-  final api = ApiClient(session: Session(MemoryTokenStore()), baseUrl: 'http://api.test', client: backend.client, phoneVerifier: phoneVerifier);
+  final api = ApiClient(session: Session(MemoryTokenStore()), baseUrl: 'http://api.test', client: backend.client, phoneVerifier: phoneVerifier, retryDelays: const []);
   if (signedIn) {
     await api.requestCode('0788123456');
     await api.verifyCode('+250788123456', backend.lastCode!);

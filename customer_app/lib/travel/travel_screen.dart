@@ -11,6 +11,7 @@ import 'stays_screen.dart';
 import 'transport_screen.dart';
 import 'travel_models.dart';
 import 'widgets.dart';
+import '../mall/common.dart' show LoadingView;
 
 /// The Travel tab: the website's travel side in the app. Everything is a
 /// request to the travel team on WhatsApp, never a booking or a payment.
@@ -52,7 +53,7 @@ class _TravelScreenState extends State<TravelScreen> {
               ],
             );
           }
-          if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
+          if (snap.connectionState != ConnectionState.done) return const LoadingView();
           return RefreshIndicator(
             onRefresh: () async {
               _retry();
