@@ -279,4 +279,31 @@ class LEn extends L {
   @override
   String get trackingNoticeText =>
       'Sharing your location until you finish the trip.';
+
+  @override
+  String get signInBadPhone =>
+      'Enter a Rwandan mobile number, for example 078 812 3456.';
+
+  @override
+  String get signInWrongCode =>
+      'That code is wrong. Check the SMS and try again.';
+
+  @override
+  String get signInCodeExpired => 'That code has expired. Send a new code.';
+
+  @override
+  String get signInTooMany =>
+      'Too many tries. Wait a few minutes, then try again.';
+
+  @override
+  String get signInSmsLimit =>
+      'We can\'t send more codes right now. Please try again later.';
+
+  @override
+  String get signInUnavailable =>
+      'Sign-in isn\'t available in this version of the app. Please update it.';
+
+  @override
+  String get signInFailed =>
+      'We couldn\'t send or check the code. Check your connection and try again.';
 }

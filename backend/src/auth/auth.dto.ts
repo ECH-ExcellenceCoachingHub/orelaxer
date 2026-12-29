@@ -27,6 +27,24 @@ export class VerifyOtpDto extends RequestOtpDto {
   code!: string;
 }
 
+export class SignInMethodsDto {
+  @ApiProperty({
+    enum: ['sms', 'firebase'],
+    description:
+      'sms: POST otp/request then otp/verify. firebase: sign in with Firebase phone authentication, then POST /v1/auth/firebase.',
+  })
+  signIn!: 'sms' | 'firebase';
+  @ApiProperty({ required: false, nullable: true, example: 'orelaxer' })
+  firebaseProjectId!: string | null;
+}
+
+export class FirebaseSignInDto {
+  @ApiProperty({ description: 'The Firebase ID token after phone sign-in.' })
+  @IsString()
+  @Length(20, 5000)
+  idToken!: string;
+}
+
 export class RefreshDto {
   @ApiProperty()
   @IsString()

@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:orx_ui/orx_ui.dart';
 
 import 'api/api_client.dart';
+import 'api/firebase_phone_verifier.dart';
 import 'api/session.dart';
 import 'app_scope.dart';
 import 'gps/location_source.dart';
@@ -11,7 +12,7 @@ import 'home.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
-  final api = ApiClient(session: Session(SecureTokenStore()));
+  final api = ApiClient(session: Session(SecureTokenStore()), phoneVerifier: FirebasePhoneVerifier());
   api.restore();
   runApp(OrelaxerDriverApp(api: api, tracker: LocationTracker(api: api, source: const DeviceLocationSource())));
 }

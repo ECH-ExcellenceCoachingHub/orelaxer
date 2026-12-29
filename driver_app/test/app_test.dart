@@ -24,6 +24,21 @@ void main() {
     expect(find.text('PLANNED'), findsOneWidget);
   });
 
+  testWidgets('signs in with Firebase when the API says so', (tester) async {
+    final firebase = FakePhoneVerifier();
+    await startApp(tester, phone: null, phoneVerifier: firebase, setup: (b) {
+      b.signIn = 'firebase';
+      b.addRun(date: kigaliToday());
+    });
+    await tester.enterText(find.byType(TextField), '0788 654 321');
+    await tapText(tester, 'Send code');
+    expect(firebase.sentTo, ['+250788654321']);
+    await enterCode(tester, '000000');
+    expect(find.text('That code is wrong. Check the SMS and try again.'), findsOneWidget);
+    await enterCode(tester, '654321');
+    expect(find.text('My trips'), findsOneWidget);
+  });
+
   testWidgets('a customer account is turned away', (tester) async {
     await startApp(tester, phone: '0788123456');
     expect(find.text('This app is for ORELAXER drivers'), findsOneWidget);

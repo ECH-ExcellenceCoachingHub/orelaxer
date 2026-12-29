@@ -1,29 +1,71 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import type { ConfirmationResult } from "firebase/auth";
 import Link from "next/link";
 import { Banner, Button, OtpInput, TextField } from "@/components/orx";
-import { requestCode, saveName, verifyCode } from "@/lib/mall/actions";
+import { firebaseSignIn, requestCode, saveName, verifyCode } from "@/lib/mall/actions";
+import type { SignInMethod } from "@/lib/mall/account";
+import { toRwandaE164 } from "@/lib/phone";
 import { fill, mallText } from "@/lib/mall/text";
 
 type Step = { name: "phone" } | { name: "code"; phone: string } | { name: "profile" };
 
-/** Phone → SMS code → name (first time only). Same flow as the customer app. */
-export function SignInFlow({ next, ended, needsName = false }: { next: string; ended: boolean; needsName?: boolean }) {
+/** Firebase allows a new code after this long. */
+const FIREBASE_RESEND_SECONDS = 60;
+
+type Outcome = { ok: true; needsName?: true } | { ok: false; message: string };
+
+/**
+ * Phone → SMS code → name (first time only). Same flow as the customer app.
+ * The code comes from the API (method "sms") or from Firebase ("firebase");
+ * either way the API starts the session.
+ */
+export function SignInFlow({ next, ended, needsName = false, method = "sms" }: { next: string; ended: boolean; needsName?: boolean; method?: SignInMethod }) {
   const t = mallText().signIn;
   const [step, setStep] = useState<Step>(needsName ? { name: "profile" } : { name: "phone" });
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [resendAt, setResendAt] = useState(0);
+  const recaptcha = useRef<HTMLDivElement>(null);
+  const confirmation = useRef<ConfirmationResult | null>(null);
 
   const send = (phone: string) =>
     startTransition(async () => {
       setError(null);
+      if (method === "firebase") {
+        const e164 = toRwandaE164(phone);
+        if (!e164) return setError(t.badPhone);
+        const { firebaseMessage, sendFirebaseCode } = await import("./firebase-phone");
+        try {
+          confirmation.current = await sendFirebaseCode(e164, recaptcha.current!);
+        } catch (e) {
+          return setError(firebaseMessage(e, t));
+        }
+        setResendAt(Date.now() + FIREBASE_RESEND_SECONDS * 1000);
+        return setStep({ name: "code", phone: e164 });
+      }
       const res = await requestCode(phone);
       if (!res.ok) return setError(res.message);
       setResendAt(Date.now() + res.resendInSeconds * 1000);
       setStep({ name: "code", phone: res.phone });
     });
+
+  const verify = async (phone: string, code: string): Promise<Outcome> => {
+    if (method !== "firebase") {
+      const res = await verifyCode(phone, code, next);
+      return res.ok ? res : { ok: false, message: res.message };
+    }
+    const { confirmFirebaseCode, firebaseMessage } = await import("./firebase-phone");
+    let idToken: string;
+    try {
+      idToken = await confirmFirebaseCode(confirmation.current!, code);
+    } catch (e) {
+      return { ok: false, message: firebaseMessage(e, t) };
+    }
+    const res = await firebaseSignIn(idToken, next);
+    return res.ok ? res : { ok: false, message: res.message };
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -48,7 +90,7 @@ export function SignInFlow({ next, ended, needsName = false }: { next: string; e
       {step.name === "code" && (
         <CodeStep
           phone={step.phone}
-          next={next}
+          verify={verify}
           resendAt={resendAt}
           onResend={() => send(step.phone)}
           onChangeNumber={() => {
@@ -62,6 +104,9 @@ export function SignInFlow({ next, ended, needsName = false }: { next: string; e
       )}
 
       {step.name === "profile" && <ProfileStep next={next} onError={setError} />}
+
+      {/* Firebase's invisible reCAPTCHA check attaches here; it stays mounted across steps. */}
+      {method === "firebase" && <div ref={recaptcha} />}
 
       <p className="text-caption text-fg-muted">
         {t.terms.split(/(\{terms\}|\{privacy\})/).map((part, i) =>
@@ -84,7 +129,7 @@ export function SignInFlow({ next, ended, needsName = false }: { next: string; e
 
 function CodeStep({
   phone,
-  next,
+  verify: check,
   resendAt,
   resending,
   onResend,
@@ -93,7 +138,7 @@ function CodeStep({
   onError,
 }: {
   phone: string;
-  next: string;
+  verify: (phone: string, code: string) => Promise<Outcome>;
   resendAt: number;
   resending: boolean;
   onResend: () => void;
@@ -109,12 +154,12 @@ function CodeStep({
   const verify = (value: string) =>
     startTransition(async () => {
       onError(null);
-      const res = await verifyCode(phone, value, next);
+      const res = await check(phone, value);
       // On success without a name to collect, the action redirects and we never get here.
       if (!res.ok) {
         setCode("");
         onError(res.message);
-      } else onNeedsName();
+      } else if (res.needsName) onNeedsName();
     });
 
   return (

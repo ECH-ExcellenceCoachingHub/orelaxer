@@ -41,6 +41,31 @@ void main() {
     expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('1')), findsOneWidget); // badge
   });
 
+  testWidgets('signs in with Firebase when the API says so', (tester) async {
+    final firebase = FakePhoneVerifier();
+    final backend = await startApp(tester, phoneVerifier: firebase, setup: (b) => b.signIn = 'firebase');
+    await tester.tap(addButtonFor('Rice'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), '0768 123 456');
+    await tester.tap(find.text('Send code'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a Rwandan mobile number, for example 078 812 3456.'), findsOneWidget);
+    expect(firebase.sentTo, isEmpty);
+
+    await tester.enterText(find.byType(TextField), '0788 123 456');
+    await tester.tap(find.text('Send code'));
+    await tester.pumpAndSettle();
+    expect(firebase.sentTo, ['+250788123456']);
+    expect(find.text('We sent a code to 0788 123 456.'), findsOneWidget);
+
+    await enterCode(tester, '000000');
+    expect(find.text('That code is wrong. Check the SMS and try again.'), findsOneWidget);
+    await enterCode(tester, '654321');
+    expect(backend.basket, {'p1': 1});
+    expect(backend.requests.where((r) => r.contains('/otp/')), isEmpty);
+  });
+
   testWidgets('search with no results says so (SY-005)', (tester) async {
     await startApp(tester);
     await tester.enterText(find.byType(SearchBar), 'zzz');
@@ -199,6 +224,31 @@ void main() {
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('Sign in').last, findsOneWidget);
+  });
+
+  testWidgets('an account can be deleted from the Orders tab, after confirming', (tester) async {
+    final backend = await startApp(tester, signedIn: true);
+    await tester.tap(find.text('Orders').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete your account?'), findsOneWidget);
+    await tester.tap(find.text('Keep my account'));
+    await tester.pumpAndSettle();
+    expect(backend.accountDeleted, isFalse);
+
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete account'));
+    await tester.pumpAndSettle();
+    expect(backend.accountDeleted, isTrue);
+    expect(find.text('Your account has been deleted.'), findsOneWidget);
+    expect(find.text('Sign out'), findsNothing);
   });
 
   testWidgets('a session the API ended shows the notice (SY-011)', (tester) async {

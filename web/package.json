@@ -12,6 +12,7 @@
     "check": "npm run lint && tsc --noEmit && npm test"
   },
   "dependencies": {
+    "firebase": "^12.19.0",
     "leaflet": "^1.9.4",
     "motion": "^15.0.2",
     "next": "16.5.1",

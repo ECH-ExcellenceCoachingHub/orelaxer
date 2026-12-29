@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'api/api_client.dart';
 import 'api/models.dart';
+import 'api/phone_verifier.dart';
 import 'l10n/app_localizations.dart';
 
 /// The message to show for something that went wrong.
@@ -12,6 +13,17 @@ String errorMessage(BuildContext context, Object error) {
   final l = L.of(context);
   if (error is ApiException) return error.isNetwork ? l.networkError : error.message;
   if (error is SignedOutException) return l.sessionEnded;
+  if (error is PhoneSignInException) {
+    return switch (error.error) {
+      PhoneSignInError.badPhone => l.signInBadPhone,
+      PhoneSignInError.wrongCode => l.signInWrongCode,
+      PhoneSignInError.codeExpired => l.signInCodeExpired,
+      PhoneSignInError.tooMany => l.signInTooMany,
+      PhoneSignInError.smsLimit => l.signInSmsLimit,
+      PhoneSignInError.unavailable => l.signInUnavailable,
+      PhoneSignInError.failed => l.signInFailed,
+    };
+  }
   return l.genericError;
 }
 

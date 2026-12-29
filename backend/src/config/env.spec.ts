@@ -24,6 +24,31 @@ describe('validateEnv', () => {
     );
   });
 
+  it('signs in with Firebase in production without an SMS company', () => {
+    const env = validateEnv({
+      ...TEST_ENV,
+      NODE_ENV: 'production',
+      SIGN_IN: 'firebase',
+      FIREBASE_PROJECT_ID: 'orelaxer',
+      SMS_PROVIDER: 'none',
+      PAYMENT_PROVIDER: 'itecpay',
+      ITECPAY_API_KEY_MOBILE_MONEY: 'k',
+    });
+    expect(env.SIGN_IN).toBe('firebase');
+  });
+
+  it('needs the Firebase project for Firebase sign-in', () => {
+    expect(() => validateEnv({ ...TEST_ENV, SIGN_IN: 'firebase' })).toThrow(
+      /FIREBASE_PROJECT_ID/,
+    );
+  });
+
+  it('refuses SMS sign-in with no SMS provider', () => {
+    expect(() => validateEnv({ ...TEST_ENV, SMS_PROVIDER: 'none' })).toThrow(
+      /SMS_PROVIDER/,
+    );
+  });
+
   it('uses fake payments outside production unless told otherwise', () => {
     expect(
       validateEnv({ ...TEST_ENV, NODE_ENV: 'development' }).PAYMENT_PROVIDER,

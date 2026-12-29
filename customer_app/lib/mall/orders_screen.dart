@@ -23,6 +23,34 @@ class _OrdersScreenState extends State<OrdersScreen> {
         _orders = AppScope.of(context).api.orders();
       });
 
+  /// Play Store requirement: customers can delete their account in the app.
+  Future<void> _confirmDelete(BuildContext context) async {
+    final l = L.of(context);
+    final api = AppScope.of(context).api;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.deleteAccountTitle),
+        content: Text(l.deleteAccountBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l.keepAccount)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error, foregroundColor: Theme.of(context).colorScheme.onError),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l.deleteAccount),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !context.mounted) return;
+    try {
+      await api.deleteAccount();
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.accountDeleted)));
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -38,6 +66,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
             title: Text(l.ordersTitle),
             actions: [
               if (signedIn) TextButton(onPressed: () => scope.api.signOut(), child: Text(l.signOut)),
+              if (signedIn)
+                PopupMenuButton<void>(
+                  tooltip: l.accountMenu,
+                  itemBuilder: (_) => [PopupMenuItem(onTap: () => _confirmDelete(context), child: Text(l.deleteAccount))],
+                ),
               const SizedBox(width: OrxSpace.s2),
             ],
           ),

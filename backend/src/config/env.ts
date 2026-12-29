@@ -45,8 +45,23 @@ export const envSchema = z
     /** Minimum wait before another code can be sent to the same phone. */
     OTP_RESEND_SECONDS: z.coerce.number().int().nonnegative().default(60),
 
-    /** Where sign-in codes go. "console" logs them and is refused in production. */
-    SMS_PROVIDER: z.enum(['console']).default('console'),
+    /**
+     * How customers and drivers prove their phone number. "sms": the API sends
+     * its own codes through SMS_PROVIDER. "firebase": Firebase Authentication
+     * sends and checks the code, and the API accepts its ID token
+     * (POST /v1/auth/firebase). Needs FIREBASE_PROJECT_ID.
+     */
+    SIGN_IN: z.enum(['sms', 'firebase']).default('sms'),
+    /** The Firebase project whose ID tokens are accepted, e.g. "orelaxer". */
+    FIREBASE_PROJECT_ID: z.string().min(1).optional(),
+
+    /**
+     * Where text messages go (sign-in codes when SIGN_IN=sms, delivery and
+     * weekly basket messages). "console" logs them and is refused in
+     * production. "none" drops them, which suits SIGN_IN=firebase until an
+     * SMS company is connected.
+     */
+    SMS_PROVIDER: z.enum(['console', 'none']).default('console'),
 
     /**
      * Who collects payments. "fake" approves in development and tests (a payer
@@ -109,6 +124,21 @@ export const envSchema = z
         path: ['SMS_PROVIDER'],
         message:
           'The console SMS provider prints sign-in codes to the log and cannot run in production.',
+      });
+    }
+    if (env.SIGN_IN === 'sms' && env.SMS_PROVIDER === 'none') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SMS_PROVIDER'],
+        message:
+          'Nobody could sign in: SIGN_IN=sms needs an SMS provider. Use SIGN_IN=firebase, or another SMS_PROVIDER.',
+      });
+    }
+    if (env.SIGN_IN === 'firebase' && !env.FIREBASE_PROJECT_ID) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['FIREBASE_PROJECT_ID'],
+        message: 'SIGN_IN=firebase needs FIREBASE_PROJECT_ID.',
       });
     }
     if (env.NODE_ENV === 'production' && provider === 'fake') {

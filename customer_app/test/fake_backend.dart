@@ -37,6 +37,10 @@ class FakeBackend {
   final basket = <String, int>{};
   final orders = <Map<String, Object?>>[];
 
+  /// GET /v1/auth/methods: "sms" (codes from this API) or "firebase".
+  String signIn = 'sms';
+  bool accountDeleted = false;
+
   /// What GET /v1/orders/{id}/tracking answers, by order id; a missing entry is 404.
   final tracking = <String, Map<String, Object?>>{};
   final _refresh = <String, bool>{}; // token -> still valid
@@ -84,7 +88,14 @@ class FakeBackend {
     }
 
     // Auth
+    if (path == '/v1/auth/methods') return json({'signIn': signIn, 'firebaseProjectId': signIn == 'firebase' ? 'orelaxer' : null});
+    if (path == '/v1/auth/firebase') {
+      if (signIn != 'firebase') return error(404, 'This way of signing in is turned off.');
+      if (body['idToken'] != 'firebase:+250788123456') return error(401, 'That sign-in has expired or could not be checked.');
+      return json({..._issue(), 'user': _user(), 'needsOnboarding': userName == null});
+    }
     if (path == '/v1/auth/otp/request') {
+      if (signIn != 'sms') return error(404, 'This way of signing in is turned off.');
       lastCode = '123456';
       return json({'phone': '+250788123456', 'expiresInSeconds': 300, 'resendInSeconds': 60});
     }
@@ -106,6 +117,14 @@ class FakeBackend {
     if (!authed) return error(401, 'Sign in to continue.');
 
     if (path == '/v1/me' && r.method == 'GET') return json(_user());
+    if (path == '/v1/me' && r.method == 'DELETE') {
+      if (orders.any((o) => o['paymentStatus'] == 'paid' && o['deliveryStatus'] != 'delivered')) {
+        return error(409, 'You have a payment in progress or an order on its way. You can delete your account once it has been delivered.');
+      }
+      accountDeleted = true;
+      userName = null;
+      return http.Response('', 204);
+    }
     if (path == '/v1/me' && r.method == 'PATCH') {
       userName = body['name'] as String?;
       return json(_user());

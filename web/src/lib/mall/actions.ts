@@ -131,6 +131,23 @@ export async function verifyCode(phone: string, code: string, next: string): Pro
   redirect(safeNext(next));
 }
 
+/** SIGN_IN=firebase: Firebase checked the code; swap its ID token for our session. */
+export async function firebaseSignIn(idToken: string, next: string): Promise<Result<{ needsName: true }>> {
+  const ua = (await headers()).get("user-agent");
+  const res = await api<Session>("/v1/auth/firebase", {
+    method: "POST",
+    body: { idToken },
+    headers: ua ? { "user-agent": ua } : {},
+  });
+  if (!res.ok) return { ok: false, reason: "error", message: res.message };
+
+  const jar = await cookies();
+  for (const c of sessionCookies(res.data)) jar.set(c);
+  jar.delete(ENDED_COOKIE);
+  if (res.data.needsOnboarding) return { ok: true, needsName: true };
+  redirect(safeNext(next));
+}
+
 export async function saveName(name: string, next: string): Promise<Failure> {
   const clean = name.trim();
   if (clean.length < 2) return { ok: false, reason: "error", message: "Enter your name." };

@@ -29,6 +29,18 @@ describe.skipIf(noTestDb)('auth (e2e)', () => {
       .expect(200, { status: 'ok', database: 'ok' });
   });
 
+  it('says which sign-in to show, and keeps Firebase sign-in off', async () => {
+    await t
+      .http()
+      .get('/v1/auth/methods')
+      .expect(200, { signIn: 'sms', firebaseProjectId: null });
+    await t
+      .http()
+      .post('/v1/auth/firebase')
+      .send({ idToken: 'x'.repeat(40) })
+      .expect(404);
+  });
+
   it('rejects a non-Rwandan phone', async () => {
     await t
       .http()
@@ -132,5 +144,35 @@ describe.skipIf(noTestDb)('auth (e2e)', () => {
       .post('/v1/auth/refresh')
       .send({ refreshToken: again.refreshToken })
       .expect(401);
+  });
+
+  it('deletes an account: the number starts afresh, old sessions end', async () => {
+    const deleting = '+250788555222';
+    const first = await t.signIn(deleting);
+    const id = first.user.id as string;
+    await t
+      .http()
+      .patch('/v1/me')
+      .set(bearer(first))
+      .send({ name: 'Delete Me' })
+      .expect(200);
+
+    await t.http().delete('/v1/me').set(bearer(first)).expect(204);
+    await t
+      .http()
+      .post('/v1/auth/refresh')
+      .send({ refreshToken: first.refreshToken })
+      .expect(401);
+
+    const again = await t.signIn(deleting);
+    expect(again.needsOnboarding).toBe(true);
+    expect(again.user.id).not.toBe(id);
+    const gone = await t.prisma.user.findUniqueOrThrow({
+      where: { id },
+    });
+    expect(gone).toMatchObject({
+      name: null,
+      phone: `deleted:${id}`,
+    });
   });
 });

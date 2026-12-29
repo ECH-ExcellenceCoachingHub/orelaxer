@@ -289,5 +289,18 @@
   "trackReasonOther": "the driver couldn't complete it",
   "trackCallFailed": "Couldn't open the phone app. Call {phone}.",
   "@trackCallFailed": {"placeholders": {"phone": {"type": "String"}}},
+  "signInBadPhone": "Enter a Rwandan mobile number, for example 078 812 3456.",
+  "signInWrongCode": "That code is wrong. Check the SMS and try again.",
+  "signInCodeExpired": "That code has expired. Send a new code.",
+  "signInTooMany": "Too many tries. Wait a few minutes, then try again.",
+  "signInSmsLimit": "We can't send more codes right now. Please try again later.",
+  "signInUnavailable": "Sign-in isn't available in this version of the app. Please update it.",
+  "signInFailed": "We couldn't send or check the code. Check your connection and try again.",
+  "accountMenu": "Account",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "We remove your name and phone number, cancel your weekly baskets and sign you out. Past orders stay in our records for accounting, no longer linked to you. This can't be undone.",
+  "keepAccount": "Keep my account",
+  "accountDeleted": "Your account has been deleted.",
   "back": "Back"
 }

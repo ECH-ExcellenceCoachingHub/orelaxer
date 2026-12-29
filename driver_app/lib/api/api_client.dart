@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'models.dart';
+import 'phone_verifier.dart';
 import 'session.dart';
 
 /// Base URL of the ORELAXER API. Set with --dart-define=ORX_API_URL=...
@@ -34,11 +35,15 @@ class SignedOutException implements Exception {
 /// and a refused refresh ends the session. The transport matches the
 /// customer app's client.
 class ApiClient {
-  ApiClient({required this.session, String baseUrl = apiUrlFromEnvironment, http.Client? client})
+  ApiClient({required this.session, String baseUrl = apiUrlFromEnvironment, http.Client? client, this.phoneVerifier})
       : baseUrl = baseUrl.replaceFirst(RegExp(r'/$'), ''),
         _http = client ?? http.Client();
 
   final Session session;
+
+  /// Firebase phone sign-in, used when the API says SIGN_IN=firebase.
+  final PhoneVerifier? phoneVerifier;
+  String? _signIn;
   final String baseUrl;
   final http.Client _http;
   Future<bool>? _refreshing;
@@ -47,13 +52,41 @@ class ApiClient {
 
   /* ── Sign-in ────────────────────────────────────────────────────────── */
 
+  /// "sms" (the API sends codes) or "firebase". Asked once per launch.
+  Future<String> signInMethod() async {
+    if (_signIn != null) return _signIn!;
+    try {
+      return _signIn = (await _send('GET', '/v1/auth/methods') as Json)['signIn'] as String? ?? 'sms';
+    } on ApiException catch (e) {
+      if (e.status == 404) return _signIn = 'sms'; // an API from before Firebase sign-in
+      rethrow;
+    }
+  }
+
+  PhoneVerifier get _verifier => phoneVerifier ?? (throw const PhoneSignInException(PhoneSignInError.unavailable));
+
+  /// Firebase allows a new code after this long.
+  static const firebaseResendSeconds = 60;
+
   Future<({String phone, int resendInSeconds})> requestCode(String phone) async {
+    if (await signInMethod() == 'firebase') {
+      final e164 = toRwandaE164(phone);
+      if (e164 == null) throw const PhoneSignInException(PhoneSignInError.badPhone);
+      await _verifier.send(e164);
+      return (phone: e164, resendInSeconds: firebaseResendSeconds);
+    }
     final j = await _send('POST', '/v1/auth/otp/request', body: {'phone': phone}) as Json;
     return (phone: j['phone'] as String, resendInSeconds: j['resendInSeconds'] as int);
   }
 
   Future<void> verifyCode(String phone, String code) async {
-    final j = await _send('POST', '/v1/auth/otp/verify', body: {'phone': phone, 'code': code}) as Json;
+    final Json j;
+    if (await signInMethod() == 'firebase') {
+      final idToken = await _verifier.confirm(code);
+      j = await _send('POST', '/v1/auth/firebase', body: {'idToken': idToken}) as Json;
+    } else {
+      j = await _send('POST', '/v1/auth/otp/verify', body: {'phone': phone, 'code': code}) as Json;
+    }
     await session.saveTokens(j);
     session.signedInAs(DriverUser.fromJson(j['user'] as Json));
   }

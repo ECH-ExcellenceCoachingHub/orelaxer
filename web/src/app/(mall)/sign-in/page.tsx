@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/orx";
 import { SignInFlow } from "@/components/mall/SignInFlow";
-import { getMe, sessionEnded } from "@/lib/mall/account";
+import { getMe, getSignInMethod, sessionEnded } from "@/lib/mall/account";
 import { safeNext } from "@/lib/mall/cookies";
 import { mallText } from "@/lib/mall/text";
 
@@ -32,5 +32,5 @@ async function SignInBody({ searchParams }: PageProps<"/sign-in">) {
   const me = await getMe();
   // Signed in but no name yet: stay here so the flow can ask for it.
   if (me?.name) redirect(next);
-  return <SignInFlow next={next} ended={!me && (await sessionEnded())} needsName={!!me} />;
+  return <SignInFlow next={next} ended={!me && (await sessionEnded())} needsName={!!me} method={await getSignInMethod()} />;
 }

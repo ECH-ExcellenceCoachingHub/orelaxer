@@ -108,6 +108,27 @@
         ]
       }
     },
+    "/v1/auth/methods": {
+      "get": {
+        "operationId": "AuthController_methods",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInMethodsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/v1/auth/otp/request": {
       "post": {
         "operationId": "AuthController_requestOtp",
@@ -158,6 +179,46 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/VerifyOtpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/firebase": {
+      "post": {
+        "operationId": "AuthController_firebaseSignIn",
+        "parameters": [
+          {
+            "name": "user-agent",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirebaseSignInDto"
               }
             }
           }
@@ -2736,6 +2797,27 @@
           }
         }
       },
+      "SignInMethodsDto": {
+        "type": "object",
+        "properties": {
+          "signIn": {
+            "type": "string",
+            "enum": [
+              "sms",
+              "firebase"
+            ],
+            "description": "sms: POST otp/request then otp/verify. firebase: sign in with Firebase phone authentication, then POST /v1/auth/firebase."
+          },
+          "firebaseProjectId": {
+            "type": "object",
+            "nullable": true,
+            "example": "orelaxer"
+          }
+        },
+        "required": [
+          "signIn"
+        ]
+      },
       "RequestOtpDto": {
         "type": "object",
         "properties": {
@@ -2822,6 +2904,18 @@
           "refreshTokenExpiresAt",
           "user",
           "needsOnboarding"
+        ]
+      },
+      "FirebaseSignInDto": {
+        "type": "object",
+        "properties": {
+          "idToken": {
+            "type": "string",
+            "description": "The Firebase ID token after phone sign-in."
+          }
+        },
+        "required": [
+          "idToken"
         ]
       },
       "RefreshDto": {

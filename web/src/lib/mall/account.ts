@@ -16,6 +16,14 @@ export async function accessToken(): Promise<string | null> {
 }
 
 /** True for a minute after the API ended the session (SY-011). */
+export type SignInMethod = "sms" | "firebase";
+
+/** Which sign-in the API runs: its own SMS codes, or Firebase phone sign-in. */
+export async function getSignInMethod(): Promise<SignInMethod> {
+  const res = await api<{ signIn: SignInMethod }>("/v1/auth/methods");
+  return res.ok && res.data.signIn === "firebase" ? "firebase" : "sms";
+}
+
 export async function sessionEnded(): Promise<boolean> {
   return (await cookies()).has(ENDED_COOKIE);
 }

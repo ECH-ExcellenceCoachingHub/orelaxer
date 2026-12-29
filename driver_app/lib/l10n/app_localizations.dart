@@ -518,6 +518,48 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Sharing your location until you finish the trip.'**
   String get trackingNoticeText;
+
+  /// No description provided for @signInBadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a Rwandan mobile number, for example 078 812 3456.'**
+  String get signInBadPhone;
+
+  /// No description provided for @signInWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong. Check the SMS and try again.'**
+  String get signInWrongCode;
+
+  /// No description provided for @signInCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Send a new code.'**
+  String get signInCodeExpired;
+
+  /// No description provided for @signInTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a few minutes, then try again.'**
+  String get signInTooMany;
+
+  /// No description provided for @signInSmsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t send more codes right now. Please try again later.'**
+  String get signInSmsLimit;
+
+  /// No description provided for @signInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in isn\'t available in this version of the app. Please update it.'**
+  String get signInUnavailable;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send or check the code. Check your connection and try again.'**
+  String get signInFailed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

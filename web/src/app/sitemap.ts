@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/about", 0.6, "monthly", ["volcanoes-ridge-view"]),
     entry("/credits", 0.2, "yearly"),
     entry("/privacy", 0.2, "yearly"),
+    entry("/delete-account", 0.1, "yearly"),
     entry("/terms", 0.2, "yearly"),
   ];
 }

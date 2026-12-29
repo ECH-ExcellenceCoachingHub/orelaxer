@@ -192,7 +192,12 @@ Use `start:prod` (`node dist/main.js`), never `npm run start`: `nest start` comp
 
 `db:deploy` applies new migrations on each deploy; it never resets data. The API listens on `PORT`, which Render sets.
 
-Set the same variables as `.env.example`, with the real values. Until a real SMS provider is added, leave `NODE_ENV` unset: with `NODE_ENV=production` the API refuses to start, because the only SMS provider prints sign-in codes to the log. In that state, set `PAYMENT_PROVIDER=itecpay` explicitly, since outside production it defaults to the fake gateway, which approves every payment.
+Set the same variables as `.env.example`, with the real values, and:
+
+- `NODE_ENV=production`
+- `SIGN_IN=firebase` and `FIREBASE_PROJECT_ID=orelaxer`: Firebase sends and checks sign-in codes. The API needs no Firebase key, only the project id.
+- `SMS_PROVIDER=none`: no SMS company is connected yet, so delivery and weekly basket messages are not sent. The console provider is refused in production because it prints messages to the log.
+- `PAYMENT_PROVIDER=itecpay` (the default in production).
 
 ## Rules
 

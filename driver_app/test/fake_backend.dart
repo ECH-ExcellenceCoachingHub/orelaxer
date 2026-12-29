@@ -25,6 +25,9 @@ class FakeBackend {
   bool offline = false;
 
   String? lastCode;
+
+  /// GET /v1/auth/methods: "sms" (codes from this API) or "firebase".
+  String signIn = 'sms';
   String? _phone;
   final _refresh = <String, String>{}; // token -> phone
   final _access = <String, String>{}; // token -> phone
@@ -106,7 +109,17 @@ class FakeBackend {
       return {'accessToken': access, 'accessTokenExpiresIn': 900, 'refreshToken': refresh, 'refreshTokenExpiresAt': now};
     }
 
+    if (r.method == 'GET' && path == '/v1/auth/methods') return json({'signIn': signIn, 'firebaseProjectId': signIn == 'firebase' ? 'orelaxer' : null});
+    if (r.method == 'POST' && path == '/v1/auth/firebase') {
+      final token = body['idToken'] as String;
+      if (signIn != 'firebase') return error(404, 'This way of signing in is turned off.');
+      if (!token.startsWith('firebase:+250')) return error(401, 'That sign-in has expired or could not be checked.');
+      _phone = token.substring('firebase:'.length);
+      final user = users[_phone] ?? {'id': 'u-new', 'phone': _phone, 'name': null, 'role': 'customer'};
+      return json({...tokens(_phone!), 'user': user, 'needsOnboarding': false});
+    }
     if (r.method == 'POST' && path == '/v1/auth/otp/request') {
+      if (signIn != 'sms') return error(404, 'This way of signing in is turned off.');
       final raw = (body['phone'] as String).replaceAll(' ', '');
       _phone = raw.startsWith('0') ? '+250${raw.substring(1)}' : raw;
       lastCode = '123456';

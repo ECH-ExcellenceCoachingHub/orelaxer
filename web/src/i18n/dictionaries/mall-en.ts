@@ -201,6 +201,13 @@ export const mallEn = {
     terms: "By continuing you agree to our {terms} and {privacy}.",
     termsLink: "terms",
     privacyLink: "privacy policy",
+    // Firebase sign-in (SIGN_IN=firebase)
+    badPhone: "Enter a Rwandan mobile number, for example 078 812 3456.",
+    wrongCode: "That code is wrong. Check the SMS and try again.",
+    codeExpired: "That code has expired. Send a new code.",
+    tooMany: "Too many tries. Wait a few minutes, then try again.",
+    smsLimit: "We can't send more codes right now. Please try again later.",
+    sendFailed: "We couldn't send the code. Check your connection and try again.",
   },
   weekly: {
     title: "Weekly basket",

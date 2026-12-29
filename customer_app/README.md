@@ -56,6 +56,31 @@ Once an order is paid (and not cancelled), its screen shows the delivery from `G
 
 The screen checks again every 30 seconds while the delivery is scheduled, assigned or on the way, and stops when the app is in the background. Pulling down refreshes it at once. Opening the phone app and maps needs the `tel` and `https` entries in `<queries>` (Android) and `LSApplicationQueriesSchemes` (iOS).
 
+## Sign-in
+
+The API decides how codes are sent (`GET /v1/auth/methods`):
+- `sms`: the API sends its own codes. In development they appear in the API log.
+- `firebase`: Firebase phone sign-in sends and checks the code (`lib/api/firebase_phone_verifier.dart`), and the app swaps Firebase's ID token for an ORELAXER session (`POST /v1/auth/firebase`). Firebase starts only when someone signs in.
+
+Firebase needs `android/app/google-services.json` (committed; the values are not secret) and, for iOS, `ios/Runner/GoogleService-Info.plist` (not added yet). Each signing key's SHA-1 and SHA-256 must be listed for the Android app in the Firebase console: the debug key, the upload key, and Google Play's app signing key.
+
+For testing, add numbers under Firebase console → Authentication → Sign-in method → Phone → Phone numbers for testing. They get a fixed code and never send an SMS.
+
+## Release (Google Play)
+
+1. The upload key lives outside the repo, in `D:\orelaxer-secrets\orelaxer-customer-upload.jks`, with its passwords in `android/key.properties` (git ignores it; a copy sits next to the key). Keep both safe: every update must be signed with this key. Without `key.properties`, release builds fall back to the debug key, which the Play Store refuses.
+2. Raise `version` in `pubspec.yaml` for every upload (`1.0.1+2`: the number after `+` must always go up).
+3. Build:
+
+   ```sh
+   flutter build appbundle --release
+   ```
+
+   Release builds call the live API (`https://orelaxerbackend.onrender.com`) unless `--dart-define=ORX_API_URL=...` says otherwise. The file to upload is `build/app/outputs/bundle/release/app-release.aab`.
+4. After the first upload, copy the SHA-1 and SHA-256 of Play's **app signing key** (Play Console → Test and release → App integrity) into the Firebase console, or phone sign-in fails for people who install from the Play Store.
+
+The app icon comes from the brand's Kivu Blue icon tile (`assets/brand/app_icon.png`, settings in `flutter_launcher_icons.yaml`). Regenerate with `dart run flutter_launcher_icons`.
+
 ## Checks
 
 ```sh
