@@ -160,10 +160,27 @@ class StayType {
   );
 }
 
-class TransportService {
-  const TransportService({required this.slug, required this.name, required this.summary, required this.details, required this.image});
+/// One of the website's six services ("Our services"); [href] is its website page.
+class TravelService {
+  const TravelService({required this.slug, required this.name, required this.summary, required this.href, required this.icon, required this.image});
 
-  final String slug, name, summary;
+  final String slug, name, summary, href, icon;
+  final TravelImage image;
+
+  factory TravelService.fromJson(Map<String, dynamic> j) => TravelService(
+    slug: j['slug'] as String,
+    name: j['name'] as String,
+    summary: (j['summary'] ?? '') as String,
+    href: (j['href'] ?? '') as String,
+    icon: (j['icon'] ?? '') as String,
+    image: TravelImage.fromJson(j['image'] as Map<String, dynamic>),
+  );
+}
+
+class TransportService {
+  const TransportService({required this.slug, required this.name, required this.summary, required this.details, required this.image, this.icon = ''});
+
+  final String slug, name, summary, icon;
   final List<String> details;
   final TravelImage image;
 
@@ -172,6 +189,7 @@ class TransportService {
     name: j['name'] as String,
     summary: (j['summary'] ?? '') as String,
     details: _strings(j['details']),
+    icon: (j['icon'] ?? '') as String,
     image: TravelImage.fromJson(j['image'] as Map<String, dynamic>),
   );
 }
@@ -236,6 +254,7 @@ class TravelContent {
     required this.arrangements,
     required this.budgets,
     required this.luggage,
+    this.services = const [],
     required this.destinations,
     required this.experiences,
     required this.stays,
@@ -246,6 +265,7 @@ class TravelContent {
 
   final String siteUrl, whatsappNumber, email, permitNote;
   final List<String> interests, travelStyles, arrangements, budgets, luggage;
+  final List<TravelService> services;
   final List<Destination> destinations;
   final List<Experience> experiences;
   final List<StayType> stays;
@@ -266,6 +286,7 @@ class TravelContent {
     arrangements: _strings(j['arrangements']),
     budgets: _strings(j['budgets']),
     luggage: _strings(j['luggage']),
+    services: _list(j['services'], TravelService.fromJson),
     destinations: _list(j['destinations'], Destination.fromJson),
     experiences: _list(j['experiences'], Experience.fromJson),
     stays: _list(j['stays'], StayType.fromJson),

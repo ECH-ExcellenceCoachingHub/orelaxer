@@ -446,3 +446,16 @@ class NotesField extends StatelessWidget {
     );
   }
 }
+
+/// The website's icon names as Material icons.
+IconData travelIcon(String name) => switch (name) {
+  'flight' => Icons.flight_land_outlined,
+  'transport' => Icons.directions_car_outlined,
+  'safari' => Icons.airport_shuttle_outlined,
+  'location' => Icons.place_outlined,
+  'planning' => Icons.map_outlined,
+  'trekking' => Icons.hiking_outlined,
+  'stay' => Icons.hotel_outlined,
+  'support' => Icons.support_agent_outlined,
+  _ => Icons.explore_outlined,
+};

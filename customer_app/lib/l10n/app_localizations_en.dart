@@ -1683,4 +1683,17 @@ class LEn extends L {
 
   @override
   String get statusWeeklyDeliveryMissed => 'Not delivered';
+
+  @override
+  String get servicesEyebrow => 'Our services';
+
+  @override
+  String get servicesTitle => 'One trusted partner.';
+
+  @override
+  String get servicesIntro =>
+      'Everything you need for Rwanda, arranged by one local team: where to go, what to do, where to stay and how to get there.';
+
+  @override
+  String get seeAll => 'See all';
 }

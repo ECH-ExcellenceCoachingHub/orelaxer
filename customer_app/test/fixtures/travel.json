@@ -40,7 +40,140 @@
   "Heavy: extra or oversized bags",
   "Special: equipment, bikes or wheelchair"
  ],
- "services": [],
+ "services": [
+  {
+   "slug": "destinations",
+   "name": "Destinations",
+   "summary": "Honest advice on where to go and how to combine it, from the volcanoes to the lakes.",
+   "points": [
+    "Route planning across Rwanda",
+    "Seasonal guidance",
+    "Realistic travel times"
+   ],
+   "icon": "location",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fburera-islands.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fburera-islands.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/burera-islands.jpg",
+    "width": 2400,
+    "height": 1600,
+    "alt": "Small green islands scattered across Lake Burera with terraced hills along the shore",
+    "caption": "The islands of Lake Burera",
+    "credit": "Olivier wood"
+   },
+   "href": "/discover"
+  },
+  {
+   "slug": "experiences",
+   "name": "Experiences",
+   "summary": "Gorilla trekking, safaris, boat trips, culture and adventure, arranged with permits and timings in hand.",
+   "points": [
+    "Permit applications",
+    "Guides and activities",
+    "Sensible daily pacing"
+   ],
+   "icon": "trekking",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-susa-portrait.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-susa-portrait.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/gorilla-susa-portrait.jpg",
+    "width": 2400,
+    "height": 1600,
+    "alt": "A mountain gorilla looks towards the camera through wet green foliage",
+    "caption": "Susa group, Volcanoes National Park",
+    "credit": "Emmanuelkwizera"
+   },
+   "href": "/experiences"
+  },
+  {
+   "slug": "accommodation",
+   "name": "Accommodation",
+   "summary": "Stays matched to your style and budget, from lodges and lakeside resorts to apartments and guesthouses.",
+   "points": [
+    "Shortlists with honest pros and cons",
+    "Reservations handled",
+    "Special requests passed on"
+   ],
+   "icon": "stay",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkivu-palms-view.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkivu-palms-view.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/kivu-palms-view.jpg",
+    "width": 2400,
+    "height": 1350,
+    "alt": "Tall palm trees framing islands on Lake Kivu beyond terracotta rooftops",
+    "caption": "Lake Kivu from a hotel garden in Karongi",
+    "credit": "Score Beethoven"
+   },
+   "href": "/accommodation"
+  },
+  {
+   "slug": "transportation",
+   "name": "Transportation",
+   "summary": "Airport transfers, private vehicles, chauffeurs and intercity transfers, all coordinated with your plans.",
+   "points": [
+    "Airport meet-and-greet",
+    "Drivers who know the roads",
+    "Luggage moved between stays"
+   ],
+   "icon": "transport",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Froad-kivu-belt-aerial.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Froad-kivu-belt-aerial.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/road-kivu-belt-aerial.jpg",
+    "width": 2400,
+    "height": 1600,
+    "alt": "Aerial view of a road winding along steep green hillsides",
+    "caption": "The Kivu Belt road from above",
+    "credit": "Emmanuelkwizera"
+   },
+   "href": "/transport"
+  },
+  {
+   "slug": "planning",
+   "name": "Travel planning",
+   "summary": "One itinerary that brings everything together, with a clear quotation before you commit.",
+   "points": [
+    "Personal itinerary",
+    "Clear, itemised quotation",
+    "One point of contact"
+   ],
+   "icon": "planning",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fhills-mist.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fhills-mist.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/hills-mist.jpg",
+    "width": 2400,
+    "height": 1600,
+    "alt": "Mist filling the valleys between layered blue hills",
+    "caption": "The land of a thousand hills",
+    "credit": "Emile Maurice"
+   },
+   "href": "/plan"
+  },
+  {
+   "slug": "support",
+   "name": "Visitor support",
+   "summary": "A local team on WhatsApp throughout your journey, for changes, questions and reassurance.",
+   "points": [
+    "On-trip WhatsApp support",
+    "Local tips and etiquette",
+    "Help when plans change"
+   ],
+   "icon": "support",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkivu-terrace-view.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkivu-terrace-view.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/kivu-terrace-view.jpg",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A wooden deckchair on a hillside terrace overlooking a green island on Lake Kivu",
+    "caption": "A terrace above Lake Kivu, Karongi",
+    "credit": "Adam Jones from Kelowna, BC, Canada"
+   },
+   "href": "/contact"
+  }
+ ],
  "destinations": [
   {
    "slug": "volcanoes-national-park",

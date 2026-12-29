@@ -1704,4 +1704,17 @@ class LRw extends L {
 
   @override
   String get statusWeeklyDeliveryMissed => 'Not delivered';
+
+  @override
+  String get servicesEyebrow => 'Serivisi zacu';
+
+  @override
+  String get servicesTitle => 'Umufatanyabikorwa umwe wizewe.';
+
+  @override
+  String get servicesIntro =>
+      'Ibyo ukeneye byose mu Rwanda, bitegurwa n\'itsinda rimwe ryo mu Rwanda: aho kujya, ibyo gukora, aho gucumbika n\'uko uhagera.';
+
+  @override
+  String get seeAll => 'Reba byose';
 }

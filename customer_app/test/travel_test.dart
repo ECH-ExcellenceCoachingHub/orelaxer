@@ -262,6 +262,19 @@ void main() {
       expect(message, contains('Travel style: Comfort'));
     });
 
+    testWidgets('shows the services and car hire, and opens the transport form with that service chosen', (tester) async {
+      await startApp(tester, tall: true);
+      await openTravel(tester);
+      await reveal(tester, find.text('One trusted partner.'));
+      expect(find.text('Destinations'), findsWidgets);
+
+      await tapText(tester, 'Private car hire');
+      await reveal(tester, find.text('Tell us about your journey.'));
+      await reveal(tester, find.byType(DropdownButtonFormField<String>));
+      final service = tester.widget<DropdownButtonFormField<String>>(find.byType(DropdownButtonFormField<String>));
+      expect(service.initialValue, 'Private car hire');
+    });
+
     testWidgets('asks for the missing transport details before opening WhatsApp', (tester) async {
       await startApp(tester, tall: true);
       await openTravel(tester);

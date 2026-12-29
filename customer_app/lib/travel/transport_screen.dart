@@ -10,8 +10,11 @@ import 'form_messages.dart';
 /// Transport, as on the website: the services, the vehicles, and a request
 /// form that opens WhatsApp with the details filled in.
 class TransportScreen extends StatefulWidget {
-  const TransportScreen({super.key, required this.content});
+  const TransportScreen({super.key, required this.content, this.service = ''});
   final TravelContent content;
+
+  /// The service picked on the Travel tab, e.g. "Private car hire".
+  final String service;
 
   @override
   State<TransportScreen> createState() => _TransportScreenState();
@@ -24,7 +27,7 @@ class _TransportScreenState extends State<TransportScreen> {
   final _flight = TextEditingController();
   final _name = TextEditingController();
   final _notes = TextEditingController();
-  String _service = '';
+  late String _service = widget.content.transport.any((s) => s.name == widget.service) ? widget.service : '';
   String _date = '';
   String _time = '';
   int _passengers = 2;

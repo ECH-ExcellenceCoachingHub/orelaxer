@@ -3078,6 +3078,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Not delivered'**
   String get statusWeeklyDeliveryMissed;
+
+  /// No description provided for @servicesEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Our services'**
+  String get servicesEyebrow;
+
+  /// No description provided for @servicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One trusted partner.'**
+  String get servicesTitle;
+
+  /// No description provided for @servicesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you need for Rwanda, arranged by one local team: where to go, what to do, where to stay and how to get there.'**
+  String get servicesIntro;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

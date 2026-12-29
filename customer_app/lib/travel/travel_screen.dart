@@ -68,6 +68,25 @@ class _TravelScreenState extends State<TravelScreen> {
 
 void _push(BuildContext context, Widget screen) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
 
+/// Opens what the website's service page shows.
+void _openService(BuildContext context, TravelContent c, TravelService s) {
+  switch (s.href) {
+    case '/discover':
+      _push(context, DestinationListScreen(content: c));
+    case '/experiences':
+      _push(context, ExperienceListScreen(content: c));
+    case '/accommodation':
+      _push(context, StaysScreen(content: c));
+    case '/transport':
+      _push(context, TransportScreen(content: c));
+    case '/plan':
+      _push(context, PlannerScreen(content: c));
+    default:
+      // Visitor support and anything new: talk to the team.
+      openWhatsApp(context, c, generalMessage());
+  }
+}
+
 class _TravelHome extends StatelessWidget {
   const _TravelHome({required this.content});
   final TravelContent content;
@@ -111,8 +130,22 @@ class _TravelHome extends StatelessWidget {
           ),
         ),
 
+        if (c.services.isNotEmpty) ...[
+          SectionHeading(eyebrow: l.servicesEyebrow, title: l.servicesTitle, intro: l.servicesIntro),
+          TileRow(
+            children: [for (final s in c.services) TravelTile(image: s.image, title: s.name, summary: s.summary, onTap: () => _openService(context, c, s))],
+          ),
+        ],
+
         if (c.destinations.isNotEmpty) ...[
-          SectionHeading(eyebrow: l.discoverEyebrow, title: l.discoverTitle),
+          SectionHeading(
+            eyebrow: l.discoverEyebrow,
+            title: l.discoverTitle,
+            action: TextButton(
+              onPressed: () => _push(context, DestinationListScreen(content: c)),
+              child: Text(l.seeAll),
+            ),
+          ),
           TileRow(
             children: [
               for (final d in c.destinations)
@@ -128,7 +161,15 @@ class _TravelHome extends StatelessWidget {
         ],
 
         if (c.experiences.isNotEmpty) ...[
-          SectionHeading(eyebrow: l.experiencesEyebrow, title: l.experiencesTitle, intro: l.experiencesIntro),
+          SectionHeading(
+            eyebrow: l.experiencesEyebrow,
+            title: l.experiencesTitle,
+            intro: l.experiencesIntro,
+            action: TextButton(
+              onPressed: () => _push(context, ExperienceListScreen(content: c)),
+              child: Text(l.seeAll),
+            ),
+          ),
           TileRow(
             children: [
               for (final e in c.experiences)
@@ -154,15 +195,7 @@ class _TravelHome extends StatelessWidget {
             onTap: () => _push(context, StaysScreen(content: c)),
           ),
 
-        if (c.transport.isNotEmpty)
-          _ServicePanel(
-            eyebrow: l.transportEyebrow,
-            title: l.transportTitle,
-            intro: l.transportIntro,
-            image: c.transport.first.image,
-            button: l.transportRequest,
-            onTap: () => _push(context, TransportScreen(content: c)),
-          ),
+        if (c.transport.isNotEmpty) _TransportList(content: c),
 
         if (c.articles.isNotEmpty) ...[
           SectionHeading(eyebrow: l.inspirationEyebrow, title: l.inspirationTitle, intro: l.inspirationIntro),
@@ -231,6 +264,56 @@ class _ServicePanel extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Transport, as on the website: every service, car hire included; each opens
+/// the request form with that service chosen.
+class _TransportList extends StatelessWidget {
+  const _TransportList({required this.content});
+  final TravelContent content;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final c = content;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeading(eyebrow: l.transportEyebrow, title: l.transportTitle, intro: l.transportIntro),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: OrxSpace.s4),
+          child: Card(
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final t in c.transport) ...[
+                  ListTile(
+                    leading: Icon(travelIcon(t.icon)),
+                    title: Text(t.name),
+                    subtitle: Text(t.summary, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _push(context, TransportScreen(content: c, service: t.name)),
+                  ),
+                  if (t != c.transport.last) const Divider(height: 1),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: OrxSpace.s3),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: OrxSpace.s4),
+          child: OrxButton(
+            label: l.transportRequest,
+            variant: OrxButtonVariant.secondary,
+            expand: true,
+            onPressed: () => _push(context, TransportScreen(content: c)),
           ),
         ),
       ],

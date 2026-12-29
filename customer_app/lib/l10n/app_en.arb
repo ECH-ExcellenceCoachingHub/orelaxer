@@ -556,5 +556,10 @@
   "statusWeeklyDeliveryUpcoming": "Upcoming",
   "statusWeeklyDeliverySkipped": "Skipped",
   "statusWeeklyDeliveryOrdered": "Order created",
-  "statusWeeklyDeliveryMissed": "Not delivered"
+  "statusWeeklyDeliveryMissed": "Not delivered",
+
+  "servicesEyebrow": "Our services",
+  "servicesTitle": "One trusted partner.",
+  "servicesIntro": "Everything you need for Rwanda, arranged by one local team: where to go, what to do, where to stay and how to get there.",
+  "seeAll": "See all"
 }
