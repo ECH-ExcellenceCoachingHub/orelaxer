@@ -185,7 +185,7 @@ Create a Web Service with:
 | Setting | Value |
 | --- | --- |
 | Root directory | `backend` |
-| Build command | `npm ci && npm run build && npm run db:deploy` |
+| Build command | `npm ci --include=dev && npm run build && npm run db:deploy` (with `NODE_ENV=production`, npm skips the build tools unless told `--include=dev`) |
 | Start command | `npm run start:prod` |
 
 Use `start:prod` (`node dist/main.js`), never `npm run start`: `nest start` compiles TypeScript at every start and runs out of memory on a small instance. The compiled API uses about 150 MB.

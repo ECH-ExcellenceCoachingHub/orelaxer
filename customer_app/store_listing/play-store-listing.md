@@ -34,7 +34,7 @@ Sign in with your mobile number. We send you a code by SMS, so there's no passwo
 - **Category**: Shopping
 - **Contact email**: (your support email)
 - **Website**: https://orelaxer.com
-- **Privacy policy**: https://orelaxer.com/privacy
+- **Privacy policy**: https://www.orelaxer.com/privacy
 
 ## App content (Policy section)
 
@@ -42,7 +42,7 @@ Sign in with your mobile number. We send you a code by SMS, so there's no passwo
 - **App access**: Sign-in needs a phone number and an SMS code. Give reviewers a test number: in the Firebase console, Authentication → Sign-in method → Phone → Phone numbers for testing, add for example +250 788 000 001 with code 123456, and enter the same number and code under "All or some functionality is restricted".
 - **Target audience**: 18 and over.
 - **Content rating**: answer the questionnaire; the app has no violence, gambling or user-generated content. It sells goods (groceries).
-- **Account deletion**: in the app (Orders → menu → Delete account); web link: https://orelaxer.com/delete-account
+- **Account deletion**: in the app (Orders → menu → Delete account); web link: https://www.orelaxer.com/delete-account
 - **Financial features**: none of the listed ones (it isn't a bank, lender or wallet). Payments go through ITEC Pay mobile money.
 
 ## Data safety

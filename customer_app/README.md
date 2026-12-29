@@ -76,7 +76,7 @@ For testing, add numbers under Firebase console → Authentication → Sign-in m
    flutter build appbundle --release
    ```
 
-   Release builds call the live API (`https://orelaxerbackend.onrender.com`) unless `--dart-define=ORX_API_URL=...` says otherwise. The file to upload is `build/app/outputs/bundle/release/app-release.aab`.
+   Release builds call the live API (`https://api.orelaxer.com`, Render behind our own domain: some Rwandan networks block `onrender.com`) unless `--dart-define=ORX_API_URL=...` says otherwise. The file to upload is `build/app/outputs/bundle/release/app-release.aab`.
 4. After the first upload, copy the SHA-1 and SHA-256 of Play's **app signing key** (Play Console → Test and release → App integrity) into the Firebase console, or phone sign-in fails for people who install from the Play Store.
 
 The app icon comes from the brand's Kivu Blue icon tile (`assets/brand/app_icon.png`, settings in `flutter_launcher_icons.yaml`). Regenerate with `dart run flutter_launcher_icons`.

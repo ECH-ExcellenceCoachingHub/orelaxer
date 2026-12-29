@@ -9,7 +9,7 @@ import 'phone_verifier.dart';
 import 'session.dart';
 
 /// The live ORELAXER API, used by release builds (the Play Store app).
-const productionApiUrl = 'https://orelaxerbackend.onrender.com';
+const productionApiUrl = 'https://api.orelaxer.com';
 
 /// Base URL of the ORELAXER API. Set with --dart-define=ORX_API_URL=...
 /// (the Android emulator reaches the host computer at http://10.0.2.2:4000).
