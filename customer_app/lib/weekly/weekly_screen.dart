@@ -8,6 +8,7 @@ import '../mall/common.dart';
 import 'schedule.dart';
 import 'weekly_basket_screen.dart';
 import 'weekly_form_screen.dart';
+import '../mall/status_labels.dart';
 
 /// WB-001 and WB-002: how weekly baskets work, and the customer's baskets.
 class WeeklyScreen extends StatefulWidget {
@@ -133,7 +134,7 @@ class _BasketCard extends StatelessWidget {
               Text(b.name, style: t.titleMedium),
               Text('${scheduleText(l, b.frequency, b.deliveryDay)} · ${l.itemCount(b.items.fold(0, (n, i) => n + i.quantity))}', style: t.bodySmall),
               const SizedBox(height: OrxSpace.s2),
-              OrxStatusChip(status: b.status, kindLabel: l.weeklyStatusLabel),
+              OrxStatusChip(status: b.status, label: statusLabel(l, b.status), kindLabel: l.weeklyStatusLabel),
               if (b.status != RecurringStatus.cancelled) ...[
                 const SizedBox(height: OrxSpace.s2),
                 Text(when, style: t.bodyMedium),

@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_rw.dart';
 
 // ignore_for_file: type=lint
 
@@ -91,7 +92,10 @@ abstract class L {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('rw'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -1664,6 +1668,1416 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Back'**
   String get back;
+
+  /// No description provided for @navTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get navTravel;
+
+  /// No description provided for @travelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ORELAXER Travel'**
+  String get travelTitle;
+
+  /// No description provided for @travelEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rwanda · Journeys, Stays & Essentials'**
+  String get travelEyebrow;
+
+  /// No description provided for @travelHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Rwanda, beautifully arranged.'**
+  String get travelHeadline;
+
+  /// No description provided for @travelIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'From wildlife encounters and lakeside escapes to cultural discoveries and comfortable stays, ORELAXER brings it all together.'**
+  String get travelIntro;
+
+  /// No description provided for @travelUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel is not available right now'**
+  String get travelUnavailable;
+
+  /// No description provided for @planJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your journey'**
+  String get planJourney;
+
+  /// No description provided for @planYourJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your journey'**
+  String get planYourJourney;
+
+  /// No description provided for @travelChatWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat on WhatsApp'**
+  String get travelChatWhatsApp;
+
+  /// No description provided for @travelReplyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We reply personally on WhatsApp with options and a quotation. Nothing is booked until you approve it.'**
+  String get travelReplyNote;
+
+  /// No description provided for @travelWhatsAppMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Our WhatsApp line is being connected. Please try again later.'**
+  String get travelWhatsAppMissing;
+
+  /// No description provided for @travelWhatsAppFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened on this phone.'**
+  String get travelWhatsAppFailed;
+
+  /// No description provided for @journeyStartsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Rwanda journey starts here.'**
+  String get journeyStartsHere;
+
+  /// No description provided for @discoverEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Rwanda'**
+  String get discoverEyebrow;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The land of a thousand hills.'**
+  String get discoverTitle;
+
+  /// No description provided for @experiencesEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Experiences'**
+  String get experiencesEyebrow;
+
+  /// No description provided for @experiencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore. Feel. Experience Rwanda.'**
+  String get experiencesTitle;
+
+  /// No description provided for @experiencesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the moments that move you. We take care of permits, timings, guides and transfers, so each one feels effortless.'**
+  String get experiencesIntro;
+
+  /// No description provided for @staysEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Accommodation'**
+  String get staysEyebrow;
+
+  /// No description provided for @staysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay comfortably.'**
+  String get staysTitle;
+
+  /// No description provided for @staysIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'From volcano-view lodges to lakeside terraces and calm city apartments, we find the place that makes the rest of your journey feel easy.'**
+  String get staysIntro;
+
+  /// No description provided for @staysFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your stay'**
+  String get staysFind;
+
+  /// No description provided for @transportEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get transportEyebrow;
+
+  /// No description provided for @transportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel with ease.'**
+  String get transportTitle;
+
+  /// No description provided for @transportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable, comfortable transport from the moment you land, on winding hill roads, park tracks and lakeside drives.'**
+  String get transportIntro;
+
+  /// No description provided for @transportRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request transport'**
+  String get transportRequest;
+
+  /// No description provided for @inspirationEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel inspiration'**
+  String get inspirationEyebrow;
+
+  /// No description provided for @inspirationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories from the land of a thousand hills.'**
+  String get inspirationTitle;
+
+  /// No description provided for @inspirationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Practical, honest guides to help you imagine and plan your time in Rwanda.'**
+  String get inspirationIntro;
+
+  /// No description provided for @readingMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min read'**
+  String readingMinutes(int minutes);
+
+  /// No description provided for @travelGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get travelGallery;
+
+  /// No description provided for @travelPhotoBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {credit}'**
+  String travelPhotoBy(String credit);
+
+  /// No description provided for @travelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (optional)'**
+  String travelOptional(String label);
+
+  /// No description provided for @travelClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {label}'**
+  String travelClear(String label);
+
+  /// No description provided for @travelChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get travelChooseDate;
+
+  /// No description provided for @travelFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer {label}'**
+  String travelFewer(String label);
+
+  /// No description provided for @travelMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More {label}'**
+  String travelMore(String label);
+
+  /// No description provided for @enquireWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enquire on WhatsApp'**
+  String get enquireWhatsApp;
+
+  /// No description provided for @askWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask on WhatsApp'**
+  String get askWhatsApp;
+
+  /// No description provided for @addToJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my journey'**
+  String get addToJourney;
+
+  /// No description provided for @introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get introduction;
+
+  /// No description provided for @bestTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Best time to visit'**
+  String get bestTime;
+
+  /// No description provided for @suggestedDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested duration'**
+  String get suggestedDuration;
+
+  /// No description provided for @gettingThere.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting there'**
+  String get gettingThere;
+
+  /// No description provided for @whyVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Why visit'**
+  String get whyVisit;
+
+  /// No description provided for @mainAttractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Main attractions'**
+  String get mainAttractions;
+
+  /// No description provided for @activities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get activities;
+
+  /// No description provided for @experiencesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Experiences here'**
+  String get experiencesHere;
+
+  /// No description provided for @planVisitTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a visit to {place}'**
+  String planVisitTo(String place);
+
+  /// No description provided for @duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get duration;
+
+  /// No description provided for @where.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get where;
+
+  /// No description provided for @theExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'The experience'**
+  String get theExperience;
+
+  /// No description provided for @whatToExpect.
+  ///
+  /// In en, this message translates to:
+  /// **'What to expect'**
+  String get whatToExpect;
+
+  /// No description provided for @howToPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'How to prepare'**
+  String get howToPrepare;
+
+  /// No description provided for @bookingEnquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking enquiry'**
+  String get bookingEnquiry;
+
+  /// No description provided for @destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get destination;
+
+  /// No description provided for @allOfRwanda.
+  ///
+  /// In en, this message translates to:
+  /// **'All of Rwanda'**
+  String get allOfRwanda;
+
+  /// No description provided for @budgetRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget range'**
+  String get budgetRange;
+
+  /// No description provided for @guests.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get guests;
+
+  /// No description provided for @guestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 guest} other{{count} guests}}'**
+  String guestCount(int count);
+
+  /// No description provided for @noStaysMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No stay types match those filters. Try widening them, or just ask us: we often find options beyond these categories.'**
+  String get noStaysMatch;
+
+  /// No description provided for @suits.
+  ///
+  /// In en, this message translates to:
+  /// **'Suits: {who}'**
+  String suits(String who);
+
+  /// No description provided for @requestThisStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Request this stay'**
+  String get requestThisStay;
+
+  /// No description provided for @accommodationRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Accommodation request'**
+  String get accommodationRequest;
+
+  /// No description provided for @staysFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us where you\'d like to rest.'**
+  String get staysFormTitle;
+
+  /// No description provided for @staysFormIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll come back with properties that fit, with current rates and availability. Nothing is reserved until you approve a quotation.'**
+  String get staysFormIntro;
+
+  /// No description provided for @typeOfStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of stay'**
+  String get typeOfStay;
+
+  /// No description provided for @openToSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to suggestions'**
+  String get openToSuggestions;
+
+  /// No description provided for @checkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get checkIn;
+
+  /// No description provided for @checkOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out'**
+  String get checkOut;
+
+  /// No description provided for @rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get rooms;
+
+  /// No description provided for @roomsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 2 doubles, 1 twin'**
+  String get roomsHint;
+
+  /// No description provided for @anythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else?'**
+  String get anythingElse;
+
+  /// No description provided for @staysNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Views, accessibility, dietary needs, a celebration…'**
+  String get staysNotesHint;
+
+  /// No description provided for @sendOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sendOnWhatsApp;
+
+  /// No description provided for @ourVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Our vehicles'**
+  String get ourVehicles;
+
+  /// No description provided for @vehiclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean, comfortable and ready for the road.'**
+  String get vehiclesTitle;
+
+  /// No description provided for @transportFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your journey.'**
+  String get transportFormTitle;
+
+  /// No description provided for @service.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get service;
+
+  /// No description provided for @chooseService.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service'**
+  String get chooseService;
+
+  /// No description provided for @pickupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup location'**
+  String get pickupLocation;
+
+  /// No description provided for @pickupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel, address or landmark'**
+  String get pickupHint;
+
+  /// No description provided for @pickupAirportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Kigali International Airport'**
+  String get pickupAirportHint;
+
+  /// No description provided for @transportDestinationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel, town or park'**
+  String get transportDestinationHint;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
+  /// No description provided for @timeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local time in Rwanda (CAT, UTC+2)'**
+  String get timeHint;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get chooseTime;
+
+  /// No description provided for @flightNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight number'**
+  String get flightNumber;
+
+  /// No description provided for @flightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. WB 101'**
+  String get flightHint;
+
+  /// No description provided for @flightHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps the driver adjust to delays'**
+  String get flightHelper;
+
+  /// No description provided for @passengers.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers'**
+  String get passengers;
+
+  /// No description provided for @returnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Return trip?'**
+  String get returnTrip;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @luggage.
+  ///
+  /// In en, this message translates to:
+  /// **'Luggage'**
+  String get luggage;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @transportNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Child seats, accessibility needs, extra stops…'**
+  String get transportNotesHint;
+
+  /// No description provided for @sendTransportRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send transport request'**
+  String get sendTransportRequest;
+
+  /// No description provided for @plannerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart journey planner'**
+  String get plannerName;
+
+  /// No description provided for @plannerStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · {label}'**
+  String plannerStepOf(int step, int total, String label);
+
+  /// No description provided for @plannerProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Planner progress'**
+  String get plannerProgress;
+
+  /// No description provided for @plannerInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get plannerInterests;
+
+  /// No description provided for @plannerInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you interested in?'**
+  String get plannerInterestsTitle;
+
+  /// No description provided for @plannerInterestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose as many as you like.'**
+  String get plannerInterestsHint;
+
+  /// No description provided for @plannerDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Destinations'**
+  String get plannerDestinations;
+
+  /// No description provided for @plannerDestinationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where would you like to go?'**
+  String get plannerDestinationsTitle;
+
+  /// No description provided for @plannerDestinationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick places, or tell us in your own words.'**
+  String get plannerDestinationsHint;
+
+  /// No description provided for @plannerDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get plannerDates;
+
+  /// No description provided for @plannerDatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When are you planning to travel?'**
+  String get plannerDatesTitle;
+
+  /// No description provided for @plannerDatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate dates are fine; tick flexible if they can move.'**
+  String get plannerDatesHint;
+
+  /// No description provided for @plannerTravellers.
+  ///
+  /// In en, this message translates to:
+  /// **'Travellers'**
+  String get plannerTravellers;
+
+  /// No description provided for @plannerTravellersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people are travelling?'**
+  String get plannerTravellersTitle;
+
+  /// No description provided for @plannerTravellersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gorilla trekking is for ages 15 and over; tell us about younger travellers and we\'ll plan around them.'**
+  String get plannerTravellersHint;
+
+  /// No description provided for @plannerStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get plannerStyle;
+
+  /// No description provided for @plannerStyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What type of experience do you prefer?'**
+  String get plannerStyleTitle;
+
+  /// No description provided for @plannerStyleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps us suggest the right stays and pace.'**
+  String get plannerStyleHint;
+
+  /// No description provided for @plannerArrangements.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrangements'**
+  String get plannerArrangements;
+
+  /// No description provided for @plannerArrangementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you need additional arrangements?'**
+  String get plannerArrangementsTitle;
+
+  /// No description provided for @plannerArrangementsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: select anything you\'d like us to handle.'**
+  String get plannerArrangementsHint;
+
+  /// No description provided for @plannerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get plannerDetails;
+
+  /// No description provided for @plannerDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else we should know?'**
+  String get plannerDetailsTitle;
+
+  /// No description provided for @plannerDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: celebrations, dietary needs, accessibility, pace, must-sees…'**
+  String get plannerDetailsHint;
+
+  /// No description provided for @plannerContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get plannerContact;
+
+  /// No description provided for @plannerContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we reach you?'**
+  String get plannerContactTitle;
+
+  /// No description provided for @plannerContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We reply on WhatsApp. Email is optional.'**
+  String get plannerContactHint;
+
+  /// No description provided for @plannerReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get plannerReview;
+
+  /// No description provided for @plannerReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your travel request'**
+  String get plannerReviewTitle;
+
+  /// No description provided for @plannerReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check everything, edit anything, then send it to us on WhatsApp.'**
+  String get plannerReviewHint;
+
+  /// No description provided for @plannerContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get plannerContinue;
+
+  /// No description provided for @plannerReviewRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Review request'**
+  String get plannerReviewRequest;
+
+  /// No description provided for @plannerSaveReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & review'**
+  String get plannerSaveReview;
+
+  /// No description provided for @plannerSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send my travel request'**
+  String get plannerSend;
+
+  /// No description provided for @plannerNotBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'A request for assistance, not a booking. We reply personally with options and a quotation.'**
+  String get plannerNotBooking;
+
+  /// No description provided for @plannerNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details still need attention. Use the Edit links above.'**
+  String get plannerNeedsAttention;
+
+  /// No description provided for @plannerNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet: please advise'**
+  String get plannerNotSure;
+
+  /// No description provided for @plannerSomewhereElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhere else?'**
+  String get plannerSomewhereElse;
+
+  /// No description provided for @plannerSomewhereElseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Congo Nile Trail, Huye, a specific lodge…'**
+  String get plannerSomewhereElseHint;
+
+  /// No description provided for @plannerNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. It\'s our honeymoon; we\'d love a lakeside stay. One of us is vegetarian. We prefer a relaxed pace.'**
+  String get plannerNotesHint;
+
+  /// No description provided for @arrivalDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival date'**
+  String get arrivalDate;
+
+  /// No description provided for @departureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure date'**
+  String get departureDate;
+
+  /// No description provided for @datesFlexible.
+  ///
+  /// In en, this message translates to:
+  /// **'My dates are flexible'**
+  String get datesFlexible;
+
+  /// No description provided for @adults.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get adults;
+
+  /// No description provided for @children.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get children;
+
+  /// No description provided for @specialRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Special requirements'**
+  String get specialRequirements;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @countryOfResidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Country of residence'**
+  String get countryOfResidence;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailAddress;
+
+  /// No description provided for @whatsappNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number'**
+  String get whatsappNumber;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @travelDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel dates'**
+  String get travelDates;
+
+  /// No description provided for @services.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get services;
+
+  /// No description provided for @travelStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel style'**
+  String get travelStyle;
+
+  /// No description provided for @noneSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'None selected'**
+  String get noneSelected;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @nights.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 night} other{{count} nights}}'**
+  String nights(int count);
+
+  /// No description provided for @flexible.
+  ///
+  /// In en, this message translates to:
+  /// **'flexible'**
+  String get flexible;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @editItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {label}'**
+  String editItem(String label);
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @formPlannerInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one interest.'**
+  String get formPlannerInterests;
+
+  /// No description provided for @formPlannerDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination, or tell us where you\'d like to go.'**
+  String get formPlannerDestinations;
+
+  /// No description provided for @formPlannerArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your arrival date.'**
+  String get formPlannerArrival;
+
+  /// No description provided for @formPlannerArrival2.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival can\'t be in the past.'**
+  String get formPlannerArrival2;
+
+  /// No description provided for @formPlannerDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your departure date.'**
+  String get formPlannerDeparture;
+
+  /// No description provided for @formPlannerDeparture2.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure must be after arrival.'**
+  String get formPlannerDeparture2;
+
+  /// No description provided for @formPlannerAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one adult is required.'**
+  String get formPlannerAdults;
+
+  /// No description provided for @formPlannerChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 or more children.'**
+  String get formPlannerChildren;
+
+  /// No description provided for @formPlannerAdults2.
+  ///
+  /// In en, this message translates to:
+  /// **'For groups above 60, please contact us directly.'**
+  String get formPlannerAdults2;
+
+  /// No description provided for @formPlannerStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a travel style, or let us advise.'**
+  String get formPlannerStyle;
+
+  /// No description provided for @formPlannerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name.'**
+  String get formPlannerName;
+
+  /// No description provided for @formPlannerCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your country of residence.'**
+  String get formPlannerCountry;
+
+  /// No description provided for @formPlannerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'This email address doesn\'t look right.'**
+  String get formPlannerEmail;
+
+  /// No description provided for @formPlannerWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your WhatsApp number with country code, e.g. +44 7700 900123.'**
+  String get formPlannerWhatsapp;
+
+  /// No description provided for @formStaysName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tell us your name so we know who we\'re helping.'**
+  String get formStaysName;
+
+  /// No description provided for @formStaysCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in can\'t be in the past.'**
+  String get formStaysCheckIn;
+
+  /// No description provided for @formStaysCheckOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out must be after check-in.'**
+  String get formStaysCheckOut;
+
+  /// No description provided for @formStaysCheckIn2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a check-in date, or clear the check-out date.'**
+  String get formStaysCheckIn2;
+
+  /// No description provided for @formTransportService.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the kind of transport you need.'**
+  String get formTransportService;
+
+  /// No description provided for @formTransportPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we pick you up? A hotel, the airport or an address is fine.'**
+  String get formTransportPickup;
+
+  /// No description provided for @formTransportDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going?'**
+  String get formTransportDestination;
+
+  /// No description provided for @formTransportDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date.'**
+  String get formTransportDate;
+
+  /// No description provided for @formTransportDate2.
+  ///
+  /// In en, this message translates to:
+  /// **'The date can\'t be in the past.'**
+  String get formTransportDate2;
+
+  /// No description provided for @formTransportTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an approximate time.'**
+  String get formTransportTime;
+
+  /// No description provided for @formTransportName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tell us your name.'**
+  String get formTransportName;
+
+  /// No description provided for @dateWeekday1.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get dateWeekday1;
+
+  /// No description provided for @dateWeekday2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get dateWeekday2;
+
+  /// No description provided for @dateWeekday3.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get dateWeekday3;
+
+  /// No description provided for @dateWeekday4.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get dateWeekday4;
+
+  /// No description provided for @dateWeekday5.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get dateWeekday5;
+
+  /// No description provided for @dateWeekday6.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get dateWeekday6;
+
+  /// No description provided for @dateWeekday7.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get dateWeekday7;
+
+  /// No description provided for @dateMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get dateMonth1;
+
+  /// No description provided for @dateMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get dateMonth2;
+
+  /// No description provided for @dateMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get dateMonth3;
+
+  /// No description provided for @dateMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get dateMonth4;
+
+  /// No description provided for @dateMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get dateMonth5;
+
+  /// No description provided for @dateMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get dateMonth6;
+
+  /// No description provided for @dateMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get dateMonth7;
+
+  /// No description provided for @dateMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get dateMonth8;
+
+  /// No description provided for @dateMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get dateMonth9;
+
+  /// No description provided for @dateMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get dateMonth10;
+
+  /// No description provided for @dateMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get dateMonth11;
+
+  /// No description provided for @dateMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get dateMonth12;
+
+  /// No description provided for @dateDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} {day} {month}'**
+  String dateDay(String day, String month, String weekday);
+
+  /// No description provided for @dateWithYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {day} {month} {year}'**
+  String dateWithYear(String day, String month, String weekday, String year);
+
+  /// No description provided for @dateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {month} {year}, {time}'**
+  String dateTime(String day, String month, String time, String year);
+
+  /// No description provided for @statusOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get statusOrderPlaced;
+
+  /// No description provided for @statusOrderConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get statusOrderConfirmed;
+
+  /// No description provided for @statusOrderProcuring.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sourced'**
+  String get statusOrderProcuring;
+
+  /// No description provided for @statusOrderPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed'**
+  String get statusOrderPacked;
+
+  /// No description provided for @statusOrderCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusOrderCompleted;
+
+  /// No description provided for @statusOrderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusOrderCancelled;
+
+  /// No description provided for @statusPaymentUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get statusPaymentUnpaid;
+
+  /// No description provided for @statusPaymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending'**
+  String get statusPaymentPending;
+
+  /// No description provided for @statusPaymentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statusPaymentPaid;
+
+  /// No description provided for @statusPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get statusPaymentFailed;
+
+  /// No description provided for @statusPaymentExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment expired'**
+  String get statusPaymentExpired;
+
+  /// No description provided for @statusPaymentRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get statusPaymentRefunded;
+
+  /// No description provided for @statusPaymentPartiallyRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly refunded'**
+  String get statusPaymentPartiallyRefunded;
+
+  /// No description provided for @statusDeliveryNotScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled'**
+  String get statusDeliveryNotScheduled;
+
+  /// No description provided for @statusDeliveryScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get statusDeliveryScheduled;
+
+  /// No description provided for @statusDeliveryAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assigned'**
+  String get statusDeliveryAssigned;
+
+  /// No description provided for @statusDeliveryOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get statusDeliveryOutForDelivery;
+
+  /// No description provided for @statusDeliveryDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get statusDeliveryDelivered;
+
+  /// No description provided for @statusDeliveryFailedAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery missed'**
+  String get statusDeliveryFailedAttempt;
+
+  /// No description provided for @statusDeliveryReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get statusDeliveryReturned;
+
+  /// No description provided for @statusDeliveryCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusDeliveryCancelled;
+
+  /// No description provided for @statusWeeklyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusWeeklyActive;
+
+  /// No description provided for @statusWeeklyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get statusWeeklyPaused;
+
+  /// No description provided for @statusWeeklyCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusWeeklyCancelled;
+
+  /// No description provided for @statusWeeklyDeliveryUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get statusWeeklyDeliveryUpcoming;
+
+  /// No description provided for @statusWeeklyDeliverySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get statusWeeklyDeliverySkipped;
+
+  /// No description provided for @statusWeeklyDeliveryOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Order created'**
+  String get statusWeeklyDeliveryOrdered;
+
+  /// No description provided for @statusWeeklyDeliveryMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered'**
+  String get statusWeeklyDeliveryMissed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
@@ -1676,7 +3090,7 @@ class _LDelegate extends LocalizationsDelegate<L> {
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'rw'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_LDelegate old) => false;
@@ -1687,6 +3101,8 @@ L lookupL(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return LEn();
+    case 'rw':
+      return LRw();
   }
 
   throw FlutterError(

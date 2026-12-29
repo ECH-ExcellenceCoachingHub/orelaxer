@@ -3,10 +3,10 @@
 /// [previewFirstDelivery] only shows one before the basket is saved.
 library;
 
-import 'package:intl/intl.dart';
 
 import '../api/models.dart';
 import '../l10n/app_localizations.dart';
+import '../dates.dart';
 
 /// The clock the weekly screens read. Tests may replace it.
 DateTime Function() weeklyClock = DateTime.now;
@@ -29,10 +29,10 @@ DateTime kigaliToday(DateTime now) {
 }
 
 /// "Friday 25 December".
-String formatDay(String day) => DateFormat('EEEE d MMMM').format(parseDay(day));
+String formatDay(String day) => AppDates.day(parseDay(day));
 
 /// ISO weekday 1 (Monday) … 7 (Sunday) → "Friday".
-String weekdayName(int isoDay) => DateFormat('EEEE').format(DateTime.utc(2026, 12, 20 + isoDay)); // 21 Dec 2026 is a Monday
+String weekdayName(int isoDay) => AppDates.weekday(isoDay);
 
 String frequencyName(L l, Frequency f) => switch (f) {
       Frequency.weekly => l.frequencyWeekly,

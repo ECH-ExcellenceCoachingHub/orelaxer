@@ -12,6 +12,9 @@ import 'home.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
+  // Plugins (secure storage) can only be used once Flutter is set up; without this,
+  // the saved session could not be read at launch.
+  WidgetsFlutterBinding.ensureInitialized();
   final api = ApiClient(session: Session(SecureTokenStore()), phoneVerifier: FirebasePhoneVerifier());
   api.restore();
   runApp(OrelaxerDriverApp(api: api, tracker: LocationTracker(api: api, source: const DeviceLocationSource())));

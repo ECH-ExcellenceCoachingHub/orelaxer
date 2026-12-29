@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:orx_ui/orx_ui.dart';
 
 import '../api/api_client.dart';
@@ -9,6 +8,8 @@ import '../app_scope.dart';
 import '../l10n/app_localizations.dart';
 import 'product_screen.dart';
 import 'sign_in_screen.dart';
+import 'status_labels.dart';
+import '../dates.dart';
 
 /// Sends a signed-out customer to sign in. true once they are signed in.
 Future<bool> ensureSignedIn(BuildContext context) async {
@@ -43,7 +44,7 @@ void showError(BuildContext context, Object error) {
 }
 
 /// "22 Dec 2026, 14:05" in Kigali time, whatever the phone's zone.
-String formatDateTime(DateTime t) => DateFormat('d MMM yyyy, HH:mm').format(t.toUtc().add(const Duration(hours: 2)));
+String formatDateTime(DateTime t) => AppDates.dateTime(t.toUtc().add(const Duration(hours: 2)));
 
 /// Product photos must be full https URLs; anything else is not shown.
 ImageProvider? productImage(String? url) => url != null && url.startsWith('https://') ? NetworkImage(url) : null;
@@ -227,9 +228,9 @@ class OrderChips extends StatelessWidget {
       spacing: OrxSpace.s2,
       runSpacing: OrxSpace.s2,
       children: [
-        OrxStatusChip(status: order.status, kindLabel: l.orderLabel),
-        OrxStatusChip(status: order.paymentStatus, kindLabel: l.paymentLabel),
-        if (!order.cancelled) OrxStatusChip(status: order.deliveryStatus, kindLabel: l.deliveryLabel),
+        OrxStatusChip(status: order.status, label: statusLabel(l, order.status), kindLabel: l.orderLabel),
+        OrxStatusChip(status: order.paymentStatus, label: statusLabel(l, order.paymentStatus), kindLabel: l.paymentLabel),
+        if (!order.cancelled) OrxStatusChip(status: order.deliveryStatus, label: statusLabel(l, order.deliveryStatus), kindLabel: l.deliveryLabel),
       ],
     );
   }

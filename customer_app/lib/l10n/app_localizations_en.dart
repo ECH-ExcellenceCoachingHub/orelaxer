@@ -907,4 +907,780 @@ class LEn extends L {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get navTravel => 'Travel';
+
+  @override
+  String get travelTitle => 'ORELAXER Travel';
+
+  @override
+  String get travelEyebrow => 'Rwanda · Journeys, Stays & Essentials';
+
+  @override
+  String get travelHeadline => 'Rwanda, beautifully arranged.';
+
+  @override
+  String get travelIntro =>
+      'From wildlife encounters and lakeside escapes to cultural discoveries and comfortable stays, ORELAXER brings it all together.';
+
+  @override
+  String get travelUnavailable => 'Travel is not available right now';
+
+  @override
+  String get planJourney => 'Plan your journey';
+
+  @override
+  String get planYourJourney => 'Plan your journey';
+
+  @override
+  String get travelChatWhatsApp => 'Chat on WhatsApp';
+
+  @override
+  String get travelReplyNote =>
+      'We reply personally on WhatsApp with options and a quotation. Nothing is booked until you approve it.';
+
+  @override
+  String get travelWhatsAppMissing =>
+      'Our WhatsApp line is being connected. Please try again later.';
+
+  @override
+  String get travelWhatsAppFailed =>
+      'WhatsApp could not be opened on this phone.';
+
+  @override
+  String get journeyStartsHere => 'Your Rwanda journey starts here.';
+
+  @override
+  String get discoverEyebrow => 'Discover Rwanda';
+
+  @override
+  String get discoverTitle => 'The land of a thousand hills.';
+
+  @override
+  String get experiencesEyebrow => 'Experiences';
+
+  @override
+  String get experiencesTitle => 'Explore. Feel. Experience Rwanda.';
+
+  @override
+  String get experiencesIntro =>
+      'Choose the moments that move you. We take care of permits, timings, guides and transfers, so each one feels effortless.';
+
+  @override
+  String get staysEyebrow => 'Accommodation';
+
+  @override
+  String get staysTitle => 'Stay comfortably.';
+
+  @override
+  String get staysIntro =>
+      'From volcano-view lodges to lakeside terraces and calm city apartments, we find the place that makes the rest of your journey feel easy.';
+
+  @override
+  String get staysFind => 'Find your stay';
+
+  @override
+  String get transportEyebrow => 'Transport';
+
+  @override
+  String get transportTitle => 'Travel with ease.';
+
+  @override
+  String get transportIntro =>
+      'Reliable, comfortable transport from the moment you land, on winding hill roads, park tracks and lakeside drives.';
+
+  @override
+  String get transportRequest => 'Request transport';
+
+  @override
+  String get inspirationEyebrow => 'Travel inspiration';
+
+  @override
+  String get inspirationTitle => 'Stories from the land of a thousand hills.';
+
+  @override
+  String get inspirationIntro =>
+      'Practical, honest guides to help you imagine and plan your time in Rwanda.';
+
+  @override
+  String readingMinutes(int minutes) {
+    return '$minutes min read';
+  }
+
+  @override
+  String get travelGallery => 'Gallery';
+
+  @override
+  String travelPhotoBy(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
+  String travelOptional(String label) {
+    return '$label (optional)';
+  }
+
+  @override
+  String travelClear(String label) {
+    return 'Clear $label';
+  }
+
+  @override
+  String get travelChooseDate => 'Choose a date';
+
+  @override
+  String travelFewer(String label) {
+    return 'Fewer $label';
+  }
+
+  @override
+  String travelMore(String label) {
+    return 'More $label';
+  }
+
+  @override
+  String get enquireWhatsApp => 'Enquire on WhatsApp';
+
+  @override
+  String get askWhatsApp => 'Ask on WhatsApp';
+
+  @override
+  String get addToJourney => 'Add to my journey';
+
+  @override
+  String get introduction => 'Introduction';
+
+  @override
+  String get bestTime => 'Best time to visit';
+
+  @override
+  String get suggestedDuration => 'Suggested duration';
+
+  @override
+  String get gettingThere => 'Getting there';
+
+  @override
+  String get whyVisit => 'Why visit';
+
+  @override
+  String get mainAttractions => 'Main attractions';
+
+  @override
+  String get activities => 'Activities';
+
+  @override
+  String get experiencesHere => 'Experiences here';
+
+  @override
+  String planVisitTo(String place) {
+    return 'Plan a visit to $place';
+  }
+
+  @override
+  String get duration => 'Duration';
+
+  @override
+  String get where => 'Where';
+
+  @override
+  String get theExperience => 'The experience';
+
+  @override
+  String get whatToExpect => 'What to expect';
+
+  @override
+  String get howToPrepare => 'How to prepare';
+
+  @override
+  String get bookingEnquiry => 'Booking enquiry';
+
+  @override
+  String get destination => 'Destination';
+
+  @override
+  String get allOfRwanda => 'All of Rwanda';
+
+  @override
+  String get budgetRange => 'Budget range';
+
+  @override
+  String get guests => 'Guests';
+
+  @override
+  String guestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noStaysMatch =>
+      'No stay types match those filters. Try widening them, or just ask us: we often find options beyond these categories.';
+
+  @override
+  String suits(String who) {
+    return 'Suits: $who';
+  }
+
+  @override
+  String get requestThisStay => 'Request this stay';
+
+  @override
+  String get accommodationRequest => 'Accommodation request';
+
+  @override
+  String get staysFormTitle => 'Tell us where you\'d like to rest.';
+
+  @override
+  String get staysFormIntro =>
+      'We\'ll come back with properties that fit, with current rates and availability. Nothing is reserved until you approve a quotation.';
+
+  @override
+  String get typeOfStay => 'Type of stay';
+
+  @override
+  String get openToSuggestions => 'Open to suggestions';
+
+  @override
+  String get checkIn => 'Check-in';
+
+  @override
+  String get checkOut => 'Check-out';
+
+  @override
+  String get rooms => 'Rooms';
+
+  @override
+  String get roomsHint => 'e.g. 2 doubles, 1 twin';
+
+  @override
+  String get anythingElse => 'Anything else?';
+
+  @override
+  String get staysNotesHint =>
+      'Views, accessibility, dietary needs, a celebration…';
+
+  @override
+  String get sendOnWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get ourVehicles => 'Our vehicles';
+
+  @override
+  String get vehiclesTitle => 'Clean, comfortable and ready for the road.';
+
+  @override
+  String get transportFormTitle => 'Tell us about your journey.';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get chooseService => 'Choose a service';
+
+  @override
+  String get pickupLocation => 'Pickup location';
+
+  @override
+  String get pickupHint => 'Hotel, address or landmark';
+
+  @override
+  String get pickupAirportHint => 'Kigali International Airport';
+
+  @override
+  String get transportDestinationHint => 'Hotel, town or park';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get timeHint => 'Local time in Rwanda (CAT, UTC+2)';
+
+  @override
+  String get chooseTime => 'Choose a time';
+
+  @override
+  String get flightNumber => 'Flight number';
+
+  @override
+  String get flightHint => 'e.g. WB 101';
+
+  @override
+  String get flightHelper => 'Helps the driver adjust to delays';
+
+  @override
+  String get passengers => 'Passengers';
+
+  @override
+  String get returnTrip => 'Return trip?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get luggage => 'Luggage';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get transportNotesHint =>
+      'Child seats, accessibility needs, extra stops…';
+
+  @override
+  String get sendTransportRequest => 'Send transport request';
+
+  @override
+  String get plannerName => 'Smart journey planner';
+
+  @override
+  String plannerStepOf(int step, int total, String label) {
+    return 'Step $step of $total · $label';
+  }
+
+  @override
+  String get plannerProgress => 'Planner progress';
+
+  @override
+  String get plannerInterests => 'Interests';
+
+  @override
+  String get plannerInterestsTitle => 'What are you interested in?';
+
+  @override
+  String get plannerInterestsHint => 'Choose as many as you like.';
+
+  @override
+  String get plannerDestinations => 'Destinations';
+
+  @override
+  String get plannerDestinationsTitle => 'Where would you like to go?';
+
+  @override
+  String get plannerDestinationsHint =>
+      'Pick places, or tell us in your own words.';
+
+  @override
+  String get plannerDates => 'Dates';
+
+  @override
+  String get plannerDatesTitle => 'When are you planning to travel?';
+
+  @override
+  String get plannerDatesHint =>
+      'Approximate dates are fine; tick flexible if they can move.';
+
+  @override
+  String get plannerTravellers => 'Travellers';
+
+  @override
+  String get plannerTravellersTitle => 'How many people are travelling?';
+
+  @override
+  String get plannerTravellersHint =>
+      'Gorilla trekking is for ages 15 and over; tell us about younger travellers and we\'ll plan around them.';
+
+  @override
+  String get plannerStyle => 'Style';
+
+  @override
+  String get plannerStyleTitle => 'What type of experience do you prefer?';
+
+  @override
+  String get plannerStyleHint =>
+      'This helps us suggest the right stays and pace.';
+
+  @override
+  String get plannerArrangements => 'Arrangements';
+
+  @override
+  String get plannerArrangementsTitle => 'Do you need additional arrangements?';
+
+  @override
+  String get plannerArrangementsHint =>
+      'Optional: select anything you\'d like us to handle.';
+
+  @override
+  String get plannerDetails => 'Details';
+
+  @override
+  String get plannerDetailsTitle => 'Anything else we should know?';
+
+  @override
+  String get plannerDetailsHint =>
+      'Optional: celebrations, dietary needs, accessibility, pace, must-sees…';
+
+  @override
+  String get plannerContact => 'Contact';
+
+  @override
+  String get plannerContactTitle => 'How can we reach you?';
+
+  @override
+  String get plannerContactHint => 'We reply on WhatsApp. Email is optional.';
+
+  @override
+  String get plannerReview => 'Review';
+
+  @override
+  String get plannerReviewTitle => 'Review your travel request';
+
+  @override
+  String get plannerReviewHint =>
+      'Check everything, edit anything, then send it to us on WhatsApp.';
+
+  @override
+  String get plannerContinue => 'Continue';
+
+  @override
+  String get plannerReviewRequest => 'Review request';
+
+  @override
+  String get plannerSaveReview => 'Save & review';
+
+  @override
+  String get plannerSend => 'Send my travel request';
+
+  @override
+  String get plannerNotBooking =>
+      'A request for assistance, not a booking. We reply personally with options and a quotation.';
+
+  @override
+  String get plannerNeedsAttention =>
+      'Some details still need attention. Use the Edit links above.';
+
+  @override
+  String get plannerNotSure => 'Not sure yet: please advise';
+
+  @override
+  String get plannerSomewhereElse => 'Somewhere else?';
+
+  @override
+  String get plannerSomewhereElseHint =>
+      'e.g. Congo Nile Trail, Huye, a specific lodge…';
+
+  @override
+  String get plannerNotesHint =>
+      'e.g. It\'s our honeymoon; we\'d love a lakeside stay. One of us is vegetarian. We prefer a relaxed pace.';
+
+  @override
+  String get arrivalDate => 'Arrival date';
+
+  @override
+  String get departureDate => 'Departure date';
+
+  @override
+  String get datesFlexible => 'My dates are flexible';
+
+  @override
+  String get adults => 'Adults';
+
+  @override
+  String get children => 'Children';
+
+  @override
+  String get specialRequirements => 'Special requirements';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get countryOfResidence => 'Country of residence';
+
+  @override
+  String get emailAddress => 'Email address';
+
+  @override
+  String get whatsappNumber => 'WhatsApp number';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get travelDates => 'Travel dates';
+
+  @override
+  String get services => 'Services';
+
+  @override
+  String get travelStyle => 'Travel style';
+
+  @override
+  String get noneSelected => 'None selected';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String nights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights',
+      one: '1 night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flexible => 'flexible';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String editItem(String label) {
+    return 'Edit $label';
+  }
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get formPlannerInterests => 'Choose at least one interest.';
+
+  @override
+  String get formPlannerDestinations =>
+      'Choose a destination, or tell us where you\'d like to go.';
+
+  @override
+  String get formPlannerArrival => 'Add your arrival date.';
+
+  @override
+  String get formPlannerArrival2 => 'Arrival can\'t be in the past.';
+
+  @override
+  String get formPlannerDeparture => 'Add your departure date.';
+
+  @override
+  String get formPlannerDeparture2 => 'Departure must be after arrival.';
+
+  @override
+  String get formPlannerAdults => 'At least one adult is required.';
+
+  @override
+  String get formPlannerChildren => 'Enter 0 or more children.';
+
+  @override
+  String get formPlannerAdults2 =>
+      'For groups above 60, please contact us directly.';
+
+  @override
+  String get formPlannerStyle => 'Choose a travel style, or let us advise.';
+
+  @override
+  String get formPlannerName => 'Please enter your full name.';
+
+  @override
+  String get formPlannerCountry => 'Please enter your country of residence.';
+
+  @override
+  String get formPlannerEmail => 'This email address doesn\'t look right.';
+
+  @override
+  String get formPlannerWhatsapp =>
+      'Enter your WhatsApp number with country code, e.g. +44 7700 900123.';
+
+  @override
+  String get formStaysName =>
+      'Please tell us your name so we know who we\'re helping.';
+
+  @override
+  String get formStaysCheckIn => 'Check-in can\'t be in the past.';
+
+  @override
+  String get formStaysCheckOut => 'Check-out must be after check-in.';
+
+  @override
+  String get formStaysCheckIn2 =>
+      'Add a check-in date, or clear the check-out date.';
+
+  @override
+  String get formTransportService => 'Choose the kind of transport you need.';
+
+  @override
+  String get formTransportPickup =>
+      'Where should we pick you up? A hotel, the airport or an address is fine.';
+
+  @override
+  String get formTransportDestination => 'Where are you going?';
+
+  @override
+  String get formTransportDate => 'Choose a date.';
+
+  @override
+  String get formTransportDate2 => 'The date can\'t be in the past.';
+
+  @override
+  String get formTransportTime => 'Choose an approximate time.';
+
+  @override
+  String get formTransportName => 'Please tell us your name.';
+
+  @override
+  String get dateWeekday1 => 'Monday';
+
+  @override
+  String get dateWeekday2 => 'Tuesday';
+
+  @override
+  String get dateWeekday3 => 'Wednesday';
+
+  @override
+  String get dateWeekday4 => 'Thursday';
+
+  @override
+  String get dateWeekday5 => 'Friday';
+
+  @override
+  String get dateWeekday6 => 'Saturday';
+
+  @override
+  String get dateWeekday7 => 'Sunday';
+
+  @override
+  String get dateMonth1 => 'January';
+
+  @override
+  String get dateMonth2 => 'February';
+
+  @override
+  String get dateMonth3 => 'March';
+
+  @override
+  String get dateMonth4 => 'April';
+
+  @override
+  String get dateMonth5 => 'May';
+
+  @override
+  String get dateMonth6 => 'June';
+
+  @override
+  String get dateMonth7 => 'July';
+
+  @override
+  String get dateMonth8 => 'August';
+
+  @override
+  String get dateMonth9 => 'September';
+
+  @override
+  String get dateMonth10 => 'October';
+
+  @override
+  String get dateMonth11 => 'November';
+
+  @override
+  String get dateMonth12 => 'December';
+
+  @override
+  String dateDay(String day, String month, String weekday) {
+    return '$weekday $day $month';
+  }
+
+  @override
+  String dateWithYear(String day, String month, String weekday, String year) {
+    return '$weekday, $day $month $year';
+  }
+
+  @override
+  String dateTime(String day, String month, String time, String year) {
+    return '$day $month $year, $time';
+  }
+
+  @override
+  String get statusOrderPlaced => 'Placed';
+
+  @override
+  String get statusOrderConfirmed => 'Confirmed';
+
+  @override
+  String get statusOrderProcuring => 'Being sourced';
+
+  @override
+  String get statusOrderPacked => 'Packed';
+
+  @override
+  String get statusOrderCompleted => 'Completed';
+
+  @override
+  String get statusOrderCancelled => 'Cancelled';
+
+  @override
+  String get statusPaymentUnpaid => 'Not paid';
+
+  @override
+  String get statusPaymentPending => 'Payment pending';
+
+  @override
+  String get statusPaymentPaid => 'Paid';
+
+  @override
+  String get statusPaymentFailed => 'Payment failed';
+
+  @override
+  String get statusPaymentExpired => 'Payment expired';
+
+  @override
+  String get statusPaymentRefunded => 'Refunded';
+
+  @override
+  String get statusPaymentPartiallyRefunded => 'Partly refunded';
+
+  @override
+  String get statusDeliveryNotScheduled => 'Not scheduled';
+
+  @override
+  String get statusDeliveryScheduled => 'Scheduled';
+
+  @override
+  String get statusDeliveryAssigned => 'Driver assigned';
+
+  @override
+  String get statusDeliveryOutForDelivery => 'On the way';
+
+  @override
+  String get statusDeliveryDelivered => 'Delivered';
+
+  @override
+  String get statusDeliveryFailedAttempt => 'Delivery missed';
+
+  @override
+  String get statusDeliveryReturned => 'Returned';
+
+  @override
+  String get statusDeliveryCancelled => 'Cancelled';
+
+  @override
+  String get statusWeeklyActive => 'Active';
+
+  @override
+  String get statusWeeklyPaused => 'Paused';
+
+  @override
+  String get statusWeeklyCancelled => 'Cancelled';
+
+  @override
+  String get statusWeeklyDeliveryUpcoming => 'Upcoming';
+
+  @override
+  String get statusWeeklyDeliverySkipped => 'Skipped';
+
+  @override
+  String get statusWeeklyDeliveryOrdered => 'Order created';
+
+  @override
+  String get statusWeeklyDeliveryMissed => 'Not delivered';
 }

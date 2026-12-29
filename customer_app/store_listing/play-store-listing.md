@@ -11,11 +11,11 @@ Files in this folder:
 ORELAXER
 
 **Short description** (80 characters max)
-Groceries delivered in Kigali. Pay with MTN MoMo or Airtel Money.
+Groceries delivered in Kigali, and help planning your trip to Rwanda.
 
 **Full description**
 
-ORELAXER brings your groceries to your door in Kigali.
+ORELAXER brings your groceries to your door in Kigali, and helps you plan your journey in Rwanda.
 
 Shop fresh produce, pantry staples and household essentials, then pay securely with MTN MoMo or Airtel Money. No card needed.
 
@@ -26,6 +26,12 @@ What you can do:
 • Follow your order from preparation to your door: see your driver, call them, and know how many stops are before yours
 • Give your delivery code to the driver, so your order goes to the right person
 • Set up a weekly basket for the things you buy every week, fortnight or month. Change it, skip a delivery or pause any time before the deadline, and pay each delivery when it is ready. Nothing is charged automatically.
+
+Planning a trip to Rwanda?
+• Discover the destinations: Volcanoes, Akagera, Nyungwe, Lake Kivu, Kigali and more
+• Read about gorilla trekking, safaris, lake escapes and cultural experiences
+• Find the right kind of stay, and request transport from the airport or across the country
+• Plan your journey in a few short steps. Your request goes to our travel team on WhatsApp, and we reply personally with options and a quotation. Nothing is booked until you approve it.
 
 Sign in with your mobile number. We send you a code by SMS, so there's no password to remember.
 
@@ -56,6 +62,8 @@ Data is encrypted in transit (HTTPS). Users can request deletion (in the app, or
 | Email address | Yes | No | Account management | Optional |
 | Physical address (delivery address) | Yes | No | App functionality | Required for orders |
 | Purchase history | Yes | No | App functionality | Required for orders |
+
+Travel requests (journey planner, stays, transport) are not sent by the app: it opens WhatsApp with the message filled in, and the customer chooses to send it. So they are not "collected" by the app.
 
 Not collected: location, contacts, photos, files, messages, health, financial account or card details (mobile money PINs never reach the app), app activity, device identifiers for ads.
 

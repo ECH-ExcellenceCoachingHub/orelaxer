@@ -1,6 +1,8 @@
 # ORELAXER customer app
 
-The Flutter app for ORELAXER customers. It includes the Mall for now: browse, basket, checkout, mobile-money payment, orders, weekly baskets and delivery tracking. Travel comes in a later phase.
+The Flutter app for ORELAXER customers. It has two sides:
+- **Mall**: browse, basket, checkout, mobile-money payment, orders, weekly baskets and delivery tracking.
+- **Travel**: the website's travel side (destinations, experiences, stays, transport, stories and the journey planner). Every travel request goes to the team on WhatsApp, as on the website.
 
 It uses the shared design system in `../packages/orx_ui` and talks to the API in `../backend`.
 
@@ -34,8 +36,9 @@ With the development backend:
 | --- | --- |
 | `lib/api/` | `ApiClient` (REST client, token refresh, idempotent checkout), `Session` and data models |
 | `lib/mall/` | Mall screens, the basket controller and shared widgets |
+| `lib/travel/` | Travel tab: the website's content, the journey planner, stay and transport requests, and the WhatsApp messages |
 | `lib/weekly/` | Weekly basket screens: list, start or change a basket, change or skip one delivery, pause, resume, cancel, past deliveries |
-| `lib/home_shell.dart` | Bottom navigation: Shop, Basket, Weekly, Orders |
+| `lib/home_shell.dart` | Bottom navigation: Shop, Travel, Basket, Weekly, Orders |
 | `lib/l10n/app_en.arb` | All user-facing text. Generated with `flutter gen-l10n` (runs on build) |
 
 Sessions:
@@ -44,6 +47,40 @@ Sessions:
 - If the server refuses the refresh, the app signs out and says the session ended.
 
 Order, payment and delivery statuses are separate fields, shown as separate chips. Delivery zones, fees and weekly delivery days always come from the API. Weekly basket dates are Kigali days; each delivery becomes an unpaid order at its deadline, and the customer pays it like any other order.
+
+### Languages
+
+English and Kinyarwanda. The customer picks one with the language button in the Shop and Travel headers; the choice is saved on the phone.
+
+Translations live in `translations/ORELAXER-app-Kinyarwanda.xlsx`. Only rows with Approved = Yes go into the app; any other phrase shows in English. After the sheet changes:
+
+```sh
+pip install openpyxl   # once
+python tool/arb_from_xlsx.py translations/ORELAXER-app-Kinyarwanda.xlsx rw
+flutter gen-l10n
+```
+
+The script writes `lib/l10n/app_rw.arb` and stops if a placeholder such as `{count}` was changed. New English phrases go in `lib/l10n/app_en.arb` first, then in the sheet.
+
+The sheet has four parts:
+- App phrases: everything in `app_en.arb`.
+- Form messages: the travel form checks. They keep the website's English in `lib/travel/messages.dart`; `lib/travel/form_messages.dart` shows them in the customer's language.
+- Dates: weekday and month names and the order of a date's parts (`lib/dates.dart`). intl has no Kinyarwanda dates, so the app builds them from these.
+- Statuses: the labels on order, payment and delivery chips (`lib/mall/status_labels.dart`).
+
+Flutter's own controls (calendar, OK, Cancel) have no Kinyarwanda, so they stay in English. WhatsApp messages to the travel team stay in English, and so does travel content from the website.
+
+### Travel
+
+The Travel tab shows what the website shows, read from the website's `GET /api/app/travel` (`web/src/app/api/app/travel/route.ts`):
+- destinations, experiences, inspiration stories, stay types, transport services and vehicles, with their photos, captions and credits;
+- the lists the forms offer (interests, travel styles, arrangements, budgets, luggage) and the WhatsApp number.
+
+So text and photos are changed on the website only, and the app picks them up the next time it starts. Photos come through the website's image resizer, sized for phones.
+
+Nothing on this tab is booked or paid in the app. The journey planner (8 steps and a review), the stay request and the transport request each open WhatsApp with the message filled in. The customer sends it. `lib/travel/messages.dart` builds the same messages as `web/src/lib/whatsapp.ts`. `test/travel_test.dart` checks them against `test/fixtures/web_messages.json`, which holds messages made by the website's code; regenerate that file if the website's wording changes.
+
+The website address is `https://www.orelaxer.com`. To use a local website, pass `--dart-define=ORX_SITE_URL=http://10.0.2.2:3000` (Android emulator).
 
 ### Delivery tracking
 

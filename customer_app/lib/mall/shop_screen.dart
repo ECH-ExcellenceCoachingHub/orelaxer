@@ -3,6 +3,7 @@ import 'package:orx_ui/orx_ui.dart';
 
 import '../api/models.dart';
 import '../app_scope.dart';
+import '../language.dart';
 import '../l10n/app_localizations.dart';
 import 'common.dart';
 
@@ -34,7 +35,7 @@ class _ShopScreenState extends State<ShopScreen> {
     final l = L.of(context);
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l.mallName)),
+      appBar: AppBar(title: Text(l.mallName), actions: const [LanguageButton()]),
       body: ProductList(
         key: const ValueKey('all'),
         header: [

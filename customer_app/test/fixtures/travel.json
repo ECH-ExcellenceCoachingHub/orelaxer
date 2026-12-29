@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "siteUrl": "https://site.test",
+ "whatsappNumber": "250700000001",
+ "email": "info@orelaxer.com",
+ "permitNote": "Park permits, entry fees and activity availability are set by the Rwanda Development Board (RDB) and park operators, and are always subject to confirmation. ORELAXER confirms current fees and availability with you before anything is booked.",
+ "interests": [
+  "Gorilla trekking",
+  "Wildlife safari",
+  "Lake Kivu getaway",
+  "Hotel or accommodation",
+  "Airport transfer",
+  "Car hire",
+  "Cultural experiences",
+  "Complete Rwanda holiday",
+  "Other services"
+ ],
+ "travelStyles": [
+  "Luxury",
+  "Comfort",
+  "Budget-friendly",
+  "Flexible / let us advise"
+ ],
+ "arrangements": [
+  "Accommodation",
+  "Transportation",
+  "Activities",
+  "Airport pickup",
+  "Tour guide",
+  "Complete arrangements"
+ ],
+ "budgets": [
+  "Budget-friendly",
+  "Comfort",
+  "Luxury"
+ ],
+ "luggage": [
+  "Light: hand luggage only",
+  "Standard: one suitcase per person",
+  "Heavy: extra or oversized bags",
+  "Special: equipment, bikes or wheelchair"
+ ],
+ "services": [],
+ "destinations": [
+  {
+   "slug": "volcanoes-national-park",
+   "name": "Volcanoes National Park",
+   "shortName": "Volcanoes",
+   "region": "Musanze · Northern Province",
+   "tagline": "Bamboo, mist and an hour you will never forget.",
+   "summary": "Rwanda's share of the Virunga volcanoes: home to mountain gorillas, golden monkeys and some of the most beautiful hiking in East Africa.",
+   "intro": [
+    "In the far north-west, a chain of volcanoes rises above the farmland of Musanze. Their forested slopes form Volcanoes National Park, part of the wider Virunga massif shared with Uganda and the Democratic Republic of the Congo.",
+    "Mornings begin early at the park headquarters in Kinigi, where rangers brief each small group before the trek. Paths lead through cultivated fields, then into bamboo and montane forest where habituated mountain gorilla families live."
+   ],
+   "whyVisit": [
+    "One of very few places on earth to spend time with mountain gorillas in the wild.",
+    "Golden monkey tracking in the bamboo zone, a lighter and joyful alternative or addition.",
+    "Hikes to the crater lake of Mount Bisoke and to the Karisoke research site associated with Dian Fossey.",
+    "Easy combination with the Twin Lakes of Burera and Ruhondo and with Lake Kivu."
+   ],
+   "attractions": [
+    {
+     "name": "Mountain gorilla families",
+     "text": "Treks to habituated families, with groups kept small and time with the gorillas limited to one hour."
+    },
+    {
+     "name": "Mount Bisoke crater",
+     "text": "A steep, rewarding hike to a lake held in the volcano's summit crater, often wrapped in cloud."
+    },
+    {
+     "name": "Golden monkeys",
+     "text": "Lively, photogenic primates found in the park's bamboo forest."
+    },
+    {
+     "name": "Karisoke & Dian Fossey's grave",
+     "text": "A forest hike to the site of the research camp founded in 1967 and the grave of the primatologist."
+    }
+   ],
+   "activities": [
+    "Gorilla trekking",
+    "Golden monkey tracking",
+    "Bisoke crater hike",
+    "Dian Fossey tomb hike",
+    "Community and cultural visits",
+    "Lodge stays with volcano views"
+   ],
+   "bestTime": {
+    "headline": "Year-round, driest June–September and mid-December–February",
+    "text": "Gorilla trekking runs all year. The long dry season (about June to mid-September) and the short dry spell (about mid-December to early February) mean firmer trails, but they are also the busiest periods for permits. In the rains, the forest is lush and quieter; expect mud and bring layers."
+   },
+   "duration": "Guidance: 2–3 days, allowing a full day for gorilla trekking plus time for a hike or the Twin Lakes.",
+   "gettingThere": "Roughly 2½–3 hours by road from Kigali via Musanze. ORELAXER arranges private transfers.",
+   "experiences": [
+    "gorilla-trekking",
+    "adventure",
+    "nature-exploration",
+    "cultural-experiences"
+   ],
+   "hero": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fvolcanoes-ridge-view.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fvolcanoes-ridge-view.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/volcanoes-ridge-view.jpg",
+    "width": 2400,
+    "height": 1798,
+    "alt": "Aerial view of a hilltop lodge on a green ridge with the Virunga volcanoes behind, one crowned with a lenticular cloud",
+    "caption": "The Virunga volcanoes from the ridge above Lake Ruhondo",
+    "credit": "Esme Stewart"
+   },
+   "gallery": [
+    {
+     "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-mother-infant.jpg&w=1080&q=75",
+     "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-mother-infant.jpg&w=640&q=75",
+     "original": "https://www.orelaxer.com/images/photos/gorilla-mother-infant.jpg",
+     "width": 2400,
+     "height": 1732,
+     "alt": "A mountain gorilla mother resting in green vegetation as her infant plays beside her",
+     "caption": "Sabyinyo group, Volcanoes National Park",
+     "credit": "Carine06 from UK"
+    }
+   ],
+   "coords": [
+    -1.4316,
+    29.5937
+   ],
+   "category": "Wildlife & parks",
+   "icon": "trekking"
+  },
+  {
+   "slug": "akagera-national-park",
+   "name": "Akagera National Park",
+   "shortName": "Akagera",
+   "region": "Eastern Province",
+   "tagline": "Savannah, lakes and the quiet thrill of the game drive.",
+   "summary": "Rolling savannah, papyrus swamps and a chain of lakes along the Tanzanian border: Rwanda's classic safari park, now home to the Big Five.",
+   "intro": [
+    "Akagera is a different Rwanda: warm, open and golden. Acacia woodland gives way to grassland and a string of lakes and wetlands that follow the Akagera River along the eastern border.",
+    "The park is managed in partnership by the Rwanda Development Board and the conservation organisation African Parks. Lions and rhinos have been reintroduced, so Akagera is once again a Big Five destination."
+   ],
+   "whyVisit": [
+    "Rwanda's only savannah safari, with elephants, giraffes, zebras, buffalo, hippos and antelope.",
+    "Boat trips on Lake Ihema, close to hippos, crocodiles and abundant water birds.",
+    "Easy to reach from Kigali, so it works as a short add-on to a gorilla journey.",
+    "A rewarding park for birdwatchers, from fish eagles to papyrus specialists."
+   ],
+   "attractions": [
+    {
+     "name": "Lake Ihema",
+     "text": "The park's largest lake, explored by boat for hippos, crocodiles and water birds."
+    },
+    {
+     "name": "Northern plains",
+     "text": "Open grassland where giraffes, zebras and herds of antelope gather."
+    },
+    {
+     "name": "Big Five",
+     "text": "Elephant, buffalo, leopard, lion and rhino: sightings are never guaranteed, which is part of the magic."
+    },
+    {
+     "name": "Wetlands & papyrus",
+     "text": "Rich birdlife along the swamps and lake shores."
+    }
+   ],
+   "activities": [
+    "Self-drive or guided game drives",
+    "Boat trip on Lake Ihema",
+    "Night drives (offered by the park)",
+    "Birdwatching",
+    "Picnics with a view"
+   ],
+   "bestTime": {
+    "headline": "Best game viewing June–September",
+    "text": "In the long dry season animals gather near water and the grass is shorter, which makes for easier viewing. The park is open all year; after the rains it is green and beautiful, with excellent birdlife."
+   },
+   "duration": "Guidance: a long day trip from Kigali is possible; 1–2 nights allows dawn and dusk drives.",
+   "gettingThere": "Roughly 2½–3 hours by road from Kigali to the southern entrance.",
+   "experiences": [
+    "wildlife-safari",
+    "boat-excursions"
+   ],
+   "hero": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-giraffes-golden.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-giraffes-golden.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/akagera-giraffes-golden.jpg",
+    "width": 1620,
+    "height": 1080,
+    "alt": "Giraffes standing in golden savannah grass with a long blue ridge on the horizon",
+    "caption": "Savannah giraffes, Akagera National Park",
+    "credit": "Alex shema"
+   },
+   "gallery": [
+    {
+     "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-elephant-road.jpg&w=1080&q=75",
+     "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-elephant-road.jpg&w=640&q=75",
+     "original": "https://www.orelaxer.com/images/photos/akagera-elephant-road.jpg",
+     "width": 1620,
+     "height": 1080,
+     "alt": "An elephant walking towards the camera along a red dirt track through woodland",
+     "caption": "Elephant on the road, Akagera National Park",
+     "credit": "Alex shema"
+    }
+   ],
+   "coords": [
+    -1.8833,
+    30.7167
+   ],
+   "category": "Wildlife & parks",
+   "icon": "safari"
+  }
+ ],
+ "experiences": [
+  {
+   "slug": "gorilla-trekking",
+   "name": "Gorilla Trekking",
+   "category": "Wildlife",
+   "tagline": "One hour, face to face with a mountain gorilla family.",
+   "summary": "Trek through bamboo and montane forest in Volcanoes National Park to spend an hour with a habituated mountain gorilla family.",
+   "description": [
+    "Gorilla trekking is the experience that brings many travellers to Rwanda, and it lives up to its reputation. After an early briefing at Kinigi, you set out with rangers and trackers, first through farmland, then into the forest on the slopes of the Virunga volcanoes.",
+    "Treks can take from under an hour to several hours each way, depending on where the family has moved overnight. When you reach them, you spend one hour watching them feed, rest and play, an encounter of extraordinary calm.",
+    "We handle the details that make the day effortless: permit applications, an early-morning transfer to the park headquarters, lodging nearby and guidance on what to wear and bring."
+   ],
+   "expect": [
+    "An early start, with a briefing at the park headquarters in Kinigi.",
+    "Small groups (typically up to eight visitors) assigned to each gorilla family.",
+    "One hour with the gorillas once they are found; rangers guide distance and behaviour.",
+    "Uneven, sometimes muddy and steep terrain; porters are available locally to carry bags and help on the trail."
+   ],
+   "prepare": [
+    "Visitors must be at least 15 years old to trek.",
+    "Permits are limited and in high demand; book well ahead, especially for June to September.",
+    "Wear sturdy waterproof boots, long trousers and long sleeves, and garden-style gloves for nettles.",
+    "Bring a rain jacket, water and snacks. Do not trek if you are unwell; respiratory illness can harm gorillas.",
+    "A reasonable level of fitness helps; let us know about any mobility needs and we will ask the park about options."
+   ],
+   "duration": "Guidance: a full morning to a full day, including one hour with the gorillas.",
+   "where": [
+    "volcanoes-national-park"
+   ],
+   "note": "Gorilla permits are issued by RDB. Fees and promotional rates change; we confirm the current price at the time of your request.",
+   "hero": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-mother-infant.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-mother-infant.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/gorilla-mother-infant.jpg",
+    "width": 2400,
+    "height": 1732,
+    "alt": "A mountain gorilla mother resting in green vegetation as her infant plays beside her",
+    "caption": "Sabyinyo group, Volcanoes National Park",
+    "credit": "Carine06 from UK"
+   },
+   "gallery": [
+    {
+     "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-susa-portrait.jpg&w=1080&q=75",
+     "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-susa-portrait.jpg&w=640&q=75",
+     "original": "https://www.orelaxer.com/images/photos/gorilla-susa-portrait.jpg",
+     "width": 2400,
+     "height": 1600,
+     "alt": "A mountain gorilla looks towards the camera through wet green foliage",
+     "caption": "Susa group, Volcanoes National Park",
+     "credit": "Emmanuelkwizera"
+    }
+   ],
+   "icon": "trekking",
+   "interest": "Gorilla trekking"
+  },
+  {
+   "slug": "wildlife-safari",
+   "name": "Wildlife Safari",
+   "category": "Wildlife",
+   "tagline": "Golden savannah, open skies, and whatever the day brings.",
+   "summary": "Game drives across Akagera National Park's plains, woodland and lakeshores, Rwanda's Big Five safari.",
+   "description": [
+    "Akagera offers the classic safari, in a smaller and more peaceful setting than many in the region. Drive past herds of zebra and impala, find giraffes browsing among acacias and watch elephants cross the track ahead.",
+    "Lions and rhinos have been reintroduced in recent years. Combine your drives with a boat trip on Lake Ihema for hippos, crocodiles and water birds."
+   ],
+   "expect": [
+    "Game drives in a suitable vehicle, with an option to hire a park guide.",
+    "Early mornings and late afternoons are often best for sightings.",
+    "Wildlife sightings are natural and never guaranteed.",
+    "Optional boat trip on Lake Ihema and night drives (run by the park, subject to availability)."
+   ],
+   "prepare": [
+    "Neutral-coloured, light layers; a warm top for early starts.",
+    "Sun hat, sunscreen and binoculars.",
+    "Stay inside the vehicle except at designated points."
+   ],
+   "duration": "Guidance: a full day from Kigali, or 1–2 nights for the best light and variety.",
+   "where": [
+    "akagera-national-park"
+   ],
+   "hero": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-elephant-road.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-elephant-road.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/akagera-elephant-road.jpg",
+    "width": 1620,
+    "height": 1080,
+    "alt": "An elephant walking towards the camera along a red dirt track through woodland",
+    "caption": "Elephant on the road, Akagera National Park",
+    "credit": "Alex shema"
+   },
+   "gallery": [
+    {
+     "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-giraffes.jpg&w=1080&q=75",
+     "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fakagera-giraffes.jpg&w=640&q=75",
+     "original": "https://www.orelaxer.com/images/photos/akagera-giraffes.jpg",
+     "width": 2400,
+     "height": 1348,
+     "alt": "A group of giraffes gathered on green grassland in Akagera National Park",
+     "caption": "Giraffes, Akagera National Park",
+     "credit": "Joseph Lionceau"
+    }
+   ],
+   "icon": "safari",
+   "interest": "Wildlife safari"
+  }
+ ],
+ "stays": [
+  {
+   "slug": "luxury-lodges",
+   "name": "Luxury lodges & hotels",
+   "summary": "Exceptional comfort, service and settings, from volcano-view lodges to the capital's finest hotels.",
+   "suits": "Honeymoons, special occasions and travellers who want every detail considered.",
+   "destinations": [
+    "volcanoes-national-park",
+    "akagera-national-park",
+    "nyungwe-national-park",
+    "kigali",
+    "lake-kivu"
+   ],
+   "budgets": [
+    "Luxury"
+   ],
+   "maxGuests": 20,
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fvolcanoes-ridge-view.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fvolcanoes-ridge-view.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/volcanoes-ridge-view.jpg",
+    "width": 2400,
+    "height": 1798,
+    "alt": "Aerial view of a hilltop lodge on a green ridge with the Virunga volcanoes behind, one crowned with a lenticular cloud",
+    "caption": "The Virunga volcanoes from the ridge above Lake Ruhondo",
+    "credit": "Esme Stewart"
+   }
+  },
+  {
+   "slug": "boutique-hotels",
+   "name": "Boutique hotels",
+   "summary": "Characterful, smaller hotels with personal service and a sense of place.",
+   "suits": "Couples and independent travellers who value design and atmosphere.",
+   "destinations": [
+    "kigali",
+    "lake-kivu",
+    "volcanoes-national-park"
+   ],
+   "budgets": [
+    "Comfort",
+    "Luxury"
+   ],
+   "maxGuests": 12,
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fstay-kigali-pool.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fstay-kigali-pool.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/stay-kigali-pool.jpg",
+    "width": 2400,
+    "height": 1350,
+    "alt": "A hotel garden with a blue swimming pool and thatched roof overlooking Kigali's hills",
+    "caption": "A hotel garden in Kigali",
+    "credit": "Elvire Eijkman"
+   }
+  },
+  {
+   "slug": "lakeside-resorts",
+   "name": "Lakeside resorts",
+   "summary": "Gardens, terraces and water views on the shores of Lake Kivu and the Twin Lakes.",
+   "suits": "Families, couples and anyone ending a busy itinerary with rest.",
+   "destinations": [
+    "lake-kivu",
+    "twin-lakes-burera-ruhondo"
+   ],
+   "budgets": [
+    "Comfort",
+    "Luxury"
+   ],
+   "maxGuests": 20,
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkivu-palms-view.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkivu-palms-view.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/kivu-palms-view.jpg",
+    "width": 2400,
+    "height": 1350,
+    "alt": "Tall palm trees framing islands on Lake Kivu beyond terracotta rooftops",
+    "caption": "Lake Kivu from a hotel garden in Karongi",
+    "credit": "Score Beethoven"
+   }
+  }
+ ],
+ "transport": [
+  {
+   "slug": "airport-transfers",
+   "name": "Airport pickup & drop-off",
+   "summary": "Met on arrival at Kigali International Airport and driven to your hotel, any hour of the day.",
+   "details": [
+    "Flight tracking when you share your flight number",
+    "Meet-and-greet in arrivals",
+    "Return drop-off timed to your departure"
+   ],
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkigali-airport.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkigali-airport.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/kigali-airport.jpg",
+    "width": 2400,
+    "height": 1800,
+    "alt": "The terminal building at Kigali International Airport under a blue sky",
+    "caption": "Kigali International Airport",
+    "credit": "Hanay"
+   },
+   "icon": "flight"
+  },
+  {
+   "slug": "private-car-hire",
+   "name": "Private car hire",
+   "summary": "A vehicle for your trip, sized for your group and luggage, by the day or for your whole journey.",
+   "details": [
+    "Saloon, SUV and 4×4 options subject to availability",
+    "Daily or multi-day hire",
+    "Ask us about driver-guided or self-drive options"
+   ],
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Froad-kivu-belt.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Froad-kivu-belt.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/road-kivu-belt.jpg",
+    "width": 2400,
+    "height": 1600,
+    "alt": "A curving paved road through green hills in Western Rwanda",
+    "caption": "The Kivu Belt road, Rutsiro",
+    "credit": "Emmanuelkwizera"
+   },
+   "icon": "transport"
+  },
+  {
+   "slug": "chauffeur-services",
+   "name": "Chauffeur services",
+   "summary": "Professional drivers who know Rwanda's roads, for meetings, events or a relaxed day in Kigali.",
+   "details": [
+    "Hourly or daily",
+    "Business and event transport",
+    "Discreet, punctual and courteous"
+   ],
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkigali-boulevard.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fkigali-boulevard.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/kigali-boulevard.jpg",
+    "width": 2047,
+    "height": 1409,
+    "alt": "High view of a tree-lined boulevard in Kigali with traffic and green hills",
+    "caption": "Kigali",
+    "credit": "Emmanuelkwizera"
+   },
+   "icon": "transport"
+  }
+ ],
+ "vehicles": [
+  {
+   "name": "Luxury SUV",
+   "use": "Weddings, VIP guests and special occasions, with a professional chauffeur.",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Ffleet-luxury-suv.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Ffleet-luxury-suv.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/fleet-luxury-suv.jpg",
+    "width": 810,
+    "height": 1080,
+    "alt": "A black luxury SUV with a bouquet of white flowers on the bonnet, parked in a sunny tree-lined car park",
+    "caption": "Luxury SUV dressed for a wedding",
+    "credit": "ORELAXER"
+   },
+   "service": "Chauffeur services"
+  },
+  {
+   "name": "Executive SUV",
+   "use": "Airport pickups, business travel and comfortable days around Kigali.",
+   "image": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Ffleet-executive-suv.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Ffleet-executive-suv.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/fleet-executive-suv.jpg",
+    "width": 765,
+    "height": 1020,
+    "alt": "A polished black SUV parked on a quiet residential street lined with trees",
+    "caption": "Executive SUV",
+    "credit": "ORELAXER"
+   },
+   "service": "Airport pickup & drop-off"
+  }
+ ],
+ "articles": [
+  {
+   "slug": "discovering-rwandas-mountain-gorillas",
+   "title": "Discovering Rwanda's mountain gorillas",
+   "dek": "What a gorilla trek in Volcanoes National Park is really like, from the pre-dawn briefing to the hour that stays with you for life.",
+   "readingMinutes": 6,
+   "category": "Wildlife",
+   "hero": {
+    "url": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-mother-infant-2.jpg&w=1080&q=75",
+    "thumb": "https://www.orelaxer.com/_next/image?url=%2Fimages%2Fphotos%2Fgorilla-mother-infant-2.jpg&w=640&q=75",
+    "original": "https://www.orelaxer.com/images/photos/gorilla-mother-infant-2.jpg",
+    "width": 2400,
+    "height": 1607,
+    "alt": "A mother mountain gorilla holding her infant close among leaves",
+    "caption": "Mother and infant, Volcanoes National Park",
+    "credit": "Carine06 from UK"
+   },
+   "body": [
+    {
+     "paragraphs": [
+      "The day begins in the dark. By the time the sky turns grey-blue over the volcanoes, trekkers are gathering at the park headquarters in Kinigi, wrapped in layers, coffee in hand. There is a quiet excitement in the air that is hard to describe.",
+      "Mountain gorillas live only in the volcanic highlands shared by Rwanda, Uganda and the Democratic Republic of the Congo, and in Uganda's Bwindi forest. In Rwanda, they are found in Volcanoes National Park, where several families have been habituated to the calm presence of people."
+     ]
+    },
+    {
+     "heading": "The briefing and the trek",
+     "paragraphs": [
+      "Each small group is assigned to one gorilla family. Rangers explain the rules: keep your distance, keep voices low, do not eat or drink near the gorillas, and follow their instructions at all times. Then you drive to the trailhead.",
+      "The walk begins through potato fields and stone walls before entering the forest. Trackers, who have been out since early morning, radio the family's position. Some treks take under an hour; others climb steadily for several. Porters from local communities can carry bags and offer a steadying hand, and hiring one directly supports families living around the park."
+     ]
+    },
+    {
+     "heading": "One hour",
+     "paragraphs": [
+      "Then, suddenly, they are there. A juvenile tumbles out of the undergrowth; a mother cradles her infant; a silverback sits in the bamboo, chewing slowly, utterly unbothered. Time with the gorillas is limited to one hour, and it feels both endless and far too short.",
+      "Most people put the camera down at some point, simply to watch. It is a moment of connection that many travellers describe as the most memorable of their lives."
+     ]
+    },
+    {
+     "heading": "Practical notes",
+     "paragraphs": [
+      "Trekkers must be at least 15. Permits are issued by the Rwanda Development Board and are limited, so plan early, especially for June to September. Wear waterproof boots, long sleeves and gloves, and bring a rain jacket. If you feel unwell, tell your guide: gorillas are vulnerable to human illnesses.",
+      "We take care of permits, transfers and nearby lodging so your only job on the day is to enjoy it."
+     ]
+    }
+   ],
+   "related": {
+    "destinations": [
+     "volcanoes-national-park"
+    ],
+    "experiences": [
+     "gorilla-trekking"
+    ]
+   }
+  }
+ ]
+}

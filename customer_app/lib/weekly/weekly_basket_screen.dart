@@ -10,6 +10,7 @@ import '../mall/order_screen.dart';
 import 'items_editor.dart';
 import 'schedule.dart';
 import 'weekly_form_screen.dart';
+import '../mall/status_labels.dart';
 
 /// WB-007 to WB-014: one weekly basket. The next delivery can be changed or
 /// skipped until its deadline; the basket can be changed, paused, resumed or
@@ -182,7 +183,7 @@ class _WeeklyBasketScreenState extends State<WeeklyBasketScreen> {
           ),
           gap,
         ],
-        Align(alignment: AlignmentDirectional.centerStart, child: OrxStatusChip(status: b.status, kindLabel: l.weeklyStatusLabel)),
+        Align(alignment: AlignmentDirectional.centerStart, child: OrxStatusChip(status: b.status, label: statusLabel(l, b.status), kindLabel: l.weeklyStatusLabel)),
         const SizedBox(height: OrxSpace.s3),
         _Fact(label: l.weeklySchedule, value: scheduleText(l, b.frequency, b.deliveryDay)),
         _Fact(label: l.deliverTo, value: '${b.address}\n${b.zone.name}'),
@@ -383,8 +384,8 @@ class _PastDelivery extends StatelessWidget {
               spacing: OrxSpace.s2,
               runSpacing: OrxSpace.s2,
               children: [
-                OrxStatusChip(status: d.status, kindLabel: l.deliveryLabel),
-                if (order != null) OrxStatusChip(status: order.paymentStatus, kindLabel: l.paymentLabel),
+                OrxStatusChip(status: d.status, label: statusLabel(l, d.status), kindLabel: l.deliveryLabel),
+                if (order != null) OrxStatusChip(status: order.paymentStatus, label: statusLabel(l, order.paymentStatus), kindLabel: l.paymentLabel),
               ],
             ),
             if (reason != null) ...[const SizedBox(height: OrxSpace.s2), Text(reason, style: theme.textTheme.bodyMedium)],

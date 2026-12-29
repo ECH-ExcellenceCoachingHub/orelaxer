@@ -6,36 +6,66 @@ import 'api/api_client.dart';
 import 'api/firebase_phone_verifier.dart';
 import 'api/session.dart';
 import 'app_scope.dart';
+import 'dates.dart';
 import 'home_shell.dart';
+import 'language.dart';
 import 'l10n/app_localizations.dart';
 import 'mall/basket_controller.dart';
+import 'travel/travel_repository.dart';
 
 void main() {
+  // Plugins (secure storage) can only be used once Flutter is set up; without this,
+  // the saved session and language could not be read at launch.
+  WidgetsFlutterBinding.ensureInitialized();
   final api = ApiClient(session: Session(SecureTokenStore()), phoneVerifier: FirebasePhoneVerifier());
   api.restore();
-  runApp(OrelaxerCustomerApp(api: api, basket: BasketController(api)));
+  final language = LanguageController(SecureLanguageStore())..restore();
+  runApp(OrelaxerCustomerApp(api: api, basket: BasketController(api), travel: TravelRepository(), language: language));
 }
 
 /// ORELAXER Mall & Travel customer app. Services come in from main() (or a test).
 class OrelaxerCustomerApp extends StatelessWidget {
-  const OrelaxerCustomerApp({super.key, required this.api, required this.basket});
+  OrelaxerCustomerApp({super.key, required this.api, required this.basket, TravelRepository? travel, LanguageController? language})
+    : travel = travel ?? TravelRepository(),
+      language = language ?? LanguageController(MemoryLanguageStore());
 
   final ApiClient api;
   final BasketController basket;
+  final TravelRepository travel;
+  final LanguageController language;
 
   @override
   Widget build(BuildContext context) {
     return AppScope(
       api: api,
       basket: basket,
-      child: MaterialApp(
-        title: 'ORELAXER',
-        debugShowCheckedModeBanner: false,
-        theme: orxTheme(),
-        // English only until French and Kinyarwanda strings are reviewed and approved.
-        localizationsDelegates: const [L.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
-        supportedLocales: L.supportedLocales,
-        home: const HomeShell(),
+      travel: travel,
+      language: language,
+      child: ValueListenableBuilder<Locale?>(
+        valueListenable: language,
+        builder: (context, locale, _) => MaterialApp(
+          title: 'ORELAXER',
+          debugShowCheckedModeBanner: false,
+          theme: orxTheme(),
+          // English and each language with an approved app_xx.arb (made by
+          // tool/arb_from_xlsx.py). Flutter's own controls have no Kinyarwanda,
+          // so they fall back to English.
+          localizationsDelegates: const [
+            L.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            EnglishMaterialFallback(),
+            EnglishCupertinoFallback(),
+          ],
+          supportedLocales: L.supportedLocales,
+          locale: locale,
+          builder: (context, child) {
+            AppDates.use(L.of(context));
+            return child!;
+          },
+          home: const HomeShell(),
+        ),
       ),
     );
   }
