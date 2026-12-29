@@ -1720,55 +1720,56 @@ class LRw extends L {
 
   @override
   String get stillConnecting =>
-      'Still connecting. When the shop has been quiet it can take up to a minute to wake up.';
+      'Turacyahuza. Iyo iduka rimaze igihe ridakoreshwa, bishobora gufata umunota umwe kugira ngo ryongere gukora.';
 
   @override
-  String get inStock => 'In stock';
+  String get inStock => 'Birahari';
 
   @override
-  String get aboutProduct => 'About this product';
+  String get aboutProduct => 'Ibyerekeye iki gicuruzwa';
 
   @override
-  String get deliveredInKigali => 'Delivered in Kigali';
+  String get deliveredInKigali => 'Tubikugezaho i Kigali';
 
   @override
   String get deliveredInKigaliHint =>
-      'Choose your zone and delivery day at checkout. The fee is shown before you pay.';
+      'Hitamo agace n\'umunsi wo kubikugezaho usoza komande. Amafaranga yo kubikugezaho ubibona mbere yo kwishyura.';
 
   @override
-  String get payMobileMoney => 'Pay with mobile money';
+  String get payMobileMoney => 'Wishyura na mobile money';
 
   @override
-  String get payMobileMoneyHint => 'MTN MoMo or Airtel Money. No card needed.';
+  String get payMobileMoneyHint =>
+      'MTN MoMo cyangwa Airtel Money. Nta karita ikenewe.';
 
   @override
   String moreFrom(String category) {
-    return 'More from $category';
+    return 'Ibindi muri $category';
   }
 
   @override
-  String get moreProducts => 'You may also like';
+  String get moreProducts => 'Ushobora no gukunda ibi';
 
   @override
   String searchSeeAll(String query) {
-    return 'See all results for “$query”';
+    return 'Reba ibisubizo byose bya “$query”';
   }
 
   @override
   String get searchUnavailable =>
-      'Suggestions aren\'t available right now. Press search to try again.';
+      'Ibyifuzo ntibiboneka ubu. Kanda ushakishe kugira ngo wongere ugerageze.';
 
   @override
-  String get size => 'Size';
+  String get size => 'Ingano';
 
   @override
-  String get priceFrom => 'From';
+  String get priceFrom => 'Guhera kuri';
 
   @override
-  String get chooseSize => 'Choose size';
+  String get chooseSize => 'Hitamo ingano';
 
   @override
   String chooseSizeOf(String name) {
-    return 'Choose a size of $name';
+    return 'Hitamo ingano ya $name';
   }
 }
