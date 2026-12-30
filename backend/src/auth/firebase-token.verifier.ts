@@ -1,4 +1,4 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { Logger, UnauthorizedException } from '@nestjs/common';
 import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { AppConfig } from '../config/app-config.service.js';
@@ -25,6 +25,7 @@ type VerifyIdToken = (idToken: string) => Promise<FirebaseClaims>;
  */
 export class FirebaseTokenVerifier {
   private readonly verifyIdToken: VerifyIdToken;
+  private readonly logger = new Logger('PhoneSignIn');
 
   constructor(config: AppConfig, verifyIdToken?: VerifyIdToken) {
     this.verifyIdToken = verifyIdToken ?? firebaseVerifier(config);
@@ -34,7 +35,11 @@ export class FirebaseTokenVerifier {
     let claims: FirebaseClaims;
     try {
       claims = await this.verifyIdToken(idToken);
-    } catch {
+    } catch (e) {
+      const reason = e instanceof Error ? e.message : String(e);
+      this.logger.warn(
+        `firebase token not accepted: ${reason.replace(/\s+/g, ' ').slice(0, 200)}`,
+      );
       throw new UnauthorizedException(FIREBASE_SIGN_IN_FAILED);
     }
     const fresh = now / 1000 - claims.auth_time <= FRESH_SIGN_IN_SECONDS;
@@ -43,6 +48,9 @@ export class FirebaseTokenVerifier {
       !claims.phone_number ||
       !fresh
     ) {
+      this.logger.warn(
+        `firebase token not accepted: provider=${claims.firebase?.sign_in_provider} phone=${claims.phone_number ? 'yes' : 'no'} fresh=${fresh}`,
+      );
       throw new UnauthorizedException(FIREBASE_SIGN_IN_FAILED);
     }
     return claims.phone_number;

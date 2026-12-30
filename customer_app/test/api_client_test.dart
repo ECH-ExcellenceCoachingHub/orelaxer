@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:orelaxer_customer/api/api_client.dart';
 import 'package:orelaxer_customer/api/models.dart';
+import 'package:orelaxer_customer/api/phone_verifier.dart';
 import 'package:orelaxer_customer/api/session.dart';
 import 'package:orx_ui/orx_ui.dart';
 
@@ -131,4 +134,55 @@ void main() {
       expect(seen, ['POST /v1/checkout key-1', 'POST /v1/checkout key-1']);
     });
   });
+
+  group('Firebase sign-in reports', () {
+    (ApiClient, List<Map<String, dynamic>>) firebaseApi(PhoneVerifier verifier) {
+      final reports = <Map<String, dynamic>>[];
+      final client = MockClient((r) async {
+        if (r.url.path == '/v1/auth/methods') return http.Response('{"signIn":"firebase"}', 200);
+        if (r.url.path == '/v1/auth/report') {
+          reports.add(jsonDecode(r.body) as Map<String, dynamic>);
+          return http.Response('', 204);
+        }
+        return http.Response('{}', 404);
+      });
+      return (ApiClient(session: Session(MemoryTokenStore()), baseUrl: 'http://api.test', client: client, phoneVerifier: verifier, retryDelays: const []), reports);
+    }
+
+    test('a code that was sent is reported', () async {
+      final (api, reports) = firebaseApi(_Verifier());
+      await api.requestCode('0731234567');
+      await pumpEventQueue();
+      expect([for (final r in reports) r['step']], ['send-start', 'code-sent']);
+      expect(reports.last['phone'], '+250731234567');
+    });
+
+    test("Firebase's own error code reaches the API", () async {
+      final (api, reports) = firebaseApi(_Verifier(fail: const PhoneSignInException(PhoneSignInError.failed, code: 'invalid-app-credential', detail: 'The app is not authorized.')));
+      await expectLater(api.requestCode('0788123456'), throwsA(isA<PhoneSignInException>()));
+      await pumpEventQueue();
+      expect(reports.last, containsPair('step', 'send-failed'));
+      expect(reports.last, containsPair('code', 'invalid-app-credential'));
+      expect(reports.last, containsPair('message', 'The app is not authorized.'));
+    });
+
+    test('a report the API refuses does not stop sign-in', () async {
+      final client = MockClient((r) async => r.url.path == '/v1/auth/methods' ? http.Response('{"signIn":"firebase"}', 200) : http.Response('down', 503));
+      final api = ApiClient(session: Session(MemoryTokenStore()), baseUrl: 'http://api.test', client: client, phoneVerifier: _Verifier(), retryDelays: const []);
+      expect((await api.requestCode('0788123456')).phone, '+250788123456');
+    });
+  });
+}
+
+class _Verifier implements PhoneVerifier {
+  _Verifier({this.fail});
+  final PhoneSignInException? fail;
+
+  @override
+  Future<void> send(String e164) async {
+    if (fail != null) throw fail!;
+  }
+
+  @override
+  Future<String> confirm(String code) async => 'token';
 }

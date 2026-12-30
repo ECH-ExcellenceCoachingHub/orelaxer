@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, Length, Matches } from 'class-validator';
+import {
+  IsIn,
+  IsOptional,
+  IsString,
+  Length,
+  Matches,
+  MaxLength,
+} from 'class-validator';
 import { UserDto } from '../users/users.dto.js';
 
 export class RequestOtpDto {
@@ -43,6 +50,48 @@ export class FirebaseSignInDto {
   @IsString()
   @Length(20, 5000)
   idToken!: string;
+}
+
+export const SIGN_IN_STEPS = [
+  'send-start',
+  'code-sent',
+  'auto-verified',
+  'send-failed',
+  'confirm-failed',
+] as const;
+export type SignInStep = (typeof SIGN_IN_STEPS)[number];
+
+/** What the app saw while Firebase sent or checked a code, for the logs. */
+export class SignInReportDto {
+  @ApiProperty({ enum: SIGN_IN_STEPS })
+  @IsIn(SIGN_IN_STEPS)
+  step!: SignInStep;
+
+  @ApiProperty({ required: false, example: '+250788123456' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  phone?: string;
+
+  @ApiProperty({
+    required: false,
+    example: 'invalid-app-credential',
+    description: "Firebase's error code.",
+  })
+  @IsOptional()
+  @Matches(/^[\w.-]{1,80}$/)
+  code?: string;
+
+  @ApiProperty({ required: false, description: "Firebase's error message." })
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  message?: string;
+
+  @ApiProperty({ required: false, example: 'android' })
+  @IsOptional()
+  @Matches(/^[\w.-]{1,20}$/)
+  platform?: string;
 }
 
 export class RefreshDto {

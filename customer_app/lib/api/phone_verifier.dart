@@ -11,8 +11,12 @@ abstract class PhoneVerifier {
 enum PhoneSignInError { badPhone, wrongCode, codeExpired, tooMany, smsLimit, unavailable, failed }
 
 class PhoneSignInException implements Exception {
-  const PhoneSignInException(this.error);
+  const PhoneSignInException(this.error, {this.code, this.detail});
   final PhoneSignInError error;
+
+  /// Firebase's own error code and message, for the API's logs.
+  final String? code;
+  final String? detail;
 
   @override
   String toString() => 'PhoneSignInException(${error.name})';

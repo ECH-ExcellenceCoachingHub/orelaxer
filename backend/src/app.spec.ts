@@ -100,6 +100,7 @@ describe('app wiring', () => {
       '/v1/auth/otp/request',
       '/v1/auth/otp/verify',
       '/v1/auth/refresh',
+      '/v1/auth/report',
       '/v1/basket',
       '/v1/basket/items/{productId}',
       '/v1/categories',

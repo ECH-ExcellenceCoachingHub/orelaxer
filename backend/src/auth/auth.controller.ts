@@ -5,17 +5,23 @@ import {
   Get,
   Headers,
   HttpCode,
+  Logger,
   NotFoundException,
   Post,
 } from '@nestjs/common';
 import {
   ApiConflictResponse,
+  ApiNoContentResponse,
   ApiOkResponse,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { normalizeRwandaPhone } from '../common/phone.js';
+import {
+  maskPhone,
+  mobileNetwork,
+  normalizeRwandaPhone,
+} from '../common/phone.js';
 import { AppConfig } from '../config/app-config.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { toUserDto } from '../users/users.dto.js';
@@ -26,6 +32,7 @@ import {
   RequestOtpResponseDto,
   SessionDto,
   SignInMethodsDto,
+  SignInReportDto,
   TokensDto,
   VerifyOtpDto,
 } from './auth.dto.js';
@@ -38,6 +45,8 @@ import { TokenService } from './token.service.js';
 @Public()
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger('PhoneSignIn');
+
   constructor(
     private readonly otp: OtpService,
     private readonly tokens: TokenService,
@@ -100,8 +109,42 @@ export class AuthController {
     @Headers('user-agent') userAgent?: string,
   ): Promise<SessionDto> {
     this.only('firebase');
-    const phone = parsePhone(await this.firebase.phoneOf(dto.idToken));
-    return this.startSession(phone, userAgent);
+    let phone: string;
+    try {
+      phone = parsePhone(await this.firebase.phoneOf(dto.idToken));
+    } catch (e) {
+      this.logger.warn(`firebase sign-in refused: ${oneLine(errorText(e))}`);
+      throw e;
+    }
+    const session = await this.startSession(phone, userAgent);
+    this.logger.log(`session started ${describePhone(phone)}`);
+    return session;
+  }
+
+  /**
+   * The app reports each step of Firebase phone sign-in (code sent, or
+   * Firebase's error), so failures on customers' phones show in the logs.
+   * Firebase sends the SMS itself; this API would otherwise never see it.
+   */
+  @Post('report')
+  @HttpCode(204)
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @ApiNoContentResponse()
+  report(
+    @Body() dto: SignInReportDto,
+    @Headers('user-agent') userAgent?: string,
+  ): void {
+    const parts = [
+      `step=${dto.step}`,
+      describePhone(dto.phone),
+      dto.code && `code=${dto.code}`,
+      dto.message && `message="${oneLine(dto.message)}"`,
+      dto.platform && `platform=${dto.platform}`,
+      userAgent && `ua="${oneLine(userAgent).slice(0, 80)}"`,
+    ].filter(Boolean);
+    const line = parts.join(' ');
+    if (dto.step.endsWith('failed')) this.logger.warn(line);
+    else this.logger.log(line);
   }
 
   private only(method: 'sms' | 'firebase'): void {
@@ -162,4 +205,21 @@ function parsePhone(input: string): string {
     );
   }
   return phone;
+}
+
+/** "phone=+250788***456 network=mtn", without the full number. */
+function describePhone(input?: string): string {
+  const phone = input ? normalizeRwandaPhone(input) : null;
+  if (!phone) return input ? 'phone=invalid' : 'phone=none';
+  return `phone=${maskPhone(phone)} network=${mobileNetwork(phone) ?? 'other'}`;
+}
+
+/** Keeps a log entry on one line (no forged entries from user text). */
+function oneLine(text: string): string {
+  return text.replace(/[\r\n\t]+/g, ' ').replace(/"/g, "'");
+}
+
+function errorText(e: unknown): string {
+  if (e instanceof Error) return e.message;
+  return String(e);
 }

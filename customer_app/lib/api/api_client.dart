@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:math';
 
 import 'package:http/http.dart' as http;
@@ -121,7 +122,14 @@ class ApiClient {
     if (await signInMethod() == 'firebase') {
       final e164 = toRwandaE164(phone);
       if (e164 == null) throw const PhoneSignInException(PhoneSignInError.badPhone);
-      await _verifier.send(e164);
+      _report('send-start', phone: e164);
+      try {
+        await _verifier.send(e164);
+      } on PhoneSignInException catch (e) {
+        _report('send-failed', phone: e164, error: e);
+        rethrow;
+      }
+      _report('code-sent', phone: e164);
       return (phone: e164, resendInSeconds: firebaseResendSeconds);
     }
     final j = await _send('POST', '/v1/auth/otp/request', body: {'phone': phone}) as Json;
@@ -131,13 +139,39 @@ class ApiClient {
   Future<void> verifyCode(String phone, String code) async {
     final Json j;
     if (await signInMethod() == 'firebase') {
-      final idToken = await _verifier.confirm(code);
+      final String idToken;
+      try {
+        idToken = await _verifier.confirm(code);
+      } on PhoneSignInException catch (e) {
+        _report('confirm-failed', phone: phone, error: e);
+        rethrow;
+      }
       j = await _send('POST', '/v1/auth/firebase', body: {'idToken': idToken}) as Json;
     } else {
       j = await _send('POST', '/v1/auth/otp/verify', body: {'phone': phone, 'code': code}) as Json;
     }
     await session.saveTokens(j);
     session.signedInAs(User.fromJson(j['user'] as Json));
+  }
+
+  /// Tells the API how a Firebase sign-in step went, so failures on
+  /// customers' phones appear in its logs. Never waits and never fails.
+  void _report(String step, {String? phone, PhoneSignInException? error}) {
+    final code = error?.code;
+    final detail = error?.detail;
+    final message = detail == null || detail.isEmpty ? null : (detail.length > 300 ? detail.substring(0, 300) : detail);
+    final body = {
+      'step': step,
+      'phone': ?phone,
+      'code': ?(code != null && RegExp(r'^[\w.-]{1,80}$').hasMatch(code) ? code : null),
+      'message': ?message,
+      'platform': Platform.operatingSystem,
+    };
+    unawaited(
+      _http
+          .post(Uri.parse('$baseUrl/v1/auth/report'), headers: {'content-type': 'application/json'}, body: jsonEncode(body))
+          .then<void>((_) {}, onError: (_) {}),
+    );
   }
 
   Future<void> saveName(String name) async {

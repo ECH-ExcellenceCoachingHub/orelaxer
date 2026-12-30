@@ -18,8 +18,8 @@ class FirebasePhoneVerifier implements PhoneVerifier {
     try {
       if (Firebase.apps.isEmpty) await Firebase.initializeApp();
       return FirebaseAuth.instance;
-    } catch (_) {
-      throw const PhoneSignInException(PhoneSignInError.unavailable);
+    } catch (e) {
+      throw PhoneSignInException(PhoneSignInError.unavailable, code: 'firebase-not-started', detail: '$e');
     }
   }
 
@@ -69,7 +69,7 @@ class FirebasePhoneVerifier implements PhoneVerifier {
     }
   }
 
-  static PhoneSignInException _mapped(FirebaseAuthException e) => PhoneSignInException(switch (e.code) {
+  static PhoneSignInException _mapped(FirebaseAuthException e) => PhoneSignInException(code: e.code, detail: e.message, switch (e.code) {
         'invalid-phone-number' || 'missing-phone-number' => PhoneSignInError.badPhone,
         'invalid-verification-code' || 'missing-verification-code' => PhoneSignInError.wrongCode,
         'session-expired' || 'code-expired' || 'invalid-verification-id' => PhoneSignInError.codeExpired,
