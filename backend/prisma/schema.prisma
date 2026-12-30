@@ -229,6 +229,7 @@ model Product {
   supplier               Supplier                @relation(fields: [supplierId], references: [id])
   basketItems            BasketItem[]
   orderLines             OrderLine[]
+  webOrderLines          WebOrderLine[]
   recurringBasketItems   RecurringBasketItem[]
   recurringDeliveryItems RecurringDeliveryItem[]
 
@@ -254,6 +255,7 @@ model DeliveryZone {
 
   orders           Order[]
   recurringBaskets RecurringBasket[]
+  webOrders        WebOrder[]
 
   @@map("delivery_zones")
 }
@@ -357,6 +359,68 @@ model OrderLine {
   @@index([orderId])
   @@index([supplierId])
   @@map("order_lines")
+}
+
+// ---------------------------------------------------------------------------
+// Website orders: sent from orelaxer.com without an account, by WhatsApp or
+// email. Saved here so staff see them in /admin. Prices are the catalogue's
+// at the time of sending. Payment is arranged in the conversation, so there
+// is no payment status here; status uses the order vocabulary.
+// ---------------------------------------------------------------------------
+
+enum WebOrderChannel {
+  whatsapp
+  email
+}
+
+model WebOrder {
+  id              String          @id @default(uuid()) @db.Uuid
+  /// Human-facing number, shown as WEB-000123 and quoted in the message.
+  number          Int             @unique @default(autoincrement())
+  status          OrderStatus     @default(placed)
+  channel         WebOrderChannel
+  customerName    String          @map("customer_name")
+  /// E.164 (+2507XXXXXXXX).
+  phone           String
+  zoneId          String?         @map("zone_id") @db.Uuid
+  /// Copied when sent, so later zone edits don't change past orders.
+  zoneName        String?         @map("zone_name")
+  address         String
+  note            String?
+  subtotalRwf     Int             @map("subtotal_rwf")
+  deliveryFeeRwf  Int             @map("delivery_fee_rwf")
+  totalRwf        Int             @map("total_rwf")
+  /// Notes staff keep for themselves; never shown to the customer.
+  staffNote       String?         @map("staff_note")
+  /// Random id from the browser, so pressing send twice saves one order.
+  clientRequestId String          @unique @map("client_request_id")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  zone  DeliveryZone?  @relation(fields: [zoneId], references: [id])
+  lines WebOrderLine[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("web_orders")
+}
+
+model WebOrderLine {
+  id           String @id @default(uuid()) @db.Uuid
+  webOrderId   String @map("web_order_id") @db.Uuid
+  productId    String @map("product_id") @db.Uuid
+  productName  String @map("product_name")
+  unit         String
+  slug         String
+  unitPriceRwf Int    @map("unit_price_rwf")
+  quantity     Int
+  lineTotalRwf Int    @map("line_total_rwf")
+
+  webOrder WebOrder @relation(fields: [webOrderId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id])
+
+  @@index([webOrderId])
+  @@map("web_order_lines")
 }
 
 enum PaymentMethod {

@@ -7,6 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { FinalCta } from "@/components/home/FinalCta";
 import { pageMetadata } from "@/lib/seo";
@@ -56,6 +57,9 @@ export default function ExperiencesPage() {
                         <WhatsAppLink context={{ kind: "experience", name: e.name, destination: destinationName(e.where[0]) }} variant="link" className="text-kivu">
                           Booking enquiry
                         </WhatsAppLink>
+                        <EmailLink context={{ kind: "experience", name: e.name, destination: destinationName(e.where[0]) }} variant="link" className="text-kivu">
+                          Email enquiry
+                        </EmailLink>
                       </div>
                     </div>
                   </div>

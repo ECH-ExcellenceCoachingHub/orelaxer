@@ -11,18 +11,13 @@ import { formatRwf } from "@/lib/money";
 const features: { icon: UiIconName; title: string; text: string }[] = [
   {
     icon: "basket",
-    title: "Shop and pay by mobile money",
-    text: "Fill your basket, choose your delivery area and pay with MTN MoMo or Airtel Money. Nothing is taken until you approve it on your phone.",
-  },
-  {
-    icon: "repeat",
-    title: "A weekly basket that repeats",
-    text: "Set your usual items once. Change, skip or pause any delivery before its deadline, and pay for each one as it comes.",
+    title: "Order on WhatsApp or by email",
+    text: "Fill your basket on the website and send it to us on WhatsApp or by email. No account needed. We confirm the price, delivery time and payment in our reply.",
   },
   {
     icon: "truck",
-    title: "Follow your delivery",
-    text: "See when your order is packed and on the way, how many stops are before yours, and the code to give the driver at your door.",
+    title: "Delivered to your area",
+    text: "Choose your delivery area and see its fee before you send the order, so you know the total upfront.",
   },
 ];
 
@@ -59,9 +54,6 @@ export function MallSection() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href="/shop" className="btn btn-primary">
               Shop now
-            </Link>
-            <Link href="/weekly-basket" className="btn btn-outline">
-              Start a weekly basket
             </Link>
           </div>
         </div>

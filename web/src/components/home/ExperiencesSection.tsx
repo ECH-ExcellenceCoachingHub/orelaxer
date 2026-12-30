@@ -3,6 +3,7 @@ import { experiences } from "@/content/experiences";
 import { Photo } from "@/components/ui/Photo";
 import { Eyebrow } from "@/components/ui/Brand";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { destinationName } from "@/content/destinations";
 import { ExperienceIndex } from "./ExperienceIndex";
@@ -39,6 +40,9 @@ export function ExperiencesSection() {
             <WhatsAppLink context={wa} variant="link" className="text-mist/70 hover:text-mist">
               Enquire
             </WhatsAppLink>
+            <EmailLink context={wa} variant="link" className="text-mist/70 hover:text-mist">
+              Email
+            </EmailLink>
           </div>
         </div>
       ),
@@ -61,6 +65,9 @@ export function ExperiencesSection() {
             <WhatsAppLink context={wa} variant="link" className="text-mist/75">
               Enquire
             </WhatsAppLink>
+            <EmailLink context={wa} variant="link" className="text-mist/75">
+              Email
+            </EmailLink>
           </div>
         </article>
       ),

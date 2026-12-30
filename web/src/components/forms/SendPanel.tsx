@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { WhatsAppGlyph } from "@/components/ui/BrandIcon";
-import { mailtoUrl, whatsappUrl } from "@/lib/whatsapp";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { EmailSend } from "./EmailSend";
 
 /**
  * Shared "send" step for inquiry forms. Opens WhatsApp with the prepared
@@ -26,7 +27,7 @@ export function SendPanel({
   subject: string;
   label?: string;
 }) {
-  const [status, setStatus] = useState<"idle" | "opened" | "copied" | "copy-failed">("idle");
+  const [status, setStatus] = useState<"idle" | "opened" | "emailed" | "copied" | "copy-failed">("idle");
   const wa = whatsappUrl(message, whatsappNumber);
 
   const copy = async () => {
@@ -41,59 +42,57 @@ export function SendPanel({
 
   return (
     <div className="space-y-4">
-      {wa ? (
-        <a
-          href={valid ? wa : undefined}
-          target="_blank"
-          rel="noopener noreferrer"
-          role={valid ? undefined : "button"}
-          tabIndex={0}
-          onClick={(e) => {
-            if (!valid) {
-              e.preventDefault();
-              onInvalid();
-            } else setStatus("opened");
-          }}
-          onKeyDown={(e) => {
-            if (!valid && (e.key === "Enter" || e.key === " ")) {
-              e.preventDefault();
-              onInvalid();
-            }
-          }}
-          className="btn btn-primary w-full sm:w-auto"
-        >
-          <WhatsAppGlyph size={18} />
-          {label}
-        </a>
-      ) : (
-        <p className="border-l-2 border-tan bg-sand-soft px-4 py-3 text-body-small leading-relaxed text-ink">
-          Our WhatsApp line is being set up. Please send your request by email or copy it below, and we&rsquo;ll reply as soon as we can.
-        </p>
-      )}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        {email && (
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        {wa ? (
           <a
-            href={valid ? mailtoUrl(email, subject, message) : undefined}
+            href={valid ? wa : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
             role={valid ? undefined : "button"}
             tabIndex={0}
             onClick={(e) => {
               if (!valid) {
                 e.preventDefault();
                 onInvalid();
+              } else setStatus("opened");
+            }}
+            onKeyDown={(e) => {
+              if (!valid && (e.key === "Enter" || e.key === " ")) {
+                e.preventDefault();
+                onInvalid();
               }
             }}
-            className={wa ? "btn-ghost-link text-kivu" : "btn btn-primary"}
+            className="btn btn-primary w-full sm:w-auto"
           >
-            Send by email instead
+            <WhatsAppGlyph size={18} />
+            {label}
           </a>
+        ) : (
+          <p className="border-l-2 border-tan bg-sand-soft px-4 py-3 text-body-small leading-relaxed text-ink">
+            Our WhatsApp line is being set up. Please send your request by email or copy it below, and we&rsquo;ll reply as soon as we can.
+          </p>
         )}
-        <button type="button" onClick={copy} className={!wa && !email ? "btn btn-primary" : "btn-ghost-link text-kivu"}>
+        <EmailSend
+          email={email}
+          subject={subject}
+          message={message}
+          valid={valid}
+          onInvalid={onInvalid}
+          onSent={() => setStatus("emailed")}
+          className={wa ? "btn btn-outline w-full sm:w-auto" : "btn btn-primary w-full sm:w-auto"}
+        />
+      </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <button type="button" onClick={copy} className={!wa && !/.+@.+\..+/.test(email) ? "btn btn-primary" : "btn-ghost-link text-kivu"}>
           Copy request text
         </button>
       </div>
       <div aria-live="polite" className="text-body-small leading-relaxed text-stone">
         {status === "opened" && (
           <p>WhatsApp should now be open with your message. Review it and press send there. This is a request for assistance, not a confirmed booking.</p>
+        )}
+        {status === "emailed" && (
+          <p>Your email app should now be open with your request written out. Press send there. This is a request for assistance, not a confirmed booking.</p>
         )}
         {status === "copied" && <p>Copied. Paste it into WhatsApp, email or any message app.</p>}
         {status === "copy-failed" && <p className="field-error">Copying isn&rsquo;t available in this browser. Please select the preview text and copy it manually.</p>}

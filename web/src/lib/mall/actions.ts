@@ -2,14 +2,13 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { refresh } from "next/cache";
 import { api } from "./api";
 import { accessToken } from "./account";
 import { ENDED_COOKIE, REFRESH_COOKIE, ACCESS_COOKIE, safeNext, sessionCookies } from "./cookies";
-import type { Basket, Order, Payment, PaymentMethod, Session } from "./types";
+import type { Session } from "./types";
 
 /**
- * Mall Server Actions. Each returns a result instead of throwing, so the
+ * Sign-in Server Actions (staff signing in to /admin; shoppers never sign in on the web). Each returns a result instead of throwing, so the
  * screen can show the API's own message. `reason: "signin"` means the
  * session is missing or over and the screen should send the customer to
  * /sign-in.
@@ -27,80 +26,6 @@ async function authed<T>(path: string, init: Parameters<typeof api>[1] = {}) {
 
 function fail(res: { status: number; message: string }): Failure {
   return res.status === 401 ? SIGN_IN : { ok: false, reason: "error", message: res.message };
-}
-
-/* ── Basket ─────────────────────────────────────────────────────────────── */
-
-export async function setBasketQuantity(productId: string, quantity: number): Promise<Result<{ basket: Basket }>> {
-  const res = await authed<Basket>(`/v1/basket/items/${encodeURIComponent(productId)}`, {
-    method: "PUT",
-    body: { quantity },
-  });
-  if (!res) return SIGN_IN;
-  if (!res.ok) return fail(res);
-  refresh();
-  return { ok: true, basket: res.data };
-}
-
-/* ── Checkout and payment ───────────────────────────────────────────────── */
-
-export type CheckoutState = { error?: string; unavailable?: boolean; fields?: Record<string, string> } | null;
-
-export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<CheckoutState> {
-  const field = (k: string) => String(form.get(k) ?? "").trim();
-  const fields = { zoneId: field("zoneId"), address: field("address"), contactPhone: field("contactPhone"), note: field("note") };
-  const key = field("idempotencyKey");
-  if (!fields.zoneId) return { error: "Choose your delivery zone.", fields };
-  if (fields.address.length < 5) return { error: "Enter your delivery address so the driver can find you.", fields };
-
-  const res = await authed<Order>("/v1/checkout", {
-    method: "POST",
-    headers: key ? { "Idempotency-Key": key } : {},
-    body: {
-      zoneId: fields.zoneId,
-      address: fields.address,
-      ...(fields.contactPhone ? { contactPhone: fields.contactPhone } : {}),
-      ...(fields.note ? { note: fields.note } : {}),
-    },
-  });
-  if (!res || res.status === 401) redirect("/sign-in?next=/checkout");
-  if (!res.ok) return { error: res.message, unavailable: res.status === 409, fields };
-  redirect(`/orders/${res.data.id}`);
-}
-
-export type PayState = { error?: string } | null;
-
-export async function startPayment(orderId: string, _prev: PayState, form: FormData): Promise<PayState> {
-  const method = String(form.get("method") ?? "") as PaymentMethod;
-  const phone = String(form.get("phone") ?? "").trim();
-  if (method !== "mtn_momo" && method !== "airtel_money") return { error: "Choose MTN MoMo or Airtel Money." };
-  if (!phone) return { error: "Enter the mobile money number that will pay." };
-
-  const res = await authed<Payment>(`/v1/orders/${encodeURIComponent(orderId)}/payments`, {
-    method: "POST",
-    body: { method, phone },
-  });
-  if (!res || res.status === 401) redirect(`/sign-in?next=/orders/${orderId}`);
-  if (!res.ok) return { error: res.message };
-  refresh();
-  return null;
-}
-
-/** Asks the provider for news on a pending payment. Re-renders the page once it settles. */
-export async function checkPayment(paymentId: string): Promise<Result<{ status: Payment["status"] }>> {
-  const res = await authed<Payment>(`/v1/payments/${encodeURIComponent(paymentId)}/refresh`, { method: "POST" });
-  if (!res) return SIGN_IN;
-  if (!res.ok) return fail(res);
-  if (res.data.status !== "pending") refresh();
-  return { ok: true, status: res.data.status };
-}
-
-export async function cancelOrder(orderId: string): Promise<Result<object>> {
-  const res = await authed<Order>(`/v1/orders/${encodeURIComponent(orderId)}/cancel`, { method: "POST" });
-  if (!res) return SIGN_IN;
-  if (!res.ok) return fail(res);
-  refresh();
-  return { ok: true };
 }
 
 /* ── Sign-in ────────────────────────────────────────────────────────────── */

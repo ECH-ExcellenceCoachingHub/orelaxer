@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Banner, Button, EmptyState, Price, Skeleton, Tag, UiIcon } from "@/components/orx";
 import { AddToBasket } from "@/components/mall/AddToBasket";
-import { getBasket } from "@/lib/mall/account";
+import { basketProduct } from "@/lib/mall/basket-product";
 import { getCategories, getProduct } from "@/lib/mall/catalogue";
 import { fill, mallText, productImage } from "@/lib/mall/text";
 import { pageMetadata } from "@/lib/seo";
@@ -32,7 +32,7 @@ export default function ProductPage(props: PageProps<"/shop/p/[product]">) {
 
 async function ProductBody({ params }: PageProps<"/shop/p/[product]">) {
   const { product: slug } = await params;
-  const [product, categories, basket] = await Promise.all([getProduct(slug), getCategories(), getBasket().catch(() => null)]);
+  const [product, categories] = await Promise.all([getProduct(slug), getCategories()]);
 
   if (!product) {
     return (
@@ -43,7 +43,6 @@ async function ProductBody({ params }: PageProps<"/shop/p/[product]">) {
   }
 
   const category = categories.find((c) => c.slug === product.categorySlug);
-  const quantity = basket?.lines.find((l) => l.productId === product.id)?.quantity ?? 0;
   const image = productImage(product.imageUrl, product.name);
 
   return (
@@ -102,9 +101,8 @@ async function ProductBody({ params }: PageProps<"/shop/p/[product]">) {
           {product.description && <p className="text-body text-fg">{product.description}</p>}
           {product.inStock ? (
             <div className="flex flex-col gap-2 sm:max-w-xs">
-              {quantity > 0 && <p className="text-body-small font-semibold text-success">{t.product.inBasket}</p>}
-              <AddToBasket productId={product.id} name={product.name} quantity={quantity} signedIn={basket !== null} returnTo={`/shop/p/${product.slug}`} size="full" />
-              {!basket && <p className="text-caption text-fg-muted">{t.product.signInToBuy}</p>}
+              <AddToBasket product={basketProduct(product)} size="full" />
+              <p className="text-caption text-fg-muted">{t.product.orderOnWhatsapp}</p>
             </div>
           ) : (
             <Banner tone="warning">{t.product.outOfStockHint}</Banner>

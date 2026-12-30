@@ -291,8 +291,35 @@ export function buildContactMessage(c: ContactRequest): string {
   ].join("\n");
 }
 
+/** WhatsApp *bold* markers read oddly in an email: drop them. */
+export const plainText = (message: string) => message.replace(/\*/g, "");
+
 export function mailtoUrl(to: string, subject: string, body: string): string {
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainText(body))}`;
+}
+
+/** Gmail in the browser, for people with no email app set up on this device. */
+export function gmailUrl(to: string, subject: string, body: string): string {
+  const qs = new URLSearchParams({ view: "cm", fs: "1", to, su: subject, body: plainText(body) });
+  return `https://mail.google.com/mail/?${qs}`;
+}
+
+/** Email subject matching a context message. */
+export function contextSubject(ctx: WhatsAppContext): string {
+  switch (ctx.kind) {
+    case "destination":
+      return `Enquiry: visiting ${ctx.name}`;
+    case "experience":
+      return `Booking enquiry: ${ctx.name}`;
+    case "stay":
+      return "Accommodation enquiry";
+    case "transport":
+      return ctx.service ? `Transport enquiry: ${ctx.service}` : "Transport enquiry";
+    case "article":
+      return `Enquiry: ${ctx.title}`;
+    default:
+      return "Website enquiry";
+  }
 }
 
 export type StayRequest = {
@@ -327,5 +354,48 @@ export function buildStayMessage(s: StayRequest): string {
     `Name: ${s.name.trim()}`,
     "",
     "Please share suitable options and a quotation. Thank you!",
+  ].join("\n");
+}
+
+export type MallOrderRequest = {
+  /** "WEB-000123" once the order is saved; staff find it in /admin by this. */
+  orderNumber?: string;
+  lines: { name: string; unit: string; slug: string; priceRwf: number; quantity: number }[];
+  name: string;
+  phone: string;
+  zone: { name: string; feeRwf: number } | null;
+  address: string;
+  note: string;
+};
+
+const rwf = (n: number) => `RWF ${new Intl.NumberFormat("en-US").format(n)}`;
+
+/** ORELAXER Mall order, sent on WhatsApp instead of through an account. */
+export function buildMallOrderMessage(o: MallOrderRequest): string {
+  const subtotal = o.lines.reduce((n, l) => n + l.priceRwf * l.quantity, 0);
+  return [
+    "Hello ORELAXER Team!",
+    "",
+    "I would like to order from the ORELAXER Mall.",
+    "",
+    o.orderNumber ? `*ORDER ${o.orderNumber}*` : "*ORDER*",
+    // Each item links to its product page, so the team sees exactly which product and size.
+    ...o.lines.flatMap((l, i) => [
+      `${i + 1}. ${l.name}${l.unit ? ` (${l.unit})` : ""}`,
+      `   Quantity: ${l.quantity} × ${rwf(l.priceRwf)} = ${rwf(l.priceRwf * l.quantity)}`,
+      `   ${site.url}/shop/p/${l.slug}`,
+    ]),
+    "",
+    `Subtotal: ${rwf(subtotal)}`,
+    ...(o.zone ? [`Delivery (${o.zone.name}): ${rwf(o.zone.feeRwf)}`, `*Total: ${rwf(subtotal + o.zone.feeRwf)}*`] : []),
+    "",
+    "*DELIVERY*",
+    `Name: ${o.name.trim()}`,
+    `Phone: ${o.phone.trim()}`,
+    ...(o.zone ? [`Zone: ${o.zone.name}`] : []),
+    `Address: ${o.address.trim()}`,
+    ...(o.note.trim() ? [`Note: ${o.note.trim()}`] : []),
+    "",
+    "Please confirm my order and how to pay. Thank you!",
   ].join("\n");
 }

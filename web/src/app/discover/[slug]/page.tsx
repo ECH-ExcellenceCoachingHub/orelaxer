@@ -10,6 +10,7 @@ import { Eyebrow, ReflectionBars } from "@/components/ui/Brand";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { FinalCta } from "@/components/home/FinalCta";
 import { JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
@@ -59,6 +60,7 @@ export default async function DestinationPage({ params }: PageProps<"/discover/[
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link href={`/plan?destination=${d.slug}`} className="btn btn-light">Plan a visit</Link>
           <WhatsAppLink context={{ kind: "destination", name: d.name }} variant="outline">Ask on WhatsApp</WhatsAppLink>
+          <EmailLink context={{ kind: "destination", name: d.name }} variant="outline">Ask by email</EmailLink>
         </div>
       </PageHero>
 

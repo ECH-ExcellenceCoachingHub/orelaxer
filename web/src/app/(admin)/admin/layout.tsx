@@ -42,6 +42,7 @@ async function AdminGate({ children }: { children: React.ReactNode }) {
         label={t.nav.label}
         items={[
           { href: "/admin", label: t.nav.overview },
+          { href: "/admin/web-orders", label: t.nav.webOrders },
           { href: "/admin/dispatch", label: t.nav.dispatch },
           { href: "/admin/fleet", label: t.nav.fleet },
           { href: "/admin/drivers", label: t.nav.drivers },

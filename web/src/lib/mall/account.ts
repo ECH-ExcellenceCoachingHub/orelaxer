@@ -3,10 +3,10 @@ import { cookies } from "next/headers";
 import { api } from "./api";
 import { ACCESS_COOKIE, ENDED_COOKIE } from "./cookies";
 import type { SitePhoto } from "@/lib/site-photo";
-import type { AdminCategory, AdminDriver, AdminProductDetail, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, Basket, DeliveryRun, DispatchBoard, Order, RecurringBasket, Tracking, User } from "./types";
+import type { AdminCategory, AdminDriver, AdminProductDetail, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, DeliveryRun, DispatchBoard, User, WebOrder, WebOrderPage } from "./types";
 
 /**
- * Per-customer reads. Never cached: they depend on the session cookie, so
+ * Signed-in reads (staff in /admin). Never cached: they depend on the session cookie, so
  * every page that calls them renders inside a <Suspense> boundary.
  * null means "not signed in" (no token, or the API refused it).
  */
@@ -38,21 +38,6 @@ async function read<T>(path: string): Promise<T | null> {
 }
 
 export const getMe = () => read<User>("/v1/me");
-export const getBasket = () => read<Basket>("/v1/basket");
-export const getOrders = () => read<Order[]>("/v1/orders");
-export const getRecurringBaskets = () => read<RecurringBasket[]>("/v1/recurring-baskets");
-
-/** undefined when signed out; null when it isn't theirs or doesn't exist. */
-export async function getRecurringBasket(id: string): Promise<RecurringBasket | null | undefined> {
-  const token = await accessToken();
-  if (!token) return undefined;
-  const res = await api<RecurringBasket>(`/v1/recurring-baskets/${encodeURIComponent(id)}`, { token });
-  if (res.status === 401) return undefined;
-  if (res.status === 404 || res.status === 400) return null;
-  if (!res.ok) throw new Error(`Account request failed (${res.status}): weekly basket`);
-  return res.data;
-}
-
 /* Admin reads. The API answers 403 to anyone who isn't an admin; the admin
    layout checks the role first, so these only run for admins. */
 export const getAdminSettings = () => read<AdminSettings>("/v1/admin/settings");
@@ -86,23 +71,20 @@ export const getFleet = () => read<DeliveryRun[]>("/v1/admin/fleet");
 /** The day's board; the API picks today (Kigali) when no date is given. */
 export const getDispatchBoard = (date?: string) => read<DispatchBoard>(`/v1/admin/dispatch${date ? `?date=${encodeURIComponent(date)}` : ""}`);
 
-/** Delivery progress for the customer's own order; null when not theirs or signed out. */
-export async function getTracking(id: string): Promise<Tracking | null> {
-  const token = await accessToken();
-  if (!token) return null;
-  const res = await api<Tracking>(`/v1/orders/${encodeURIComponent(id)}/tracking`, { token });
-  if (!res.ok) return null;
-  return res.data;
+/** Orders sent from the website by WhatsApp or email, newest first. */
+export function getAdminWebOrders(status?: string, page = 1) {
+  const qs = new URLSearchParams({ page: String(page), pageSize: "25", ...(status ? { status } : {}) });
+  return read<WebOrderPage>(`/v1/admin/web-orders?${qs}`);
 }
 
-/** undefined when signed out; null when the order isn't theirs or doesn't exist. */
-export async function getOrder(id: string): Promise<Order | null | undefined> {
+/** undefined when signed out; null when there is no such order. */
+export async function getAdminWebOrder(id: string): Promise<WebOrder | null | undefined> {
   const token = await accessToken();
   if (!token) return undefined;
-  const res = await api<Order>(`/v1/orders/${encodeURIComponent(id)}`, { token });
+  const res = await api<WebOrder>(`/v1/admin/web-orders/${encodeURIComponent(id)}`, { token });
   if (res.status === 401) return undefined;
   if (res.status === 404 || res.status === 400) return null;
-  if (!res.ok) throw new Error(`Account request failed (${res.status}): order`);
+  if (!res.ok) throw new Error(`Account request failed (${res.status}): website order`);
   return res.data;
 }
 

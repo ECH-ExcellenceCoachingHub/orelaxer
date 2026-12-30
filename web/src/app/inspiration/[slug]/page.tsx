@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/ui/PageHero";
 import { Photo, PhotoCredit } from "@/components/ui/Photo";
 import { HorizonRule, ReflectionBars } from "@/components/ui/Brand";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { CONTENT_UPDATED, JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
 import { sitePhoto } from "@/lib/site-photos";
@@ -81,6 +82,7 @@ export default async function ArticlePage({ params }: PageProps<"/inspiration/[s
             <div className="mt-6 flex flex-wrap gap-4">
               <Link href="/plan" className="btn btn-primary">Plan your journey</Link>
               <WhatsAppLink context={{ kind: "article", title: a.title }}>Ask on WhatsApp</WhatsAppLink>
+              <EmailLink context={{ kind: "article", title: a.title }}>Ask by email</EmailLink>
             </div>
           </div>
         </div>

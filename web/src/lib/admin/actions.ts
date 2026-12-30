@@ -77,6 +77,18 @@ export async function saveZone(id: string | null, _prev: FormState, form: FormDa
   return { ok: true, message: t.zones.saved };
 }
 
+const ORDER_STATUSES = ["placed", "confirmed", "procuring", "packed", "completed", "cancelled"];
+
+/** A website order's status and the staff's own note. */
+export async function saveWebOrder(id: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const status = text(form, "status");
+  if (!ORDER_STATUSES.includes(status)) return { error: t.webOrders.chooseStatus };
+  const res = await call(`/v1/admin/web-orders/${encodeURIComponent(id)}`, "PATCH", { status, staffNote: orNull(text(form, "staffNote")) });
+  if (!res.ok) return { error: res.status === 403 ? t.forbidden : res.message };
+  refresh();
+  return { ok: true, message: t.webOrders.saved };
+}
+
 export type RunState = { result?: RunResult; error?: string } | null;
 
 export async function runRecurring(): Promise<RunState> {

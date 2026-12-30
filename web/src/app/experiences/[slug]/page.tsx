@@ -9,6 +9,7 @@ import { Gallery } from "@/components/ui/Gallery";
 import { Eyebrow, ReflectionBars } from "@/components/ui/Brand";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { FinalCta } from "@/components/home/FinalCta";
 import { JsonLd, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { photo } from "@/content/images";
@@ -54,6 +55,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <WhatsAppLink context={wa} variant="light">Booking enquiry</WhatsAppLink>
+          <EmailLink context={wa} variant="outline">Enquire by email</EmailLink>
           <Link href={`/plan?interest=${e.slug}`} className="btn btn-outline">Add to my journey</Link>
         </div>
       </PageHero>
@@ -89,6 +91,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
             <p className="mt-6 border-t border-line pt-5 text-caption leading-relaxed text-stone">{e.note ?? PERMIT_NOTE}</p>
             <div className="mt-6 flex flex-col gap-3">
               <WhatsAppLink context={wa} variant="primary">Enquire on WhatsApp</WhatsAppLink>
+              <EmailLink context={wa} variant="outline">Enquire by email</EmailLink>
               <Link href={`/plan?interest=${e.slug}`} className="btn btn-outline">Use the journey planner</Link>
             </div>
           </aside>

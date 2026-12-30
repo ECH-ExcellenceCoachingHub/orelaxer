@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Brand";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 
 export const steps = [
   { title: "Tell us about your trip", text: "Share your dates, interests and travel style through our journey planner or on WhatsApp. It takes a few minutes." },
@@ -34,6 +35,7 @@ export function HowItWorks({ compact = false }: { compact?: boolean }) {
           <div className="mt-14 flex flex-col gap-3 sm:flex-row">
             <Link href="/plan" className="btn btn-primary">Start planning</Link>
             <WhatsAppLink>Message us</WhatsAppLink>
+            <EmailLink>Email us</EmailLink>
           </div>
         )}
       </div>

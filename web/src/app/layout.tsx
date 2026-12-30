@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { site, isWhatsAppConfigured } from "@/config/site";
+import { site, isEmailConfigured, isWhatsAppConfigured } from "@/config/site";
 import { Suspense } from "react";
 import { Header, HeaderView } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { PrivacyNotice } from "@/components/layout/PrivacyNotice";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { contextMessage, whatsappUrl } from "@/lib/whatsapp";
+import { contextMessage, contextSubject, mailtoUrl, whatsappUrl } from "@/lib/whatsapp";
 import { tokens } from "@/design-tokens/tokens";
 
 /* Brand fonts, self-hosted (SIL OFL), subset to Latin + Latin Extended
@@ -87,8 +87,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const generalWhatsApp = isWhatsAppConfigured ? whatsappUrl(contextMessage({ kind: "general" })) : null;
+  const generalEmail = isEmailConfigured ? mailtoUrl(site.contact.email, contextSubject({ kind: "general" }), contextMessage({ kind: "general" })) : null;
   return (
-    <html lang={site.locale} className={`${cormorant.variable} ${manrope.variable}`}>
+    // Browser extensions add attributes to <html> before React loads. This ignores those only, not mismatches inside the page.
+    <html lang={site.locale} className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh">
         <Suspense fallback={<HeaderView whatsappHref={generalWhatsApp} pathname={null} />}>
           <Header whatsappHref={generalWhatsApp} />
@@ -96,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <Suspense fallback={null}>
-          <WhatsAppFloat href={generalWhatsApp} />
+          <WhatsAppFloat href={generalWhatsApp} emailHref={generalEmail} />
         </Suspense>
         <PrivacyNotice />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />

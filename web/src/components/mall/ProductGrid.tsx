@@ -1,24 +1,15 @@
 import Link from "next/link";
 import { Button, ProductCard, ProductCardSkeleton, Skeleton } from "@/components/orx";
-import type { Basket, Product } from "@/lib/mall/types";
+import type { Product } from "@/lib/mall/types";
 import { fill, mallText, productImage } from "@/lib/mall/text";
 import { cn } from "@/lib/cn";
 import { AddToBasket } from "./AddToBasket";
+import { basketProduct } from "@/lib/mall/basket-product";
 
 const GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5";
 
-export function ProductGrid({
-  products,
-  basket,
-  returnTo,
-}: {
-  products: Product[];
-  /** null when signed out. */
-  basket: Basket | null;
-  returnTo: string;
-}) {
+export function ProductGrid({ products }: { products: Product[] }) {
   const t = mallText();
-  const inBasket = new Map(basket?.lines.map((l) => [l.productId, l.quantity]) ?? []);
   return (
     <ul className={GRID}>
       {products.map((p) => {
@@ -45,7 +36,7 @@ export function ProductGrid({
                     {t.product.chooseSize}
                   </Button>
                 ) : (
-                  <AddToBasket productId={p.id} name={p.name} quantity={inBasket.get(p.id) ?? 0} signedIn={basket !== null} returnTo={returnTo} />
+                  <AddToBasket product={basketProduct(p)} />
                 )
               }
             />

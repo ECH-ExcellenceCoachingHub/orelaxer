@@ -65,6 +65,7 @@ export async function createTestApp(): Promise<TestApp> {
     TRUNCATE TABLE driver_locations, delivery_stops, delivery_runs,
       recurring_delivery_items, recurring_deliveries,
       recurring_basket_items, recurring_baskets, payments, order_lines, orders,
+      web_order_lines, web_orders,
       basket_items, products, categories, suppliers, delivery_zones,
       refresh_tokens, otp_challenges, users, site_photos
     CASCADE`);

@@ -10,7 +10,7 @@ import { WhatsAppGlyph } from "@/components/ui/BrandIcon";
 import { cn } from "@/lib/cn";
 
 /** Routes whose top section is light (no photo hero): header starts solid. */
-const LIGHT_ROUTES = ["/plan", "/contact", "/faq", "/privacy", "/terms", "/credits", "/inspiration", "/shop", "/basket", "/checkout", "/orders", "/sign-in"];
+const LIGHT_ROUTES = ["/plan", "/contact", "/faq", "/privacy", "/terms", "/credits", "/inspiration", "/shop", "/basket", "/sign-in"];
 
 export function Header({ whatsappHref }: { whatsappHref: string | null }) {
   return <HeaderView whatsappHref={whatsappHref} pathname={usePathname()} />;
@@ -78,20 +78,20 @@ export function HeaderView({ whatsappHref, pathname }: { whatsappHref: string | 
         )}
       >
         {!solid && <div className="scrim-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-36" aria-hidden="true" />}
-        <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6 xl:gap-3 2xl:gap-6">
           <Link href="/" aria-label="ORELAXER, home" className="relative z-10 -ml-2 shrink-0">
             <Logo variant={solid && !open ? "fullcolour" : "reversed"} width={150} priority />
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-1 2xl:gap-3">
+            <ul className="flex items-center 2xl:gap-3">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "group relative inline-flex h-10 items-center px-3 text-caption font-medium tracking-[0.02em] transition-opacity",
+                      "group relative inline-flex h-10 items-center px-2 text-caption font-medium tracking-[0.02em] whitespace-nowrap transition-opacity 2xl:px-3",
                       "hover:opacity-100",
                       isActive(item.href) ? "opacity-100" : "opacity-80",
                     )}
@@ -99,7 +99,7 @@ export function HeaderView({ whatsappHref, pathname }: { whatsappHref: string | 
                     {item.label}
                     <span
                       className={cn(
-                        "absolute inset-x-3 bottom-1 h-px origin-left bg-current transition-transform duration-500 ease-[var(--ease-calm)]",
+                        "absolute inset-x-2 bottom-1 h-px origin-left bg-current transition-transform duration-500 ease-[var(--ease-calm)] 2xl:inset-x-3",
                         isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                       )}
                       aria-hidden="true"
@@ -122,7 +122,7 @@ export function HeaderView({ whatsappHref, pathname }: { whatsappHref: string | 
               href="/plan"
               className={cn(
                 "btn hidden min-h-11 px-5 sm:inline-flex",
-                solid && !open ? "btn-primary" : "btn-light",
+                solid && !open ? "btn-primary" : "btn-outline",
               )}
             >
               Plan Your Journey

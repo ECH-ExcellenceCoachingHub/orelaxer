@@ -7,6 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import { Eyebrow } from "@/components/ui/Brand";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { StayFinder, type StayCard } from "@/components/stays/StayFinder";
 import { FinalCta } from "@/components/home/FinalCta";
 import { pageMetadata } from "@/lib/seo";
@@ -49,6 +50,7 @@ export default function AccommodationPage() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href="#find" className="btn btn-light">Find a stay</a>
           <WhatsAppLink context={{ kind: "stay" }} variant="outline">Ask on WhatsApp</WhatsAppLink>
+          <EmailLink context={{ kind: "stay" }} variant="outline">Ask by email</EmailLink>
         </div>
       </PageHero>
 

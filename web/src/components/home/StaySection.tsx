@@ -4,6 +4,7 @@ import { Photo, PhotoCredit } from "@/components/ui/Photo";
 import { Eyebrow } from "@/components/ui/Brand";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 
 export function StaySection() {
   return (
@@ -42,6 +43,7 @@ export function StaySection() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/accommodation" className="btn btn-primary">Explore accommodation</Link>
             <WhatsAppLink context={{ kind: "stay" }}>Ask about a stay</WhatsAppLink>
+            <EmailLink context={{ kind: "stay" }}>Email about a stay</EmailLink>
           </div>
         </div>
       </div>

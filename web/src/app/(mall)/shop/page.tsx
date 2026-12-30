@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Button, EmptyState } from "@/components/orx";
 import { CategoryChips, Pager, ProductGrid, ShopSkeleton } from "@/components/mall/ProductGrid";
-import { getBasket } from "@/lib/mall/account";
 import { getCategories, getProducts } from "@/lib/mall/catalogue";
 import { fill, mallText, pageNumber } from "@/lib/mall/text";
 import { pageMetadata } from "@/lib/seo";
@@ -29,11 +28,7 @@ async function ShopBody({ searchParams }: { searchParams: PageProps<"/shop">["se
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 80) : "";
   const page = pageNumber(sp.page);
 
-  const [categories, products, basket] = await Promise.all([
-    getCategories(),
-    getProducts({ q: q || undefined, page }),
-    getBasket().catch(() => null),
-  ]);
+  const [categories, products] = await Promise.all([getCategories(), getProducts({ q: q || undefined, page })]);
   const href = (p: number) => {
     const qs = new URLSearchParams({ ...(q ? { q } : {}), ...(p > 1 ? { page: String(p) } : {}) }).toString();
     return qs ? `/shop?${qs}` : "/shop";
@@ -56,7 +51,7 @@ async function ShopBody({ searchParams }: { searchParams: PageProps<"/shop">["se
         )
       ) : (
         <>
-          <ProductGrid products={products.items} basket={basket} returnTo={href(page)} />
+          <ProductGrid products={products.items} />
           <Pager page={products.page} pageSize={products.pageSize} total={products.total} href={href} />
         </>
       )}

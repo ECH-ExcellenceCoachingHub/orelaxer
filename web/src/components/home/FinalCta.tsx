@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Photo, PhotoCredit } from "@/components/ui/Photo";
 import { ReflectionBars } from "@/components/ui/Brand";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import type { ImageKey } from "@/content/images";
 
 export function FinalCta({
@@ -26,6 +27,7 @@ export function FinalCta({
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link href="/plan" className="btn btn-light">Plan Your Journey</Link>
           <WhatsAppLink variant="outline">Chat on WhatsApp</WhatsAppLink>
+          <EmailLink variant="outline">Email us</EmailLink>
         </div>
         <PhotoCredit image={image} className="absolute right-[var(--gutter)] bottom-4 text-mist/55" />
       </div>

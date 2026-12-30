@@ -5,7 +5,7 @@ import type { Tokens } from "@/lib/mall/types";
 const API_URL = (process.env.ORX_API_URL || "http://localhost:4000").replace(/\/$/, "");
 
 /**
- * Keeps a Mall session alive. When the short-lived access cookie has gone but
+ * Keeps a staff (/admin) session alive. When the short-lived access cookie has gone but
  * the refresh cookie is still there, swap it for a new pair before the page
  * renders, and hand the new cookies both to this render and to the browser.
  *
@@ -55,5 +55,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/shop/:path*", "/basket", "/checkout/:path*", "/orders/:path*", "/sign-in", "/weekly-basket/:path*", "/admin/:path*"],
+  matcher: ["/sign-in", "/admin/:path*"],
 };

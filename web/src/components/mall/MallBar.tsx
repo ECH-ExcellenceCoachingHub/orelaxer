@@ -1,13 +1,12 @@
 import Form from "next/form";
 import Link from "next/link";
-import { Suspense } from "react";
 import { UiIcon } from "@/components/orx";
-import { getBasket, getMe } from "@/lib/mall/account";
-import { fill, mallText } from "@/lib/mall/text";
+import { mallText } from "@/lib/mall/text";
+import { BasketLink } from "./BasketLink";
 
 /**
- * The Mall's own bar under the site header: name, search, orders and basket.
- * The account and basket parts depend on the session, so they stream in.
+ * The Mall's own bar under the site header: name, search and basket.
+ * Shoppers never sign in on the web: orders go to ORELAXER on WhatsApp.
  */
 export function MallBar() {
   const t = mallText();
@@ -36,63 +35,9 @@ export function MallBar() {
           </button>
         </Form>
         <nav aria-label={t.name} className="ml-auto flex items-center gap-1">
-          <Link
-            href="/weekly-basket"
-            className="inline-flex min-h-touch items-center gap-1.5 rounded-full px-3 text-body-small font-semibold text-action hover:bg-info-tint"
-          >
-            <UiIcon name="repeat" className="size-4" />
-            <span className="hidden sm:inline">{t.nav.weekly}</span>
-            <span className="sr-only sm:hidden">{t.nav.weekly}</span>
-          </Link>
-          <Suspense fallback={<AccountLinkView signedIn={false} />}>
-            <AccountLink />
-          </Suspense>
-          <Suspense fallback={<BasketLinkView count={0} />}>
-            <BasketLink />
-          </Suspense>
+          <BasketLink />
         </nav>
       </div>
     </div>
-  );
-}
-
-async function AccountLink() {
-  const me = await getMe().catch(() => null);
-  return <AccountLinkView signedIn={!!me} />;
-}
-
-function AccountLinkView({ signedIn }: { signedIn: boolean }) {
-  const t = mallText().nav;
-  return (
-    <Link
-      href={signedIn ? "/orders" : "/sign-in"}
-      className="inline-flex min-h-touch items-center rounded-full px-3 text-body-small font-semibold text-action hover:bg-info-tint"
-    >
-      {signedIn ? t.orders : t.signIn}
-    </Link>
-  );
-}
-
-async function BasketLink() {
-  const basket = await getBasket().catch(() => null);
-  return <BasketLinkView count={basket?.itemCount ?? 0} />;
-}
-
-function BasketLinkView({ count }: { count: number }) {
-  const t = mallText().nav;
-  return (
-    <Link
-      href="/basket"
-      aria-label={fill(t.basketCount, { count })}
-      className="relative inline-flex min-h-touch items-center gap-2 rounded-full bg-action px-3 text-button sm:px-4 text-fg-inverse hover:bg-action-pressed"
-    >
-      <UiIcon name="basket" className="size-5" />
-      <span aria-hidden="true" className="hidden sm:inline">
-        {t.basket}
-      </span>
-      <span aria-hidden="true" className="min-w-6 rounded-full bg-card px-1.5 text-center text-caption font-semibold text-action tabular-nums">
-        {count}
-      </span>
-    </Link>
   );
 }

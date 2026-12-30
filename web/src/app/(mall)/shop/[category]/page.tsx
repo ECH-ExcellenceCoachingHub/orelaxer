@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EmptyState } from "@/components/orx";
 import { CategoryChips, Pager, ProductGrid, ShopSkeleton } from "@/components/mall/ProductGrid";
-import { getBasket } from "@/lib/mall/account";
 import { getCategories, getProducts } from "@/lib/mall/catalogue";
 import { fill, mallText, pageNumber } from "@/lib/mall/text";
 import { pageMetadata } from "@/lib/seo";
@@ -36,7 +35,7 @@ async function CategoryBody({ params, searchParams }: PageProps<"/shop/[category
   const category = categories.find((c) => c.slug === slug);
   if (!category) notFound();
 
-  const [products, basket] = await Promise.all([getProducts({ category: slug, page }), getBasket().catch(() => null)]);
+  const products = await getProducts({ category: slug, page });
   const href = (p: number) => (p > 1 ? `/shop/${slug}?page=${p}` : `/shop/${slug}`);
 
   return (
@@ -50,7 +49,7 @@ async function CategoryBody({ params, searchParams }: PageProps<"/shop/[category
         <EmptyState title={t.shop.emptyCategory}>{t.shop.emptyCategoryHint}</EmptyState>
       ) : (
         <>
-          <ProductGrid products={products.items} basket={basket} returnTo={href(page)} />
+          <ProductGrid products={products.items} />
           <Pager page={products.page} pageSize={products.pageSize} total={products.total} href={href} />
         </>
       )}

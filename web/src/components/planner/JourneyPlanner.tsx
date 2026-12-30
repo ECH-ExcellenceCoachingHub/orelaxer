@@ -10,7 +10,6 @@ import {
   buildJourneyMessage,
   emptyJourneyRequest,
   formatDate,
-  mailtoUrl,
   nightsBetween,
   travellersLabel,
   validateAll,
@@ -21,6 +20,7 @@ import {
 } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
 import { WhatsAppGlyph } from "@/components/ui/BrandIcon";
+import { EmailSend } from "@/components/forms/EmailSend";
 import { ReflectionBars } from "@/components/ui/Brand";
 
 export type PlannerConfig = {
@@ -54,7 +54,7 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const today = useToday();
-  const [status, setStatus] = useState<"idle" | "sent" | "copied" | "copy-failed">("idle");
+  const [status, setStatus] = useState<"idle" | "sent" | "emailed" | "copied" | "copy-failed">("idle");
   const [direction, setDirection] = useState(1);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hydrated = useRef(false);
@@ -437,45 +437,47 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
             </div>
           ) : (
             <div className="mt-10 border-t border-line pt-8">
-              {waHref ? (
-                <a
-                  href={ready ? waHref : undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-disabled={!ready}
-                  onClick={(e) => {
-                    if (!ready) {
-                      e.preventDefault();
-                      return;
-                    }
-                    setStatus("sent");
-                  }}
-                  className={cn("btn btn-primary w-full !min-h-[3.75rem] !text-caption sm:w-auto", !ready && "pointer-events-none opacity-45")}
-                >
-                  <WhatsAppGlyph size={20} /> Send my travel request
-                </a>
-              ) : (
-                <div className="border border-tan/50 bg-sand-soft p-5 text-body leading-relaxed">
-                  <p className="font-semibold">Our WhatsApp line is being connected.</p>
-                  <p className="mt-1 text-stone">
-                    Your request is ready. Copy it below{emailConfigured ? " or send it by email" : ""}, and we&rsquo;ll reply as soon as possible.
-                  </p>
-                </div>
-              )}
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                {waHref ? (
+                  <a
+                    href={ready ? waHref : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled={!ready}
+                    onClick={(e) => {
+                      if (!ready) {
+                        e.preventDefault();
+                        return;
+                      }
+                      setStatus("sent");
+                    }}
+                    className={cn("btn btn-primary w-full !min-h-[3.75rem] !text-caption sm:w-auto", !ready && "pointer-events-none opacity-45")}
+                  >
+                    <WhatsAppGlyph size={20} /> Send my request on WhatsApp
+                  </a>
+                ) : (
+                  <div className="border border-tan/50 bg-sand-soft p-5 text-body leading-relaxed">
+                    <p className="font-semibold">Our WhatsApp line is being connected.</p>
+                    <p className="mt-1 text-stone">
+                      Your request is ready. Copy it below{emailConfigured ? " or send it by email" : ""}, and we&rsquo;ll reply as soon as possible.
+                    </p>
+                  </div>
+                )}
+                <EmailSend
+                  email={config.email}
+                  subject={`Travel request: ${req.name}`}
+                  message={message}
+                  valid={ready}
+                  onSent={() => setStatus("emailed")}
+                  label="Send my request by email"
+                  className={cn(waHref ? "btn btn-outline" : "btn btn-primary", "w-full !min-h-[3.75rem] !text-caption sm:w-auto", !ready && "pointer-events-none opacity-45")}
+                />
+              </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <button type="button" onClick={copy} disabled={!ready} className="btn-ghost-link text-kivu disabled:opacity-40">
                   Copy request text
                 </button>
-                {emailConfigured && (
-                  <a
-                    href={ready ? mailtoUrl(config.email, `Travel request: ${req.name}`, message.replace(/\*/g, "")) : undefined}
-                    aria-disabled={!ready}
-                    className={cn("btn-ghost-link text-kivu", !ready && "pointer-events-none opacity-40")}
-                  >
-                    Send by email instead
-                  </a>
-                )}
                 <button type="button" onClick={back} className="btn-ghost-link text-stone">
                   <span aria-hidden="true">←</span> Back
                 </button>
@@ -493,6 +495,11 @@ export function JourneyPlanner({ config, prefill }: { config: PlannerConfig; pre
                       or copy the text above. Remember: this is a request for assistance; your journey is confirmed only after you approve our quotation.
                     </p>
                   </div>
+                )}
+                {status === "emailed" && (
+                  <p className="border-l-2 border-teal pl-4 text-stone">
+                    Your email app should now be open with your request written out. Press send there. Your journey is confirmed only after you approve our quotation.
+                  </p>
                 )}
                 {status === "copied" && <p className="text-teal">Copied. Paste it into WhatsApp{emailConfigured ? " or an email" : ""} to send it to us.</p>}
                 {status === "copy-failed" && <p className="field-error">Copying isn&rsquo;t available in this browser. Please select the text in the preview and copy it manually.</p>}

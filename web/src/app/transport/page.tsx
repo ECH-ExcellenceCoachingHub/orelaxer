@@ -8,6 +8,7 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Eyebrow, ReflectionBars } from "@/components/ui/Brand";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { Suspense } from "react";
 import { TransportForm, TransportFormFromParams } from "@/components/transport/TransportForm";
 import { pageMetadata } from "@/lib/seo";
@@ -48,6 +49,7 @@ export default function TransportPage() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href="#request" className="btn btn-light">Request transport</a>
           <WhatsAppLink context={{ kind: "transport" }} variant="outline">Ask on WhatsApp</WhatsAppLink>
+          <EmailLink context={{ kind: "transport" }} variant="outline">Ask by email</EmailLink>
         </div>
       </PageHero>
 

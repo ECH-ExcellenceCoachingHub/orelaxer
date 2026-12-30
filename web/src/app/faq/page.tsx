@@ -3,6 +3,7 @@ import Link from "next/link";
 import { faqGroups, allFaqs } from "@/content/faqs";
 import { SimpleHero } from "@/components/ui/PageHero";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -55,6 +56,7 @@ export default function FaqPage() {
               <p className="t-body mt-3 text-stone">We&rsquo;re happy to help, even if you&rsquo;re only just starting to think about Rwanda.</p>
               <div className="mt-6 flex flex-wrap gap-4">
                 <WhatsAppLink variant="primary">Ask on WhatsApp</WhatsAppLink>
+                <EmailLink variant="outline">Ask by email</EmailLink>
                 <Link href="/contact" className="btn btn-outline">Contact us</Link>
               </div>
             </div>

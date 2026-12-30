@@ -290,3 +290,43 @@ export type AdminProductPage = { items: AdminProductListItem[]; total: number; p
 export type AdminCategory = { id: string; slug: string; name: string; nameRw: string | null; sortOrder: number; active: boolean };
 
 export type AdminSupplier = { id: string; name: string; phone: string | null; active: boolean };
+
+/* ── Website orders (sent by WhatsApp or email, no account) ───────────── */
+
+export type WebOrderChannel = "whatsapp" | "email";
+
+export type WebOrderLine = {
+  productId: string;
+  productName: string;
+  unit: string;
+  slug: string;
+  unitPriceRwf: Rwf;
+  quantity: number;
+  lineTotalRwf: Rwf;
+};
+
+/** What the API returns when the website saves an order: enough to write the message. */
+export type WebOrderReceipt = {
+  id: string;
+  /** "WEB-000123" */
+  number: string;
+  lines: WebOrderLine[];
+  zoneName: string | null;
+  subtotalRwf: Rwf;
+  deliveryFeeRwf: Rwf;
+  totalRwf: Rwf;
+};
+
+export type WebOrder = WebOrderReceipt & {
+  status: OrderStatus;
+  channel: WebOrderChannel;
+  customerName: string;
+  phone: string;
+  address: string;
+  note: string | null;
+  staffNote: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type WebOrderPage = { items: WebOrder[]; total: number; page: number; pageSize: number };
