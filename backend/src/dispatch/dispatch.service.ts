@@ -374,7 +374,7 @@ export class DispatchService {
           });
           await this.text(
             o.contactPhone,
-            `ORELAXER: your order ${formatOrderNumber(o.number)} is on its way today. Give the driver this code at the door: ${o.deliveryCode ?? ''}.`,
+            `Smart Market: your order ${formatOrderNumber(o.number)} is on its way today. Give the driver this code at the door: ${o.deliveryCode ?? ''}.`,
           );
         }
         await this.notifyNext(runId);
@@ -437,7 +437,7 @@ export class DispatchService {
     this.requireOnTrip(stop.run.status);
     if (!stop.order.deliveryCode || code !== stop.order.deliveryCode) {
       throw new BadRequestException(
-        "That code doesn't match. Ask the customer to check the SMS from ORELAXER.",
+        "That code doesn't match. Ask the customer to check the SMS from Smart Market.",
       );
     }
     let delivered = false;
@@ -501,7 +501,7 @@ export class DispatchService {
       });
       await this.text(
         stop.order.contactPhone,
-        `ORELAXER: we couldn't deliver order ${formatOrderNumber(stop.order.number)} today. We'll contact you to arrange another delivery.`,
+        `Smart Market: we couldn't deliver order ${formatOrderNumber(stop.order.number)} today. We'll contact you to arrange another delivery.`,
       );
       await this.notifyNext(stop.runId);
     }
@@ -770,7 +770,7 @@ export class DispatchService {
     });
     await this.text(
       next.order.contactPhone,
-      `ORELAXER: ${who} is heading to you now with order ${formatOrderNumber(next.order.number)}. Have your delivery code ready.`,
+      `Smart Market: ${who} is heading to you now with order ${formatOrderNumber(next.order.number)}. Have your delivery code ready.`,
     );
   }
 

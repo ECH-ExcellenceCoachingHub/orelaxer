@@ -476,13 +476,13 @@ export class RecurringService {
     if (order) {
       await this.text(
         basket.user.phone,
-        `ORELAXER: your "${basket.name}" order ${formatOrderNumber(order.number)} for ${when} is ready. ` +
+        `Smart Market: your "${basket.name}" order ${formatOrderNumber(order.number)} for ${when} is ready. ` +
           `Total RWF ${order.totalRwf.toLocaleString('en-US')}. Open the app to pay.`,
       );
     } else if (done.outcome === 'missed') {
       await this.text(
         basket.user.phone,
-        `ORELAXER: we couldn't prepare your "${basket.name}" delivery for ${when}. ` +
+        `Smart Market: we couldn't prepare your "${basket.name}" delivery for ${when}. ` +
           'Open the app to see why and check your next delivery.',
       );
     }
@@ -587,7 +587,7 @@ export class RecurringService {
       if (claimed.count === 0) continue;
       await this.text(
         d.basket.user.phone,
-        `ORELAXER: your "${d.basket.name}" delivery is on ${formatDay(d.deliveryDate)}. ` +
+        `Smart Market: your "${d.basket.name}" delivery is on ${formatDay(d.deliveryDate)}. ` +
           `Change or skip it before ${formatMoment(d.cutoffAt)}.`,
       );
       sent += 1;

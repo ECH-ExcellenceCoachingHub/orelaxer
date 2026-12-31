@@ -68,7 +68,7 @@ export class OtpService {
     const minutes = Math.max(1, Math.round(ttl / 60));
     await this.sms.send(
       phone,
-      `${code} is your ORELAXER code. It expires in ${minutes} minutes. Never share it.`,
+      `${code} is your Smart Market code. It expires in ${minutes} minutes. Never share it.`,
     );
 
     return { expiresInSeconds: ttl, resendInSeconds: resend };
