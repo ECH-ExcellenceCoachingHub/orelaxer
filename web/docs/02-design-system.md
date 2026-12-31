@@ -86,7 +86,7 @@ Both fonts are self-hosted via `next/font/local`. They are variable WOFF2 files 
 | **Imigongo chevron / diamond** | Utilities `.pattern-chevron-sand`, `-blue`, `-ink` and `.pattern-diamond-sand`, `-blue`, built from the official tile SVGs. Used on bands, utility-page headers and the 404 page. Text sits on a solid panel above it. |
 | **Horizon rule** | `<HorizonRule />`: a hairline with reflection bars at its centre, used as a section divider. |
 | **Reflection bars** | `<ReflectionBars />`: three tapering bars (the sun's reflection on Lake Kivu). Used as list bullets, the opening mark of the final CTA, and the loading state of the planner. They can animate (`animated`). |
-| **Arch frame** | `.arch` and `.arch-soft`: a semicircular top, echoing the sun-O. Used for signature photographs (the hero aside, Stay, the planner visual, About). |
+| **Arch frame** | `.arch` and `.arch-soft`: a semicircular top, echoing the sun-O. Used for signature photographs (the home hero as it closes on scroll, Stay, the planner visual, About). |
 | **Brand icons** | `<BrandIcon name=… />`: the official 14 line icons, inlined with `currentColor` and a 2.5 stroke. |
 
 ## 6. Components
