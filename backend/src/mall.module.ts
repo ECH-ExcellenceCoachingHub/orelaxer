@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { AdminController } from './admin/admin.controller.js';
 import { ProductImagesController } from './admin/product-images.controller.js';
+import { ProductMediaController } from './admin/product-media.controller.js';
+import { StoreImagesController } from './admin/store-images.controller.js';
 import { BasketController } from './basket/basket.controller.js';
 import { CatalogueController } from './catalogue/catalogue.controller.js';
 import { AppConfig } from './config/app-config.service.js';
@@ -28,6 +30,8 @@ import { WebOrdersService } from './web-orders/web-orders.service.js';
     PaymentsCallbackController,
     AdminController,
     ProductImagesController,
+    ProductMediaController,
+    StoreImagesController,
     WebOrdersController,
     AdminWebOrdersController,
   ],

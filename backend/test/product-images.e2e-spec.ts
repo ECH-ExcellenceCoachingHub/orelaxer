@@ -31,7 +31,9 @@ describe.skipIf(noTestDb)('product images (e2e)', () => {
     t = await createTestApp();
     admin = await t.signInAdmin('+250788000011');
     customer = await t.signIn('+250788111999');
-    const supplier = await t.prisma.supplier.create({ data: { name: 'S' } });
+    const supplier = await t.prisma.supplier.create({
+      data: { name: 'S', slug: 's' },
+    });
     const category = await t.prisma.category.create({
       data: { slug: 'fruit', name: 'Fruit', sortOrder: 1 },
     });

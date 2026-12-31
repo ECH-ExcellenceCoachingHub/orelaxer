@@ -122,11 +122,14 @@ model User {
   /// Set when the customer finishes sign-up (name given).
   onboardedAt       DateTime? @map("onboarded_at")
 
-  refreshTokens    RefreshToken[]
-  basketItems      BasketItem[]
-  orders           Order[]
-  recurringBaskets RecurringBasket[]
-  deliveryRuns     DeliveryRun[]
+  refreshTokens     RefreshToken[]
+  basketItems       BasketItem[]
+  orders            Order[]
+  recurringBaskets  RecurringBasket[]
+  deliveryRuns      DeliveryRun[]
+  devices           DeviceToken[]
+  notifications     Notification[]    @relation("NotificationUser")
+  sentAnnouncements Notification[]    @relation("NotificationSender")
 
   @@map("users")
 }
@@ -168,13 +171,25 @@ model RefreshToken {
 // Mall catalogue (prices are whole RWF; CHECK constraints live in the migration)
 // ---------------------------------------------------------------------------
 
+/// A store that provides the goods. Customers see active stores in the app
+/// (Smart Market's "stalls"): name, logo, cover photo, area and description.
 model Supplier {
-  id        String   @id @default(uuid()) @db.Uuid
-  name      String
-  phone     String?
-  active    Boolean  @default(true)
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id            String   @id @default(uuid()) @db.Uuid
+  /// Web address in the app and API, e.g. "kimironko-fresh".
+  slug          String   @unique
+  name          String
+  /// Staff only: never shown to customers.
+  phone         String?
+  description   String?
+  descriptionRw String?  @map("description_rw")
+  /// Where the store is, e.g. "Kimironko, Gasabo".
+  area          String?
+  logoUrl       String?  @map("logo_url")
+  coverUrl      String?  @map("cover_url")
+  /// Hidden from customers (and its products from the store pages) when false.
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
 
   products Product[]
 
@@ -232,8 +247,12 @@ model Product {
   webOrderLines          WebOrderLine[]
   recurringBasketItems   RecurringBasketItem[]
   recurringDeliveryItems RecurringDeliveryItem[]
+  /// More photos and videos, after the main photo (imageUrl).
+  media                  ProductMedia[]
+  notifications          Notification[]
 
   @@index([categoryId, active])
+  @@index([supplierId, active])
   @@index([parentId])
   @@map("products")
 }
@@ -649,4 +668,95 @@ model SitePhoto {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("site_photos")
+}
+
+// ---------------------------------------------------------------------------
+// Product gallery
+// ---------------------------------------------------------------------------
+
+enum MediaKind {
+  image
+  video
+}
+
+/// A product's extra photos and videos, shown after its main photo.
+/// Videos are MP4 files uploaded by the admin straight to file storage.
+model ProductMedia {
+  id          String    @id @default(uuid()) @db.Uuid
+  productId   String    @map("product_id") @db.Uuid
+  kind        MediaKind
+  url         String
+  /// Length in whole seconds, for videos (read by the admin's browser).
+  durationSec Int?      @map("duration_sec")
+  /// File size in bytes, so the app can say how much data a video uses.
+  bytes       Int?
+  sortOrder   Int       @default(0) @map("sort_order")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, sortOrder])
+  @@map("product_media")
+}
+
+// ---------------------------------------------------------------------------
+// Push notifications
+// ---------------------------------------------------------------------------
+
+enum DevicePlatform {
+  android
+  ios
+}
+
+/// A phone that can receive push notifications (Firebase Cloud Messaging).
+/// New-product announcements go to FCM topics instead, so signed-out phones get
+/// them too; this table is for order updates, which go to one customer.
+model DeviceToken {
+  id           String         @id @default(uuid()) @db.Uuid
+  token        String         @unique
+  userId       String?        @map("user_id") @db.Uuid
+  platform     DevicePlatform
+  /// Language the phone's notifications are written in.
+  language     Language       @default(en)
+  /// The customer's switch in the app's notification settings.
+  orderUpdates Boolean        @default(true) @map("order_updates")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("device_tokens")
+}
+
+enum NotificationKind {
+  /// An admin announced a new product to everyone.
+  new_product
+  /// An update about one customer's order.
+  order
+}
+
+/// Every push sent, so the app can show an inbox. userId null: sent to everyone.
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  kind      NotificationKind
+  userId    String?          @map("user_id") @db.Uuid
+  title     String
+  titleRw   String?          @map("title_rw")
+  body      String
+  bodyRw    String?          @map("body_rw")
+  imageUrl  String?          @map("image_url")
+  productId String?          @map("product_id") @db.Uuid
+  orderId   String?          @map("order_id") @db.Uuid
+  /// The admin who sent an announcement.
+  sentById  String?          @map("sent_by_id") @db.Uuid
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user    User?    @relation("NotificationUser", fields: [userId], references: [id], onDelete: Cascade)
+  sentBy  User?    @relation("NotificationSender", fields: [sentById], references: [id], onDelete: SetNull)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([kind, createdAt])
+  @@map("notifications")
 }

@@ -23,11 +23,42 @@ const MAX_RWF = 10_000_000;
 
 export class CreateSupplierDto {
   @ApiProperty() @IsString() @Length(2, 120) name!: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    example: 'kimironko-fresh',
+    description: 'Web address in the app. Empty: made from the name.',
+  })
+  @IsOptional()
+  @Matches(SLUG)
+  @Length(2, 60)
+  slug?: string;
+  @ApiPropertyOptional({ description: 'Staff only, never shown to customers.' })
   @IsOptional()
   @IsString()
   @Length(9, 20)
   phone?: string;
+  @ApiPropertyOptional({ type: String, nullable: true })
+  @IsOptional()
+  @IsString()
+  @Length(0, 600)
+  description?: string | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'Kinyarwanda. Empty: customers see the English text.',
+  })
+  @IsOptional()
+  @IsString()
+  @Length(0, 600)
+  descriptionRw?: string | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    example: 'Kimironko, Gasabo',
+  })
+  @IsOptional()
+  @IsString()
+  @Length(0, 80)
+  area?: string | null;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() active?: boolean;
 }
 export class UpdateSupplierDto extends PartialType(CreateSupplierDto) {}
@@ -199,12 +230,26 @@ export class AdminProductListItemDto extends AdminProductDto {
   sizeCount!: number;
 }
 
+export class AdminMediaDto {
+  @ApiProperty() id!: string;
+  @ApiProperty({ enum: ['image', 'video'] }) kind!: 'image' | 'video';
+  @ApiProperty() url!: string;
+  @ApiProperty({ type: Number, nullable: true }) durationSec!: number | null;
+  @ApiProperty({ type: Number, nullable: true }) bytes!: number | null;
+  @ApiProperty() sortOrder!: number;
+}
+
 export class AdminProductDetailDto extends AdminProductDto {
   @ApiProperty({
     type: [AdminProductDto],
     description: 'Its other sizes (empty for a size itself).',
   })
   sizes!: AdminProductDto[];
+  @ApiProperty({
+    type: [AdminMediaDto],
+    description: 'Extra photos and videos, in the order customers see them.',
+  })
+  media!: AdminMediaDto[];
 }
 
 export class AdminProductPageDto {
@@ -217,9 +262,17 @@ export class AdminProductPageDto {
 
 export class AdminSupplierDto {
   @ApiProperty() id!: string;
+  @ApiProperty() slug!: string;
   @ApiProperty() name!: string;
   @ApiProperty({ type: String, nullable: true }) phone!: string | null;
+  @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty({ type: String, nullable: true }) descriptionRw!: string | null;
+  @ApiProperty({ type: String, nullable: true }) area!: string | null;
+  @ApiProperty({ type: String, nullable: true }) logoUrl!: string | null;
+  @ApiProperty({ type: String, nullable: true }) coverUrl!: string | null;
   @ApiProperty() active!: boolean;
+  @ApiProperty({ description: 'Main products in this store, shown or hidden.' })
+  productCount!: number;
 }
 
 export class AdminCategoryDto {

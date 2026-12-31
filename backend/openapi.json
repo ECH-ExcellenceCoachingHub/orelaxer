@@ -73,6 +73,26 @@
           "me"
         ]
       },
+      "delete": {
+        "operationId": "UsersController_remove",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "409": {
+            "description": "A payment is in progress or a paid order is not delivered yet."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "me"
+        ]
+      },
       "patch": {
         "operationId": "UsersController_update",
         "parameters": [],
@@ -240,6 +260,39 @@
         ]
       }
     },
+    "/v1/auth/report": {
+      "post": {
+        "operationId": "AuthController_report",
+        "parameters": [
+          {
+            "name": "user-agent",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/v1/auth/refresh": {
       "post": {
         "operationId": "AuthController_refresh",
@@ -372,9 +425,31 @@
             "name": "q",
             "required": false,
             "in": "query",
-            "description": "Search in product names.",
+            "description": "Search in product names, English and Kinyarwanda.",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "store",
+            "required": false,
+            "in": "query",
+            "description": "Store slug: only this store's products.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "name (default): in stock first, A to Z. new: newest first.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "new"
+              ]
             }
           }
         ],
@@ -415,6 +490,60 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProductDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "mall"
+        ]
+      }
+    },
+    "/v1/stores": {
+      "get": {
+        "operationId": "CatalogueController_stores",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StoreDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "mall"
+        ]
+      }
+    },
+    "/v1/stores/{slug}": {
+      "get": {
+        "operationId": "CatalogueController_store",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoreDto"
                 }
               }
             }
@@ -1117,7 +1246,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminProductDto"
+                  "$ref": "#/components/schemas/AdminProductDetailDto"
                 }
               }
             }
@@ -1150,6 +1279,51 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminProductDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/sizes": {
+      "post": {
+        "operationId": "AdminController_addSize",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSizeDto"
               }
             }
           }
@@ -1423,6 +1597,526 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AdminProductDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/media/photos": {
+      "post": {
+        "operationId": "ProductMediaController_addPhoto",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminMediaDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/media/video-upload": {
+      "post": {
+        "operationId": "ProductMediaController_videoUpload",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoUploadRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoUploadDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/media/videos": {
+      "post": {
+        "operationId": "ProductMediaController_addVideo",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddVideoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminMediaDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/media/order": {
+      "put": {
+        "operationId": "ProductMediaController_reorder",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminMediaDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/media/{mediaId}": {
+      "delete": {
+        "operationId": "ProductMediaController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mediaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminMediaDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/suppliers/{id}/{image}": {
+      "post": {
+        "operationId": "StoreImagesController_upload",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "image",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "logo",
+                "cover"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSupplierDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      },
+      "delete": {
+        "operationId": "StoreImagesController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "image",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "logo",
+                "cover"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSupplierDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/web-orders": {
+      "post": {
+        "operationId": "WebOrdersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWebOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebOrderReceiptDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "web-orders"
+        ]
+      }
+    },
+    "/v1/admin/web-orders": {
+      "get": {
+        "operationId": "AdminWebOrdersController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/OrderStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebOrderPageDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/web-orders/{id}": {
+      "get": {
+        "operationId": "AdminWebOrdersController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebOrderDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminWebOrdersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWebOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebOrderDto"
                 }
               }
             }
@@ -2693,6 +3387,219 @@
           "admin"
         ]
       }
+    },
+    "/v1/devices": {
+      "post": {
+        "operationId": "NotificationsController_registerSignedOut",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/v1/me/devices": {
+      "post": {
+        "operationId": "NotificationsController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/v1/notifications": {
+      "get": {
+        "operationId": "NotificationsController_announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InboxItemDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/v1/me/notifications": {
+      "get": {
+        "operationId": "NotificationsController_inbox",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InboxItemDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/v1/admin/products/{id}/announcement": {
+      "get": {
+        "operationId": "AdminAnnouncementsController_status",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnouncementStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminAnnouncementsController_announce",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnounceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnouncementDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/announcements": {
+      "get": {
+        "operationId": "AdminAnnouncementsController_history",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnnouncementDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
     }
   },
   "info": {
@@ -2918,6 +3825,41 @@
           "idToken"
         ]
       },
+      "SignInReportDto": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "enum": [
+              "send-start",
+              "code-sent",
+              "auto-verified",
+              "send-failed",
+              "confirm-failed"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "example": "+250788123456"
+          },
+          "code": {
+            "type": "string",
+            "example": "invalid-app-credential",
+            "description": "Firebase's error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "Firebase's error message."
+          },
+          "platform": {
+            "type": "string",
+            "example": "android"
+          }
+        },
+        "required": [
+          "step"
+        ]
+      },
       "RefreshDto": {
         "type": "object",
         "properties": {
@@ -2981,6 +3923,96 @@
           "sortOrder"
         ]
       },
+      "ProductSizeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string",
+            "example": "cooking-oil-3l"
+          },
+          "unit": {
+            "type": "string",
+            "example": "3 L"
+          },
+          "priceRwf": {
+            "type": "number",
+            "description": "Whole RWF.",
+            "example": 8000
+          },
+          "inStock": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "unit",
+          "priceRwf",
+          "inStock"
+        ]
+      },
+      "StoreRefDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "kimironko-fresh"
+          },
+          "name": {
+            "type": "string",
+            "example": "Kimironko Fresh"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "logoUrl"
+        ]
+      },
+      "MediaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "durationSec": {
+            "type": "number",
+            "nullable": true,
+            "description": "Videos: seconds."
+          },
+          "bytes": {
+            "type": "number",
+            "nullable": true,
+            "description": "File size in bytes."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "url",
+          "durationSec",
+          "bytes"
+        ]
+      },
       "ProductDto": {
         "type": "object",
         "properties": {
@@ -3019,6 +4051,34 @@
           "categorySlug": {
             "type": "string",
             "example": "fruit-veg"
+          },
+          "sizes": {
+            "description": "Every size on sale, this one included, cheapest first. Fewer than two: no choice to make.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductSizeDto"
+            }
+          },
+          "store": {
+            "nullable": true,
+            "description": "The store selling it; null when the store is hidden.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StoreRefDto"
+              }
+            ]
+          },
+          "media": {
+            "description": "Extra photos and the video, after imageUrl. Only on GET /products/{slug}; empty in lists.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaDto"
+            }
+          },
+          "isNew": {
+            "type": "boolean",
+            "description": "Added in the last 7 days."
           }
         },
         "required": [
@@ -3030,7 +4090,11 @@
           "priceRwf",
           "imageUrl",
           "inStock",
-          "categorySlug"
+          "categorySlug",
+          "sizes",
+          "store",
+          "media",
+          "isNew"
         ]
       },
       "ProductPageDto": {
@@ -3057,6 +4121,49 @@
           "total",
           "page",
           "pageSize"
+        ]
+      },
+      "StoreDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "kimironko-fresh"
+          },
+          "name": {
+            "type": "string",
+            "example": "Kimironko Fresh"
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "area": {
+            "type": "string",
+            "nullable": true,
+            "example": "Kimironko, Gasabo"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "productCount": {
+            "type": "number",
+            "description": "Products on sale in this store."
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "logoUrl",
+          "area",
+          "coverUrl",
+          "description",
+          "productCount"
         ]
       },
       "DeliveryZoneDto": {
@@ -3456,6 +4563,9 @@
           "id": {
             "type": "string"
           },
+          "slug": {
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },
@@ -3463,15 +4573,46 @@
             "type": "string",
             "nullable": true
           },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "area": {
+            "type": "string",
+            "nullable": true
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true
+          },
           "active": {
             "type": "boolean"
+          },
+          "productCount": {
+            "type": "number",
+            "description": "Main products in this store, shown or hidden."
           }
         },
         "required": [
           "id",
+          "slug",
           "name",
           "phone",
-          "active"
+          "description",
+          "descriptionRw",
+          "area",
+          "logoUrl",
+          "coverUrl",
+          "active",
+          "productCount"
         ]
       },
       "CreateSupplierDto": {
@@ -3480,8 +4621,28 @@
           "name": {
             "type": "string"
           },
+          "slug": {
+            "type": "string",
+            "example": "kimironko-fresh",
+            "description": "Web address in the app. Empty: made from the name."
+          },
           "phone": {
-            "type": "string"
+            "type": "string",
+            "description": "Staff only, never shown to customers."
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda. Empty: customers see the English text."
+          },
+          "area": {
+            "type": "string",
+            "nullable": true,
+            "example": "Kimironko, Gasabo"
           },
           "active": {
             "type": "boolean"
@@ -3497,8 +4658,28 @@
           "name": {
             "type": "string"
           },
+          "slug": {
+            "type": "string",
+            "example": "kimironko-fresh",
+            "description": "Web address in the app. Empty: made from the name."
+          },
           "phone": {
-            "type": "string"
+            "type": "string",
+            "description": "Staff only, never shown to customers."
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda. Empty: customers see the English text."
+          },
+          "area": {
+            "type": "string",
+            "nullable": true,
+            "example": "Kimironko, Gasabo"
           },
           "active": {
             "type": "boolean"
@@ -3517,6 +4698,10 @@
           "name": {
             "type": "string"
           },
+          "nameRw": {
+            "type": "string",
+            "nullable": true
+          },
           "sortOrder": {
             "type": "number"
           },
@@ -3528,6 +4713,7 @@
           "id",
           "slug",
           "name",
+          "nameRw",
           "sortOrder",
           "active"
         ]
@@ -3541,6 +4727,11 @@
           },
           "name": {
             "type": "string"
+          },
+          "nameRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda name. Empty: customers see the English name."
           },
           "sortOrder": {
             "type": "number"
@@ -3564,6 +4755,11 @@
           "name": {
             "type": "string"
           },
+          "nameRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda name. Empty: customers see the English name."
+          },
           "sortOrder": {
             "type": "number"
           },
@@ -3572,7 +4768,7 @@
           }
         }
       },
-      "AdminProductDto": {
+      "AdminProductListItemDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -3584,12 +4780,24 @@
           "name": {
             "type": "string"
           },
+          "nameRw": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRw": {
             "type": "string",
             "nullable": true
           },
           "unit": {
             "type": "string"
+          },
+          "unitRw": {
+            "type": "string",
+            "nullable": true
           },
           "priceRwf": {
             "type": "number"
@@ -3610,24 +4818,38 @@
           "supplierId": {
             "type": "string"
           },
+          "parentId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Set when this is a size of another product."
+          },
           "updatedAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "sizeCount": {
+            "type": "number",
+            "description": "How many other sizes it has."
           }
         },
         "required": [
           "id",
           "slug",
           "name",
+          "nameRw",
           "description",
+          "descriptionRw",
           "unit",
+          "unitRw",
           "priceRwf",
           "imageUrl",
           "active",
           "inStock",
           "categoryId",
           "supplierId",
-          "updatedAt"
+          "parentId",
+          "updatedAt",
+          "sizeCount"
         ]
       },
       "AdminProductPageDto": {
@@ -3636,7 +4858,7 @@
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AdminProductDto"
+              "$ref": "#/components/schemas/AdminProductListItemDto"
             }
           },
           "total": {
@@ -3656,6 +4878,242 @@
           "pageSize"
         ]
       },
+      "AdminProductDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nameRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unitRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceRwf": {
+            "type": "number"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "inStock": {
+            "type": "boolean"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "supplierId": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Set when this is a size of another product."
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "nameRw",
+          "description",
+          "descriptionRw",
+          "unit",
+          "unitRw",
+          "priceRwf",
+          "imageUrl",
+          "active",
+          "inStock",
+          "categoryId",
+          "supplierId",
+          "parentId",
+          "updatedAt"
+        ]
+      },
+      "AdminMediaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "durationSec": {
+            "type": "number",
+            "nullable": true
+          },
+          "bytes": {
+            "type": "number",
+            "nullable": true
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "url",
+          "durationSec",
+          "bytes",
+          "sortOrder"
+        ]
+      },
+      "AdminProductDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nameRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unitRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceRwf": {
+            "type": "number"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "inStock": {
+            "type": "boolean"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "supplierId": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Set when this is a size of another product."
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sizes": {
+            "description": "Its other sizes (empty for a size itself).",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminProductDto"
+            }
+          },
+          "media": {
+            "description": "Extra photos and videos, in the order customers see them.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminMediaDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "nameRw",
+          "description",
+          "descriptionRw",
+          "unit",
+          "unitRw",
+          "priceRwf",
+          "imageUrl",
+          "active",
+          "inStock",
+          "categoryId",
+          "supplierId",
+          "parentId",
+          "updatedAt",
+          "sizes",
+          "media"
+        ]
+      },
+      "CreateSizeDto": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "example": "5 L"
+          },
+          "unitRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceRwf": {
+            "type": "number",
+            "description": "Whole RWF.",
+            "example": 12500
+          },
+          "inStock": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "unit",
+          "priceRwf"
+        ]
+      },
       "CreateProductDto": {
         "type": "object",
         "properties": {
@@ -3666,12 +5124,26 @@
           "name": {
             "type": "string"
           },
+          "nameRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda name. Empty: customers see the English name."
+          },
           "description": {
             "type": "string"
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true
           },
           "unit": {
             "type": "string",
             "example": "1 kg"
+          },
+          "unitRw": {
+            "type": "string",
+            "nullable": true,
+            "example": "ikiro 1"
           },
           "priceRwf": {
             "type": "number",
@@ -3715,12 +5187,26 @@
           "name": {
             "type": "string"
           },
+          "nameRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda name. Empty: customers see the English name."
+          },
           "description": {
             "type": "string"
+          },
+          "descriptionRw": {
+            "type": "string",
+            "nullable": true
           },
           "unit": {
             "type": "string",
             "example": "1 kg"
+          },
+          "unitRw": {
+            "type": "string",
+            "nullable": true,
+            "example": "ikiro 1"
           },
           "priceRwf": {
             "type": "number",
@@ -3843,6 +5329,359 @@
           },
           "active": {
             "type": "boolean"
+          }
+        }
+      },
+      "VideoUploadRequestDto": {
+        "type": "object",
+        "properties": {
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "video/mp4"
+            ],
+            "description": "MP4 plays on every phone."
+          },
+          "bytes": {
+            "type": "number",
+            "description": "File size in bytes."
+          }
+        },
+        "required": [
+          "contentType",
+          "bytes"
+        ]
+      },
+      "VideoUploadDto": {
+        "type": "object",
+        "properties": {
+          "uploadUrl": {
+            "type": "string",
+            "description": "PUT the file here, with the same Content-Type."
+          },
+          "key": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uploadUrl",
+          "key",
+          "contentType"
+        ]
+      },
+      "AddVideoDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key from the upload link."
+          },
+          "durationSec": {
+            "type": "number",
+            "description": "Length in whole seconds, as the browser read it."
+          }
+        },
+        "required": [
+          "key",
+          "durationSec"
+        ]
+      },
+      "MediaOrderDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Every media id, in the new order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "WebOrderChannel": {
+        "type": "string",
+        "enum": [
+          "whatsapp",
+          "email"
+        ]
+      },
+      "WebOrderItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "CreateWebOrderDto": {
+        "type": "object",
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "description": "Random id made by the browser for this send; sending again returns the same order."
+          },
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebOrderChannel"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebOrderItemDto"
+            }
+          },
+          "customerName": {
+            "type": "string",
+            "example": "Aline Uwase"
+          },
+          "phone": {
+            "type": "string",
+            "example": "0788123456"
+          },
+          "zoneId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "From GET /v1/delivery-zones. Required once zones exist."
+          },
+          "address": {
+            "type": "string",
+            "example": "KG 11 Ave, house 24, Kimihurura"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientRequestId",
+          "channel",
+          "items",
+          "customerName",
+          "phone",
+          "address"
+        ]
+      },
+      "WebOrderLineDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "unitPriceRwf": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "lineTotalRwf": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "productId",
+          "productName",
+          "unit",
+          "slug",
+          "unitPriceRwf",
+          "quantity",
+          "lineTotalRwf"
+        ]
+      },
+      "WebOrderReceiptDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string",
+            "example": "WEB-000123"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebOrderLineDto"
+            }
+          },
+          "zoneName": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtotalRwf": {
+            "type": "number"
+          },
+          "deliveryFeeRwf": {
+            "type": "number"
+          },
+          "totalRwf": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "lines",
+          "zoneName",
+          "subtotalRwf",
+          "deliveryFeeRwf",
+          "totalRwf"
+        ]
+      },
+      "WebOrderDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string",
+            "example": "WEB-000123"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebOrderLineDto"
+            }
+          },
+          "zoneName": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtotalRwf": {
+            "type": "number"
+          },
+          "deliveryFeeRwf": {
+            "type": "number"
+          },
+          "totalRwf": {
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebOrderChannel"
+              }
+            ]
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+250788123456"
+          },
+          "address": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "staffNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "lines",
+          "zoneName",
+          "subtotalRwf",
+          "deliveryFeeRwf",
+          "totalRwf",
+          "status",
+          "channel",
+          "customerName",
+          "phone",
+          "address",
+          "note",
+          "staffNote",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "WebOrderPageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebOrderDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "UpdateWebOrderDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "staffNote": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -5245,6 +7084,217 @@
           "caption",
           "credit",
           "updatedAt"
+        ]
+      },
+      "RegisterDeviceDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The FCM registration token."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "android",
+              "ios"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "rw"
+            ]
+          },
+          "orderUpdates": {
+            "type": "boolean",
+            "description": "Order update pushes. Default on."
+          }
+        },
+        "required": [
+          "token",
+          "platform",
+          "language"
+        ]
+      },
+      "InboxItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "new_product",
+              "order"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "productSlug": {
+            "type": "string",
+            "nullable": true,
+            "description": "Opens this product; null when it is no longer on sale."
+          },
+          "orderId": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "body",
+          "imageUrl",
+          "productSlug",
+          "orderId",
+          "createdAt"
+        ]
+      },
+      "AnnouncementStatusDto": {
+        "type": "object",
+        "properties": {
+          "suggestedTitle": {
+            "type": "string"
+          },
+          "suggestedBody": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "The product photo the notification shows."
+          },
+          "canAnnounce": {
+            "type": "boolean",
+            "description": "Hidden or out-of-stock products cannot be announced."
+          },
+          "blockedReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why not, when canAnnounce is false."
+          },
+          "quietHours": {
+            "type": "boolean",
+            "description": "21:00 to 08:00 in Kigali: sending waits."
+          },
+          "warning": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "same_product",
+              "recent"
+            ]
+          },
+          "lastAnnouncementAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "productAnnouncedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "suggestedTitle",
+          "suggestedBody",
+          "imageUrl",
+          "canAnnounce",
+          "blockedReason",
+          "quietHours",
+          "warning",
+          "lastAnnouncementAt",
+          "productAnnouncedAt"
+        ]
+      },
+      "AnnounceDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "New at Smart Market: Hass avocados"
+          },
+          "titleRw": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kinyarwanda. Empty: English."
+          },
+          "body": {
+            "type": "string"
+          },
+          "bodyRw": {
+            "type": "string",
+            "nullable": true
+          },
+          "confirmRepeat": {
+            "type": "boolean",
+            "description": "Send even though another announcement went out recently, or this product was announced before."
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "AnnouncementDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "productId": {
+            "type": "string",
+            "nullable": true
+          },
+          "productName": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "body",
+          "imageUrl",
+          "productId",
+          "productName",
+          "sentBy",
+          "createdAt"
         ]
       }
     }

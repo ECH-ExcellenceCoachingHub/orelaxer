@@ -18,10 +18,19 @@ import {
   ProductDto,
   ProductPageDto,
   ProductQueryDto,
+  StoreDto,
   toCategoryDto,
   toProductDto,
+  toStoreDto,
   toZoneDto,
 } from './catalogue.dto.js';
+
+/** A product customers can see in lists: on sale, in a shown category, not a size. */
+const LISTED: Prisma.ProductWhereInput = {
+  active: true,
+  parentId: null,
+  category: { active: true },
+};
 
 /**
  * The Mall as customers see it: only active categories, products and zones.
@@ -54,9 +63,9 @@ export class CatalogueController {
     const term = q.q?.trim();
     // One card per product: sizes are offered on the main product.
     const where: Prisma.ProductWhereInput = {
-      active: true,
-      parentId: null,
+      ...LISTED,
       category: { active: true, ...(q.category ? { slug: q.category } : {}) },
+      ...(q.store ? { supplier: { slug: q.store, active: true } } : {}),
       ...(term
         ? {
             OR: [
@@ -69,8 +78,11 @@ export class CatalogueController {
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.product.findMany({
         where,
-        include: { category: true, sizes: true },
-        orderBy: [{ inStock: 'desc' }, { name: 'asc' }],
+        include: { category: true, sizes: true, supplier: true },
+        orderBy:
+          q.sort === 'new'
+            ? [{ createdAt: 'desc' }, { name: 'asc' }]
+            : [{ inStock: 'desc' }, { name: 'asc' }],
         ...pageArgs(q),
       }),
       this.prisma.product.count({ where }),
@@ -101,13 +113,47 @@ export class CatalogueController {
       },
       include: {
         category: true,
+        supplier: true,
         sizes: true,
         parent: { include: { sizes: true } },
       },
     });
     if (!p) throw new NotFoundException('Product not found.');
     const family = p.parent ? [p.parent, ...p.parent.sizes] : [p, ...p.sizes];
-    return toProductDto(p, language, family);
+    // Sizes show their main product's gallery.
+    const media = await this.prisma.productMedia.findMany({
+      where: { productId: p.parentId ?? p.id },
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+    });
+    return toProductDto(p, language, family, media);
+  }
+
+  /** Stores with something on sale, for the shop's "Stores" row. */
+  @Get('stores')
+  @Header('Vary', 'Accept-Language')
+  @ApiOkResponse({ type: [StoreDto] })
+  async stores(@Lang() language: Language): Promise<StoreDto[]> {
+    const rows = await this.prisma.supplier.findMany({
+      where: { active: true, products: { some: LISTED } },
+      include: { _count: { select: { products: { where: LISTED } } } },
+      orderBy: { name: 'asc' },
+    });
+    return rows.map((s) => toStoreDto(s, language, s._count.products));
+  }
+
+  @Get('stores/:slug')
+  @Header('Vary', 'Accept-Language')
+  @ApiOkResponse({ type: StoreDto })
+  async store(
+    @Param('slug') slug: string,
+    @Lang() language: Language,
+  ): Promise<StoreDto> {
+    const s = await this.prisma.supplier.findFirst({
+      where: { slug, active: true },
+      include: { _count: { select: { products: { where: LISTED } } } },
+    });
+    if (!s) throw new NotFoundException('Store not found.');
+    return toStoreDto(s, language, s._count.products);
   }
 
   @Get('delivery-zones')

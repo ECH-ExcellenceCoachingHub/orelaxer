@@ -38,7 +38,33 @@ import {
   UpdateZoneDto,
 } from './admin.dto.js';
 
-const SUPPLIER = { id: true, name: true, phone: true, active: true } as const;
+const SUPPLIER = {
+  id: true,
+  slug: true,
+  name: true,
+  phone: true,
+  description: true,
+  descriptionRw: true,
+  area: true,
+  logoUrl: true,
+  coverUrl: true,
+  active: true,
+  _count: { select: { products: { where: { parentId: null } } } },
+} as const;
+export const MEDIA = {
+  id: true,
+  kind: true,
+  url: true,
+  durationSec: true,
+  bytes: true,
+  sortOrder: true,
+} as const;
+
+type SupplierRow = Prisma.SupplierGetPayload<{ select: typeof SUPPLIER }>;
+const toSupplierDto = ({ _count, ...s }: SupplierRow): AdminSupplierDto => ({
+  ...s,
+  productCount: _count.products,
+});
 const CATEGORY = {
   id: true,
   slug: true,
@@ -100,20 +126,28 @@ export class AdminController {
 
   @Get('suppliers')
   @ApiOkResponse({ type: [AdminSupplierDto] })
-  suppliers(): Promise<AdminSupplierDto[]> {
-    return this.prisma.supplier.findMany({
+  async suppliers(): Promise<AdminSupplierDto[]> {
+    const rows = await this.prisma.supplier.findMany({
       select: SUPPLIER,
       orderBy: { name: 'asc' },
     });
+    return rows.map(toSupplierDto);
   }
 
   @Post('suppliers')
   @ApiOkResponse({ type: AdminSupplierDto })
-  createSupplier(@Body() dto: CreateSupplierDto): Promise<AdminSupplierDto> {
-    return this.prisma.supplier.create({
-      data: { ...dto, phone: optionalPhone(dto.phone) },
-      select: SUPPLIER,
-    });
+  async createSupplier(
+    @Body() dto: CreateSupplierDto,
+  ): Promise<AdminSupplierDto> {
+    const slug = dto.slug ?? (await this.freeSupplierSlug(dto.name));
+    return this.update('supplier', async () =>
+      toSupplierDto(
+        await this.prisma.supplier.create({
+          data: { ...dto, slug, phone: optionalPhone(dto.phone) },
+          select: SUPPLIER,
+        }),
+      ),
+    );
   }
 
   @Patch('suppliers/:id')
@@ -122,13 +156,31 @@ export class AdminController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateSupplierDto,
   ): Promise<AdminSupplierDto> {
-    return this.update('supplier', () =>
-      this.prisma.supplier.update({
-        where: { id },
-        data: { ...dto, phone: optionalPhone(dto.phone) },
-        select: SUPPLIER,
-      }),
+    return this.update('supplier', async () =>
+      toSupplierDto(
+        await this.prisma.supplier.update({
+          where: { id },
+          data: { ...dto, phone: optionalPhone(dto.phone) },
+          select: SUPPLIER,
+        }),
+      ),
     );
+  }
+
+  /** "Kimironko Fresh" -> "kimironko-fresh", or "-2", "-3"... when taken. */
+  private async freeSupplierSlug(name: string): Promise<string> {
+    const base = slugFromName(name) || 'store';
+    const taken = new Set(
+      (
+        await this.prisma.supplier.findMany({
+          where: { slug: { startsWith: base } },
+          select: { slug: true },
+        })
+      ).map((s) => s.slug),
+    );
+    if (!taken.has(base)) return base;
+    for (let n = 2; ; n++)
+      if (!taken.has(`${base}-${n}`)) return `${base}-${n}`;
   }
 
   // --- Categories --------------------------------------------------------
@@ -212,6 +264,7 @@ export class AdminController {
       select: {
         ...PRODUCT,
         sizes: { select: PRODUCT, orderBy: { priceRwf: 'asc' } },
+        media: { select: MEDIA, orderBy: { sortOrder: 'asc' } },
       },
     });
     if (!found) throw new NotFoundException('That product does not exist.');
@@ -393,6 +446,19 @@ function withSortedDays<T extends { deliveryDays?: number[] }>(dto: T): T {
   return dto.deliveryDays
     ? { ...dto, deliveryDays: [...dto.deliveryDays].sort((a, b) => a - b) }
     : dto;
+}
+
+/** "Kimironko Fresh & Co." -> "kimironko-fresh-and-co", at most 60 characters. */
+export function slugFromName(name: string): string {
+  return name
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+    .replace(/-+$/, '');
 }
 
 /** "5 L" -> "5l", "500 g" -> "500g", for a size's web address. */

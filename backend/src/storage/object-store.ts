@@ -1,9 +1,11 @@
 import {
   DeleteObjectCommand,
   HeadBucketCommand,
+  HeadObjectCommand,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { AppConfig } from '../config/app-config.service.js';
 
 export const OBJECT_STORE = Symbol('OBJECT_STORE');
@@ -21,6 +23,18 @@ export interface ObjectStore {
   keyOf(url: string): string | null;
   /** Why uploads would fail (bucket missing, keys refused), or null when ready. */
   problem?(): Promise<string | null>;
+  /**
+   * A short-lived address the admin's browser PUTs one file to, for files too
+   * big to pass through the website (videos). The browser must send exactly
+   * this Content-Type. The bucket needs a CORS rule allowing PUT from the site.
+   */
+  uploadUrl(
+    key: string,
+    contentType: string,
+    expiresInSeconds: number,
+  ): Promise<string>;
+  /** The stored file's size in bytes, or null when there is no such file. */
+  size(key: string): Promise<number | null>;
 }
 
 /** Strips a trailing slash so keys join with exactly one. */
@@ -30,6 +44,12 @@ abstract class PrefixStore implements ObjectStore {
   constructor(protected readonly baseUrl: string) {}
   abstract put(key: string, body: Buffer, contentType: string): Promise<void>;
   abstract delete(key: string): Promise<void>;
+  abstract uploadUrl(
+    key: string,
+    contentType: string,
+    expiresInSeconds: number,
+  ): Promise<string>;
+  abstract size(key: string): Promise<number | null>;
 
   publicUrl(key: string): string {
     return `${this.baseUrl}/${key}`;
@@ -86,6 +106,40 @@ export class S3ObjectStore extends PrefixStore {
     );
   }
 
+  uploadUrl(
+    key: string,
+    contentType: string,
+    expiresInSeconds: number,
+  ): Promise<string> {
+    return getSignedUrl(
+      this.s3,
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        ContentType: contentType,
+      }),
+      // The browser must send this exact Content-Type.
+      {
+        expiresIn: expiresInSeconds,
+        signableHeaders: new Set(['content-type']),
+      },
+    );
+  }
+
+  async size(key: string): Promise<number | null> {
+    try {
+      const head = await this.s3.send(
+        new HeadObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
+      return head.ContentLength ?? 0;
+    } catch (e) {
+      const status = (e as { $metadata?: { httpStatusCode?: number } })
+        .$metadata?.httpStatusCode;
+      if (status === 404 || status === 403) return null;
+      throw e;
+    }
+  }
+
   async problem(): Promise<string | null> {
     try {
       await this.s3.send(new HeadBucketCommand({ Bucket: this.bucket }));
@@ -120,6 +174,16 @@ export class MemoryObjectStore extends PrefixStore {
   delete(key: string): Promise<void> {
     this.files.delete(key);
     return Promise.resolve();
+  }
+
+  uploadUrl(key: string, contentType: string): Promise<string> {
+    return Promise.resolve(
+      `${this.baseUrl}/upload/${key}?type=${encodeURIComponent(contentType)}`,
+    );
+  }
+
+  size(key: string): Promise<number | null> {
+    return Promise.resolve(this.files.get(key)?.body.length ?? null);
   }
 }
 

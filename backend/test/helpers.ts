@@ -4,6 +4,10 @@ import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { SMS_SENDER } from '../src/auth/sms/sms-sender.js';
+import {
+  MemoryPushSender,
+  PUSH_SENDER,
+} from '../src/notifications/push-sender.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { configureApp } from '../src/setup.js';
 import {
@@ -34,6 +38,8 @@ export type TestApp = {
   signInAdmin: (phone: string) => Promise<Session>;
   /** Uploaded files, kept in memory instead of S3. */
   files: MemoryObjectStore;
+  /** Push notifications "sent". */
+  pushes: MemoryPushSender;
 };
 
 /** Boots the app against the test database, emptied first. */
@@ -41,9 +47,12 @@ export async function createTestApp(): Promise<TestApp> {
   const sent: string[] = [];
   const outbox: { to: string; message: string }[] = [];
   const files = new MemoryObjectStore();
+  const pushes = new MemoryPushSender();
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(OBJECT_STORE)
     .useValue(files)
+    .overrideProvider(PUSH_SENDER)
+    .useValue(pushes)
     .overrideProvider(SMS_SENDER)
     .useValue({
       send: (to: string, message: string) => {
@@ -65,7 +74,7 @@ export async function createTestApp(): Promise<TestApp> {
     TRUNCATE TABLE driver_locations, delivery_stops, delivery_runs,
       recurring_delivery_items, recurring_deliveries,
       recurring_basket_items, recurring_baskets, payments, order_lines, orders,
-      web_order_lines, web_orders,
+      web_order_lines, web_orders, notifications, device_tokens, product_media,
       basket_items, products, categories, suppliers, delivery_zones,
       refresh_tokens, otp_challenges, users, site_photos
     CASCADE`);
@@ -101,7 +110,17 @@ export async function createTestApp(): Promise<TestApp> {
   };
 
   const texts = () => [...outbox];
-  return { app, prisma, http, lastCode, texts, signIn, signInAdmin, files };
+  return {
+    app,
+    prisma,
+    http,
+    lastCode,
+    texts,
+    signIn,
+    signInAdmin,
+    files,
+    pushes,
+  };
 }
 
 export function bearer(s: Session) {

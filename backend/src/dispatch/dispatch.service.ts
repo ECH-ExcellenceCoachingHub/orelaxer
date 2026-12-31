@@ -7,6 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { SMS_SENDER, type SmsSender } from '../auth/sms/sms-sender.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { maskPhone, normalizeRwandaPhone } from '../common/phone.js';
 import { rethrowAsHttp } from '../common/prisma-errors.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -97,6 +98,7 @@ export class DispatchService {
     private readonly prisma: PrismaService,
     @Inject(SMS_SENDER) private readonly sms: SmsSender,
     @Inject(DISPATCH_CLOCK) private readonly clock: Clock,
+    private readonly notifications: NotificationsService,
   ) {}
 
   now(): Date {
@@ -358,9 +360,18 @@ export class DispatchService {
       if (started) {
         const orders = await this.prisma.order.findMany({
           where: { deliveryStops: { some: { runId, outcome: null } } },
-          select: { number: true, contactPhone: true, deliveryCode: true },
+          select: {
+            id: true,
+            number: true,
+            contactPhone: true,
+            deliveryCode: true,
+          },
         });
         for (const o of orders) {
+          await this.notifications.notifyOrder(o.id, {
+            kind: 'out_for_delivery',
+            code: o.deliveryCode,
+          });
           await this.text(
             o.contactPhone,
             `ORELAXER: your order ${formatOrderNumber(o.number)} is on its way today. Give the driver this code at the door: ${o.deliveryCode ?? ''}.`,
@@ -429,6 +440,7 @@ export class DispatchService {
         "That code doesn't match. Ask the customer to check the SMS from ORELAXER.",
       );
     }
+    let delivered = false;
     await this.prisma.$transaction(async (tx) => {
       const now = this.now();
       const res = await tx.deliveryStop.updateMany({
@@ -445,7 +457,11 @@ export class DispatchService {
         where: { id: stop.orderId },
         data: { deliveryStatus: 'delivered', status: 'completed' },
       });
+      delivered = true;
     });
+    if (delivered) {
+      await this.notifications.notifyOrder(stop.orderId, { kind: 'delivered' });
+    }
     await this.notifyNext(stop.runId);
     return this.runDto(stop.runId);
   }
@@ -480,6 +496,9 @@ export class DispatchService {
       return true;
     });
     if (failed) {
+      await this.notifications.notifyOrder(stop.orderId, {
+        kind: 'failed_attempt',
+      });
       await this.text(
         stop.order.contactPhone,
         `ORELAXER: we couldn't deliver order ${formatOrderNumber(stop.order.number)} today. We'll contact you to arrange another delivery.`,
@@ -722,7 +741,16 @@ export class DispatchService {
       include: {
         driver: { select: { name: true } },
         stops: {
-          include: { order: { select: { number: true, contactPhone: true } } },
+          include: {
+            order: {
+              select: {
+                id: true,
+                number: true,
+                contactPhone: true,
+                deliveryCode: true,
+              },
+            },
+          },
         },
       },
     });
@@ -735,6 +763,11 @@ export class DispatchService {
     });
     if (res.count === 0) return;
     const who = firstName(run.driver.name) ?? 'Your driver';
+    await this.notifications.notifyOrder(next.order.id, {
+      kind: 'next_stop',
+      driver: firstName(run.driver.name) ?? null,
+      code: next.order.deliveryCode,
+    });
     await this.text(
       next.order.contactPhone,
       `ORELAXER: ${who} is heading to you now with order ${formatOrderNumber(next.order.number)}. Have your delivery code ready.`,

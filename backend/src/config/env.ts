@@ -54,6 +54,12 @@ export const envSchema = z
     SIGN_IN: z.enum(['sms', 'firebase']).default('sms'),
     /** The Firebase project whose ID tokens are accepted, e.g. "orelaxer". */
     FIREBASE_PROJECT_ID: z.string().min(1).optional(),
+    /**
+     * Push notifications (Firebase Cloud Messaging): the Firebase service
+     * account key, as its JSON or that JSON in base64. Unset: pushes are only
+     * logged and kept for the app's inbox.
+     */
+    FIREBASE_SERVICE_ACCOUNT: z.string().min(1).optional(),
 
     /**
      * Where text messages go (sign-in codes when SIGN_IN=sms, delivery and

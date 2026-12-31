@@ -128,7 +128,9 @@ const zones = [
 async function main() {
   const supplier =
     (await prisma.supplier.findFirst({ where: { name: 'Sample supplier' } })) ??
-    (await prisma.supplier.create({ data: { name: 'Sample supplier' } }));
+    (await prisma.supplier.create({
+      data: { name: 'Sample supplier', slug: 'sample-supplier' },
+    }));
 
   const categoryIds = new Map<string, string>();
   for (const c of categories) {

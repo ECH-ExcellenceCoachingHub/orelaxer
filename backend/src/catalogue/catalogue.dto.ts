@@ -1,9 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsIn, IsOptional, IsString, Length, Matches } from 'class-validator';
 import type {
   Category,
   DeliveryZone,
   Product,
+  ProductMedia,
+  Supplier,
 } from '../generated/prisma/client.js';
 import { PageQueryDto } from '../common/pagination.js';
 import { type Language, pick, pickOptional } from '../common/language.js';
@@ -38,6 +40,63 @@ export class ProductSizeDto {
   @ApiProperty() inStock!: boolean;
 }
 
+/** A store as customers see it on a product: enough for a "Sold by" link. */
+export class StoreRefDto {
+  @ApiProperty({ example: 'kimironko-fresh' }) slug!: string;
+  @ApiProperty({ example: 'Kimironko Fresh' }) name!: string;
+  @ApiProperty({ type: String, nullable: true }) logoUrl!: string | null;
+}
+
+export class StoreDto extends StoreRefDto {
+  @ApiProperty({ type: String, nullable: true, example: 'Kimironko, Gasabo' })
+  area!: string | null;
+  @ApiProperty({ type: String, nullable: true }) coverUrl!: string | null;
+  @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty({ description: 'Products on sale in this store.' })
+  productCount!: number;
+}
+
+export function toStoreRef(s: Supplier): StoreRefDto | null {
+  return s.active ? { slug: s.slug, name: s.name, logoUrl: s.logoUrl } : null;
+}
+
+export function toStoreDto(
+  s: Supplier,
+  language: Language,
+  productCount: number,
+): StoreDto {
+  return {
+    slug: s.slug,
+    name: s.name,
+    logoUrl: s.logoUrl,
+    area: s.area,
+    coverUrl: s.coverUrl,
+    description: pickOptional(language, s.description, s.descriptionRw),
+    productCount,
+  };
+}
+
+export class MediaDto {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ enum: ['image', 'video'] }) kind!: 'image' | 'video';
+  @ApiProperty() url!: string;
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'Videos: seconds.',
+  })
+  durationSec!: number | null;
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'File size in bytes.',
+  })
+  bytes!: number | null;
+}
+
+/** Products added in the last week carry a "New" badge. */
+export const NEW_FOR_DAYS = 7;
+
 export class ProductDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ example: 'avocado-hass' }) slug!: string;
@@ -54,16 +113,34 @@ export class ProductDto {
       'Every size on sale, this one included, cheapest first. Fewer than two: no choice to make.',
   })
   sizes!: ProductSizeDto[];
+  @ApiProperty({
+    type: StoreRefDto,
+    nullable: true,
+    description: 'The store selling it; null when the store is hidden.',
+  })
+  store!: StoreRefDto | null;
+  @ApiProperty({
+    type: [MediaDto],
+    description:
+      'Extra photos and the video, after imageUrl. Only on GET /products/{slug}; empty in lists.',
+  })
+  media!: MediaDto[];
+  @ApiProperty({ description: `Added in the last ${NEW_FOR_DAYS} days.` })
+  isNew!: boolean;
 }
 
 /**
  * [family] is the main product and its sizes, as loaded; inactive ones are left out.
  */
 export function toProductDto(
-  p: Product & { category: Category },
+  p: Product & { category: Category; supplier?: Supplier },
   language: Language = 'en',
   family: Product[] = [p],
+  media: ProductMedia[] = [],
+  now: Date = new Date(),
 ): ProductDto {
+  // A size's age and gallery are its main product's.
+  const main = family[0] ?? p;
   const sizes = family
     .filter((s) => s.active)
     .sort((a, b) => a.priceRwf - b.priceRwf)
@@ -85,6 +162,15 @@ export function toProductDto(
     inStock: p.inStock,
     categorySlug: p.category.slug,
     sizes,
+    store: p.supplier ? toStoreRef(p.supplier) : null,
+    media: media.map((m) => ({
+      id: m.id,
+      kind: m.kind,
+      url: m.url,
+      durationSec: m.durationSec,
+      bytes: m.bytes,
+    })),
+    isNew: now.getTime() - main.createdAt.getTime() < NEW_FOR_DAYS * 86_400_000,
   };
 }
 
@@ -108,6 +194,21 @@ export class ProductQueryDto extends PageQueryDto {
   @IsString()
   @Length(1, 60)
   q?: string;
+
+  @ApiPropertyOptional({
+    description: "Store slug: only this store's products.",
+  })
+  @IsOptional()
+  @Matches(SLUG)
+  store?: string;
+
+  @ApiPropertyOptional({
+    enum: ['name', 'new'],
+    description: 'name (default): in stock first, A to Z. new: newest first.',
+  })
+  @IsOptional()
+  @IsIn(['name', 'new'])
+  sort?: 'name' | 'new';
 }
 
 export class DeliveryZoneDto {

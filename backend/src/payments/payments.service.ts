@@ -7,6 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { mobileNetwork, normalizeRwandaPhone } from '../common/phone.js';
 import { isUniqueViolation } from '../common/prisma-errors.js';
 import { AppConfig } from '../config/app-config.service.js';
@@ -41,6 +42,7 @@ export class PaymentsService {
     private readonly prisma: PrismaService,
     private readonly config: AppConfig,
     @Inject(PAYMENT_GATEWAY) private readonly gateway: PaymentGateway,
+    private readonly notifications: NotificationsService,
   ) {}
 
   /** Asks the customer's phone to approve the order total. */
@@ -235,6 +237,7 @@ export class PaymentsService {
     payment: Payment,
     outcome: VerifyOutcome,
   ): Promise<void> {
+    let paid = false;
     await this.prisma.$transaction(async (tx) => {
       // Also from failed/expired: if the provider says the money was taken
       // (a late approval), we record it rather than lose it.
@@ -267,7 +270,14 @@ export class PaymentsService {
         where: { id: payment.orderId },
         data: { paymentStatus: 'paid' },
       });
+      paid = true;
     });
+    if (paid) {
+      await this.notifications.notifyOrder(payment.orderId, {
+        kind: 'paid',
+        totalRwf: payment.amountRwf,
+      });
+    }
   }
 
   private async markFailed(
