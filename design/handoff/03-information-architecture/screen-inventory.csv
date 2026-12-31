@@ -1,0 +1,258 @@
+id,area,platform,screen,notes
+ON-001,"Launch, onboarding and sign-in",Mobile app,Android splash screen,Icon on Kivu Blue; Android 12+ splash API
+ON-002,"Launch, onboarding and sign-in",Mobile app,iOS launch screen,"Static storyboard, same composition"
+ON-003,"Launch, onboarding and sign-in",Mobile app,Android app icon,Adaptive: foreground mark + Kivu Blue background; monochrome themed layer
+ON-004,"Launch, onboarding and sign-in",Mobile app,iOS app icon,"1024 master, no transparency; light, dark and tinted variants"
+ON-005,"Launch, onboarding and sign-in",Mobile app,Language selection (first launch),"Ikinyarwanda, English, Français as words, no flags"
+ON-006,"Launch, onboarding and sign-in",Mobile app,Short introduction,"3 cards max, skippable: Shop, Weekly basket, Travel"
+ON-007,"Launch, onboarding and sign-in",Mobile app,Welcome,"Continue as guest, Sign in, Create account"
+ON-008,"Launch, onboarding and sign-in",Mobile app,Sign in,Phone number first; email option; password
+ON-009,"Launch, onboarding and sign-in",Mobile app,Create account,"Name, phone, optional email, password, language kept"
+ON-010,"Launch, onboarding and sign-in",Mobile app,Phone verification (OTP),"6-digit code, resend timer, SMS auto-read on Android"
+ON-011,"Launch, onboarding and sign-in",Mobile app,Email verification,Link sent state; open mail app
+ON-012,"Launch, onboarding and sign-in",Mobile app,Forgot password,Phone or email entry
+ON-013,"Launch, onboarding and sign-in",Mobile app,Reset password,Code + new password with rules shown
+ON-014,"Launch, onboarding and sign-in",Mobile app,Code expired or wrong,"Inline error, resend, attempts remaining"
+ON-015,"Launch, onboarding and sign-in",Mobile app,Guest browsing prompt,"Sign-in sheet shown only at checkout, saving or booking"
+HM-001,Main experience,Mobile app,Home,"Two division panels, next delivery, upcoming trip, search"
+HM-002,Main experience,Mobile app,Shopping Mall landing,Entry from Home panel; same as SH-001 with intro banner
+HM-003,Main experience,Mobile app,Travel landing,Entry from Home panel; same as TR-001 with intro
+HM-004,Main experience,Mobile app,Global search,"Searches products and travel together, grouped results"
+HM-005,Main experience,Mobile app,Search suggestions,"Recent, popular, typo-tolerant suggestions"
+HM-006,Main experience,Mobile app,Search results,"Tabs: All, Products, Travel"
+HM-007,Main experience,Mobile app,Notifications,"Orders, bookings, basket reminders, price changes"
+HM-008,Main experience,Mobile app,Saved items,"Products and travel experiences, two tabs"
+HM-009,Main experience,Mobile app,Help and support,"FAQ topics, WhatsApp 0788 535 156, call, email, support request"
+SH-001,Shopping Mall,Mobile app,Shopping Mall home,"Categories, family baskets, reorder, weekly basket entry"
+SH-002,Shopping Mall,Mobile app,Category listing,"Subcategory chips, product grid"
+SH-003,Shopping Mall,Mobile app,Subcategory listing,Product grid with filter and sort
+SH-004,Shopping Mall,Mobile app,Product search results,Product-only results with filters
+SH-005,Shopping Mall,Mobile app,Filters and sorting sheet,"Brand, pack size, price, availability"
+SH-006,Shopping Mall,Mobile app,Product details,"Images, name, pack size, RWF price, availability, add"
+SH-007,Shopping Mall,Mobile app,Product image gallery,"Full-screen swipe, pinch zoom"
+SH-008,Shopping Mall,Mobile app,Variant and pack size selector,e.g. Rice 5 kg / 10 kg / 25 kg
+SH-009,Shopping Mall,Mobile app,Quantity selection,Inline stepper; max quantity rule
+SH-010,Shopping Mall,Mobile app,Availability and delivery zone notice,"In stock, low stock, not in your zone"
+SH-011,Shopping Mall,Mobile app,Recommendations,Frequently bought together; no fake urgency
+SH-012,Shopping Mall,Mobile app,Family baskets and bundles,Bundle list and bundle detail with contents
+SH-013,Shopping Mall,Mobile app,Shopping basket,"Items, quantities, subtotal, delivery fee estimate"
+SH-014,Shopping Mall,Mobile app,Edit basket,"Remove, change quantity, undo"
+SH-015,Shopping Mall,Mobile app,Saved for later,Moved-out items list
+SH-016,Shopping Mall,Mobile app,Promotion code,Field + applied / invalid states
+SH-017,Shopping Mall,Mobile app,Order summary,"Items, fees, discounts, total in RWF"
+SH-018,Shopping Mall,Mobile app,Checkout,"Address, delivery date, substitution preference, payment"
+SH-019,Shopping Mall,Mobile app,Payment method selection,Methods offered by ITEC Pay (to be confirmed)
+SH-020,Shopping Mall,Mobile app,Payment processing,Waiting for confirmation on phone; do not close
+SH-021,Shopping Mall,Mobile app,Payment successful,"Paid state, receipt link"
+SH-022,Shopping Mall,Mobile app,Payment pending,"What to do, check again, contact support"
+SH-023,Shopping Mall,Mobile app,Payment failed,"Reason if known, retry, change method; basket kept"
+SH-024,Shopping Mall,Mobile app,Order confirmation,"Order number, delivery date, what happens next"
+SH-025,Shopping Mall,Mobile app,Order details,"Items, order status and payment status shown separately"
+SH-026,Shopping Mall,Mobile app,Order history,Shopping orders list with filters
+SH-027,Shopping Mall,Mobile app,Cancellation request,Allowed until cut-off; reason; confirmation
+SH-028,Shopping Mall,Mobile app,Return or refund request,"Item select, reason, photo, refund method"
+SH-029,Shopping Mall,Mobile app,Substitution approval,"Proposed replacement, price difference, accept or decline"
+SH-030,Shopping Mall,Mobile app,Reorder previous basket,"Pick past order, check availability, add all"
+WB-001,Weekly household basket,Mobile app,Weekly basket introduction,"How it works in 3 steps, edit deadline explained"
+WB-002,Weekly household basket,Mobile app,Create recurring basket,Name it (e.g. Family weekly)
+WB-003,Weekly household basket,Mobile app,Select products and quantities,"Search, past orders, suggested staples"
+WB-004,Weekly household basket,Mobile app,Choose frequency,"Weekly, every 2 weeks, monthly"
+WB-005,Weekly household basket,Mobile app,Choose delivery day,Only days served in the customer's zone
+WB-006,Weekly household basket,Mobile app,Choose delivery address,Saved addresses or add new
+WB-007,Weekly household basket,Mobile app,Review estimated total,Estimate label; prices confirmed at procurement
+WB-008,Weekly household basket,Mobile app,Confirm recurring basket,"Summary, first delivery date, edit deadline"
+WB-009,Weekly household basket,Mobile app,Manage recurring baskets,List with next date and status
+WB-010,Weekly household basket,Mobile app,Edit upcoming delivery,Change items for one delivery only
+WB-011,Weekly household basket,Mobile app,Skip a delivery,Confirm skip; next date shown
+WB-012,Weekly household basket,Mobile app,Pause recurring basket,Pause until a date
+WB-013,Weekly household basket,Mobile app,Cancel recurring basket,"Confirm, reason optional"
+WB-014,Weekly household basket,Mobile app,Upcoming delivery reminder,"Push and in-app: deadline, review, pay"
+WB-015,Weekly household basket,Mobile app,Price change confirmation,Old vs new price per item; accept or edit
+WB-016,Weekly household basket,Mobile app,Procurement deadline notice,After deadline: locked state explained
+WB-017,Weekly household basket,Mobile app,Recurring payment status,"Per-delivery payment: due, paid, failed. No auto-charge unless ITEC Pay supports it and customer authorises"
+DL-001,Delivery and location,Mobile app,Add delivery address,Entry point: map or manual
+DL-002,Delivery and location,Mobile app,Administrative location picker,"District, Sector, Cell, Village cascading lists"
+DL-003,Delivery and location,Mobile app,Pin on map,Google Maps; manual fallback always available
+DL-004,Delivery and location,Mobile app,Landmark and instructions,"Nearby landmark, gate colour, phone for driver"
+DL-005,Delivery and location,Mobile app,Saved addresses,"Home, work, other; set default"
+DL-006,Delivery and location,Mobile app,Delivery zone availability,"Served, served on certain days, not yet served"
+DL-007,Delivery and location,Mobile app,Available delivery dates,Date strip with cut-off times
+DL-008,Delivery and location,Mobile app,Delivery fee summary,Fee by zone and basket size
+DL-009,Delivery and location,Mobile app,Delivery schedule confirmation,"Date, window, address"
+DL-010,Delivery and location,Mobile app,Order tracking,Status timeline plus live map (DL-016)
+DL-011,Delivery and location,Mobile app,Delivery status timeline,"Order received, Payment confirmed, Preparing order, Ready for dispatch, Out for delivery, Delivered"
+DL-012,Delivery and location,Mobile app,Contact delivery person,"Call or WhatsApp, shown only when out for delivery"
+DL-013,Delivery and location,Mobile app,Delivery confirmation,"Delivered state, rate the delivery, report a problem"
+DL-014,Delivery and location,Mobile app,Failed delivery,"Reason, next steps"
+DL-015,Delivery and location,Mobile app,Reschedule delivery,Pick new date
+DL-016,Delivery and location,Mobile app,Live delivery map,"Vehicle position, route and ETA once the driver starts the trip; exact position shown when your stop is next"
+DL-017,Delivery and location,Mobile app,Driver arriving notice,Push and in-app when the vehicle is near; contact driver
+DL-018,Delivery and location,Mobile app,Tracking paused,GPS lost or trip not started: last known time and status timeline
+TR-001,Travel and Lifestyle,Mobile app,Travel home,"Experiences, destinations, stays, services, plan a trip"
+TR-002,Travel and Lifestyle,Mobile app,Destinations list,"Volcanoes, Kivu, Akagera, Nyungwe, Kigali, Nyanza"
+TR-003,Travel and Lifestyle,Mobile app,Destination details,"Overview, things to do, best time, related packages"
+TR-004,Travel and Lifestyle,Mobile app,Tour package listing,"Filter by duration, budget, interest"
+TR-005,Travel and Lifestyle,Mobile app,Tour package details,"Highlights, inclusions, price from, Book or Request quote"
+TR-006,Travel and Lifestyle,Mobile app,Tour itinerary,Day-by-day timeline
+TR-007,Travel and Lifestyle,Mobile app,Accommodation listing,"Lodges, hotels, apartments, resorts"
+TR-008,Travel and Lifestyle,Mobile app,Accommodation details,"Photos, room types, location, request availability"
+TR-009,Travel and Lifestyle,Mobile app,Travel service details,"Transfers, car hire, chauffeur, SIM, visa guidance, concierge"
+TR-010,Travel and Lifestyle,Mobile app,Corporate travel request,"Company, travellers, dates, needs"
+TR-011,Travel and Lifestyle,Mobile app,Custom trip request,"Interests, dates, group, budget"
+TR-012,Travel and Lifestyle,Mobile app,Travel consultation request,Call-back or WhatsApp time slot
+TR-013,Travel and Lifestyle,Mobile app,Booking form,"Package or service chosen, options"
+TR-014,Travel and Lifestyle,Mobile app,Traveller information,"Names, nationality, passport where required"
+TR-015,Travel and Lifestyle,Mobile app,Travel dates selection,Calendar with availability notes
+TR-016,Travel and Lifestyle,Mobile app,Booking review,Price breakdown; instant vs on-request clearly marked
+TR-017,Travel and Lifestyle,Mobile app,Payment or deposit,Deposit amount and balance due date
+TR-018,Travel and Lifestyle,Mobile app,Booking confirmation,"Confirmed or Request received, by type"
+TR-019,Travel and Lifestyle,Mobile app,My travel bookings,Upcoming and past
+TR-020,Travel and Lifestyle,Mobile app,Booking details,"Itinerary, documents, booking status and payment status"
+TR-021,Travel and Lifestyle,Mobile app,Quotation view and accept,"Quote from consultant; accept, ask, decline"
+TR-022,Travel and Lifestyle,Mobile app,Concierge request,"Restaurant, events, personal assistance"
+TR-023,Travel and Lifestyle,Mobile app,Contact ORELAXER,"Call, WhatsApp, email, office location"
+TR-024,Travel and Lifestyle,Mobile app,WhatsApp handoff,Pre-filled message with booking reference
+TR-025,Travel and Lifestyle,Mobile app,Accommodation search,"Location (district, town or landmark), check-in and check-out, guests, rooms"
+TR-026,Travel and Lifestyle,Mobile app,Availability results,List and map toggle; only properties with rooms free on those dates; price per night
+TR-027,Travel and Lifestyle,Mobile app,Room selection,Room types with live availability and rate; choose rooms
+TR-028,Travel and Lifestyle,Mobile app,No availability,Suggest nearby dates or areas; ask a consultant
+TR-029,Travel and Lifestyle,Mobile app,Vehicle selection,"Fleet list: photo, model, seats, transmission, 4x4, luggage, price per day; filters"
+TR-030,Travel and Lifestyle,Mobile app,Vehicle details,"Gallery, specs, inclusions, fuel and mileage policy, with or without chauffeur"
+TR-031,Travel and Lifestyle,Mobile app,Rental dates and pickup,Pickup and return place and time; availability checked for the chosen car
+AC-001,Customer account,Mobile app,Profile,"Name, phone, email, photo optional"
+AC-002,Customer account,Mobile app,Edit profile,Change details; re-verify phone if changed
+AC-003,Customer account,Mobile app,Saved addresses,Shared with DL-005
+AC-004,Customer account,Mobile app,Language preferences,Switch without losing basket or booking
+AC-005,Customer account,Mobile app,Notification preferences,"By type: orders, baskets, travel, offers"
+AC-006,Customer account,Mobile app,Shopping order history,Shortcut to SH-026
+AC-007,Customer account,Mobile app,Travel booking history,Shortcut to TR-019
+AC-008,Customer account,Mobile app,Recurring baskets,Shortcut to WB-009
+AC-009,Customer account,Mobile app,Saved items,Shortcut to HM-008
+AC-010,Customer account,Mobile app,Payment history,All payments with status and receipts
+AC-011,Customer account,Mobile app,Support requests,"List, detail, reply"
+AC-012,Customer account,Mobile app,Privacy and terms,"Readable pages, version date"
+AC-013,Customer account,Mobile app,Delete account,"Consequences, confirm with code"
+AC-014,Customer account,Mobile app,Sign out,Confirm
+SY-001,System states (mobile and web),Mobile app + web,Loading skeletons,"Per layout: grid, list, detail"
+SY-002,System states (mobile and web),Mobile app + web,No internet connection,Cached content shown; retry
+SY-003,System states (mobile and web),Mobile app + web,Slow connection,"Low-data images, keep actions available"
+SY-004,System states (mobile and web),Mobile app + web,Empty basket,Suggestions and reorder
+SY-005,System states (mobile and web),Mobile app + web,No search results,"Spelling help, categories, ask on WhatsApp"
+SY-006,System states (mobile and web),Mobile app + web,Product out of stock,"Notify me, similar items"
+SY-007,System states (mobile and web),Mobile app + web,Product unavailable in zone,"Explain, change address"
+SY-008,System states (mobile and web),Mobile app + web,Delivery unavailable,Zone not served yet; register interest
+SY-009,System states (mobile and web),Mobile app + web,Payment pending,Shared pattern with SH-022
+SY-010,System states (mobile and web),Mobile app + web,Payment unsuccessful,Shared pattern with SH-023
+SY-011,System states (mobile and web),Mobile app + web,Session expired,"Sign in again, state kept"
+SY-012,System states (mobile and web),Mobile app + web,Server error,"Plain message, retry, support"
+SY-013,System states (mobile and web),Mobile app + web,Location permission denied,Manual address entry
+SY-014,System states (mobile and web),Mobile app + web,Notification permission denied,"Explain value, open settings"
+SY-015,System states (mobile and web),Mobile app + web,Maintenance mode,"Expected return time, WhatsApp contact"
+SY-016,System states (mobile and web),Mobile app + web,Success toast and banner,"Saved, added, updated"
+SY-017,System states (mobile and web),Mobile app + web,App update required,Force-update screen for breaking API changes
+WEB-001,"Website (desktop, tablet, mobile)",Next.js website,Home,Both divisions introduced; keeps travel hero
+WEB-002,"Website (desktop, tablet, mobile)",Next.js website,Shopping Mall home,/shop
+WEB-003,"Website (desktop, tablet, mobile)",Next.js website,Product category,/shop/[category]
+WEB-004,"Website (desktop, tablet, mobile)",Next.js website,Product details,/shop/p/[product]
+WEB-005,"Website (desktop, tablet, mobile)",Next.js website,Basket,/basket
+WEB-006,"Website (desktop, tablet, mobile)",Next.js website,Checkout,"/checkout, including payment states"
+WEB-007,"Website (desktop, tablet, mobile)",Next.js website,Weekly basket,"/weekly-basket: intro, create, manage"
+WEB-008,"Website (desktop, tablet, mobile)",Next.js website,Delivery tracking,/orders/[id]
+WEB-009,"Website (desktop, tablet, mobile)",Next.js website,Travel and tourism home,Existing /discover and /experiences kept
+WEB-010,"Website (desktop, tablet, mobile)",Next.js website,Destination detail,Existing /discover/[place] URLs kept
+WEB-011,"Website (desktop, tablet, mobile)",Next.js website,Experience detail,Existing /experiences/[slug] URLs kept
+WEB-012,"Website (desktop, tablet, mobile)",Next.js website,Tour packages,List and detail
+WEB-013,"Website (desktop, tablet, mobile)",Next.js website,Accommodation,Existing /accommodation kept
+WEB-014,"Website (desktop, tablet, mobile)",Next.js website,Transport and transfers,Existing /transport kept
+WEB-015,"Website (desktop, tablet, mobile)",Next.js website,Corporate travel and events,New
+WEB-016,"Website (desktop, tablet, mobile)",Next.js website,Concierge services,Part of /services
+WEB-017,"Website (desktop, tablet, mobile)",Next.js website,Travel inquiry and plan a trip,Existing /plan kept
+WEB-018,"Website (desktop, tablet, mobile)",Next.js website,Sign in and register,Same flows as mobile
+WEB-019,"Website (desktop, tablet, mobile)",Next.js website,Customer account,/account
+WEB-020,"Website (desktop, tablet, mobile)",Next.js website,Order history,/orders
+WEB-021,"Website (desktop, tablet, mobile)",Next.js website,Booking history,/bookings
+WEB-022,"Website (desktop, tablet, mobile)",Next.js website,About ORELAXER,Existing /about kept
+WEB-023,"Website (desktop, tablet, mobile)",Next.js website,Contact and support,Existing /contact and /faq kept
+WEB-024,"Website (desktop, tablet, mobile)",Next.js website,Language switcher,Header control + /rw and /fr prefixes
+WEB-025,"Website (desktop, tablet, mobile)",Next.js website,Privacy and terms,Existing /privacy and /terms kept
+WEB-026,"Website (desktop, tablet, mobile)",Next.js website,Error and not-found pages,"404, 500, maintenance"
+WEB-027,"Website (desktop, tablet, mobile)",Next.js website,Accommodation availability search,Same flow as TR-025 to TR-028; map beside list on desktop
+WEB-028,"Website (desktop, tablet, mobile)",Next.js website,Car hire fleet and selection,Same flow as TR-029 to TR-031
+ADM-001,Administration dashboard,Web dashboard,Sign in and role landing,2-step verification; lands on role's home
+ADM-002,Administration dashboard,Web dashboard,Overview,"Sales, orders, bookings, pending payments, deliveries, alerts"
+ADM-003,Administration dashboard,Web dashboard,Products list,"Search, filters, bulk actions"
+ADM-004,Administration dashboard,Web dashboard,Product create and edit,"Translations rw/en/fr, images, variants"
+ADM-005,Administration dashboard,Web dashboard,Categories,"Tree, ordering, translations"
+ADM-006,Administration dashboard,Web dashboard,Product variants,"Pack sizes, SKUs"
+ADM-007,Administration dashboard,Web dashboard,Supplier pricing,"Price per supplier, validity dates"
+ADM-008,Administration dashboard,Web dashboard,Inventory,Stock by product and location
+ADM-009,Administration dashboard,Web dashboard,Stock adjustments,"Reason codes, audit trail"
+ADM-010,Administration dashboard,Web dashboard,Promotions,"Codes, bundles, rules"
+ADM-011,Administration dashboard,Web dashboard,Orders list,"Filters by status, zone, date, payment"
+ADM-012,Administration dashboard,Web dashboard,Order details,"Timeline, items, substitutions, payment, notes"
+ADM-013,Administration dashboard,Web dashboard,Returns and refunds,Queue and decision screen
+ADM-014,Administration dashboard,Web dashboard,Recurring baskets,"Active, paused, upcoming deliveries, failed payments"
+ADM-015,Administration dashboard,Web dashboard,Consolidated demand,Upcoming orders rolled up by product for a cut-off
+ADM-016,Administration dashboard,Web dashboard,Demand by supplier,Same demand grouped by preferred supplier
+ADM-017,Administration dashboard,Web dashboard,Available inventory vs demand,Shortfall to buy
+ADM-018,Administration dashboard,Web dashboard,Supplier quotations,Compare quotes per product
+ADM-019,Administration dashboard,Web dashboard,Create purchase order,From shortfall; combine many customer orders
+ADM-020,Administration dashboard,Web dashboard,Purchase orders list,"Status: draft, approved, sent, confirmed, received"
+ADM-021,Administration dashboard,Web dashboard,Purchase order details,"Lines, supplier confirmations, collection"
+ADM-022,Administration dashboard,Web dashboard,Procurement approval,Approve or return with comment
+ADM-023,Administration dashboard,Web dashboard,Goods received,Count against PO
+ADM-024,Administration dashboard,Web dashboard,Quantity discrepancies,"Short, damaged, substituted; resolution"
+ADM-025,Administration dashboard,Web dashboard,Procurement cost comparison,Cost vs previous cycles and retail reference
+ADM-026,Administration dashboard,Web dashboard,Supplier payment status,"Due, paid, overdue"
+ADM-027,Administration dashboard,Web dashboard,Delivery zones,"Districts and sectors, delivery days, fees"
+ADM-028,Administration dashboard,Web dashboard,Delivery schedules,Calendar by zone
+ADM-029,Administration dashboard,Web dashboard,Orders grouped by location,Batch by sector for a dispatch day
+ADM-030,Administration dashboard,Web dashboard,Delivery assignment,Assign batches to delivery staff
+ADM-031,Administration dashboard,Web dashboard,Delivery personnel,"Staff list, availability"
+ADM-032,Administration dashboard,Web dashboard,Route overview,Ordered stop list on a Google map
+ADM-033,Administration dashboard,Web dashboard,Dispatch board,"Ready, out, delivered, failed columns"
+ADM-034,Administration dashboard,Web dashboard,Proof of delivery review,"Photo, signature or code"
+ADM-035,Administration dashboard,Web dashboard,Failed deliveries,"Reasons, reschedule"
+ADM-036,Administration dashboard,Web dashboard,Travel packages,List and editor
+ADM-037,Administration dashboard,Web dashboard,Destinations,Content editor
+ADM-038,Administration dashboard,Web dashboard,Accommodation listings,Partner properties
+ADM-039,Administration dashboard,Web dashboard,Travel services,"Transfers, car hire, concierge items"
+ADM-040,Administration dashboard,Web dashboard,Booking requests,Queue with SLA timers
+ADM-041,Administration dashboard,Web dashboard,Quotation builder,"Line items, margin hidden from non-finance roles"
+ADM-042,Administration dashboard,Web dashboard,Booking confirmation,Confirm with supplier references
+ADM-043,Administration dashboard,Web dashboard,Travel payment status,"Deposits, balances"
+ADM-044,Administration dashboard,Web dashboard,Customer communication,Messages and templates per booking
+ADM-045,Administration dashboard,Web dashboard,Customers,List and customer detail
+ADM-046,Administration dashboard,Web dashboard,Staff and roles,"Invite, role, permissions"
+ADM-047,Administration dashboard,Web dashboard,Suppliers,"List, detail, documents, approval"
+ADM-048,Administration dashboard,Web dashboard,Payment reconciliation,ITEC Pay transactions vs orders
+ADM-049,Administration dashboard,Web dashboard,Reports,"Sales, procurement savings, delivery performance, travel"
+ADM-050,Administration dashboard,Web dashboard,Notifications centre,"Templates and send log, rw/en/fr"
+ADM-051,Administration dashboard,Web dashboard,Translation management,"Strings by key, missing and needs-review filters"
+ADM-052,Administration dashboard,Web dashboard,Website content,"Pages, banners, homepage panels"
+ADM-053,Administration dashboard,Web dashboard,Brand and app settings,"Contact details, delivery cut-offs, feature switches"
+ADM-054,Administration dashboard,Web dashboard,Activity history,Audit log
+ADM-055,Administration dashboard,Web dashboard,Live fleet map,"Delivery vehicles on trips, positions, late stops"
+ADM-056,Administration dashboard,Web dashboard,Delivery vehicles,"Vehicle register, assigned driver, tracking source (phone or GPS device)"
+ADM-057,Administration dashboard,Web dashboard,Rental car fleet,"Cars, photos, specs, rates, availability calendar, maintenance blocks"
+ADM-058,Administration dashboard,Web dashboard,Accommodation availability,"Partner properties, room inventory, rates, sync status with partner systems"
+SUP-001,Supplier portal,"Web, responsive",Sign in,Invited suppliers only
+SUP-002,Supplier portal,"Web, responsive",Purchase orders list,"New, confirmed, ready, collected"
+SUP-003,Supplier portal,"Web, responsive",Purchase order detail,Lines and requested quantities
+SUP-004,Supplier portal,"Web, responsive",Confirm availability and quantities,"Per line: full, partial, unavailable"
+SUP-005,Supplier portal,"Web, responsive",Update agreed prices,Only where contract allows; needs ORELAXER approval
+SUP-006,Supplier portal,"Web, responsive",Collection schedule,Dates and times
+SUP-007,Supplier portal,"Web, responsive",Confirm order ready,Mark ready with notes
+SUP-008,Supplier portal,"Web, responsive",Payment status,"Per PO: due, paid"
+SUP-009,Supplier portal,"Web, responsive",Profile and documents,"Company details, contacts"
+DLV-001,Delivery personnel interface,Mobile,Sign in,Phone + code
+DLV-002,Delivery personnel interface,Mobile,Today's deliveries,Ordered stops with status
+DLV-003,Delivery personnel interface,Mobile,Delivery details,"Items count, address, landmark, instructions"
+DLV-004,Delivery personnel interface,Mobile,Customer contact,Call or WhatsApp; number masked where possible
+DLV-005,Delivery personnel interface,Mobile,Directions,Opens phone's maps app
+DLV-006,Delivery personnel interface,Mobile,Update status,"Picked up, arrived, delivered, failed"
+DLV-007,Delivery personnel interface,Mobile,Proof of delivery,Photo and customer code
+DLV-008,Delivery personnel interface,Mobile,Report failed delivery,"Reason list, photo, note"
+DLV-009,Delivery personnel interface,Mobile,Offline queue,Updates saved and sent when back online
+DLV-010,Delivery personnel interface,Mobile,Start trip and location sharing,"Location permission, on-trip indicator; sharing stops when the trip ends"
+DLV-011,Delivery personnel interface,Mobile,Trip in progress,"Next stop, map, mark arrived; low-battery and data-saving behaviour"

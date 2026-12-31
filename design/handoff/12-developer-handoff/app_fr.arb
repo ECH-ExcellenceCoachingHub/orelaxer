@@ -1,0 +1,183 @@
+{
+  "@@locale": "fr",
+  "nav_home": "",
+  "@nav_home": {
+    "description": "nav.home",
+    "x-translation-status": "Draft"
+  },
+  "nav_shop": "",
+  "@nav_shop": {
+    "description": "nav.shop",
+    "x-translation-status": "Draft"
+  },
+  "nav_travel": "",
+  "@nav_travel": {
+    "description": "nav.travel",
+    "x-translation-status": "Draft"
+  },
+  "nav_orders": "",
+  "@nav_orders": {
+    "description": "nav.orders",
+    "x-translation-status": "Draft"
+  },
+  "nav_account": "",
+  "@nav_account": {
+    "description": "nav.account",
+    "x-translation-status": "Draft"
+  },
+  "basket_title": "",
+  "@basket_title": {
+    "description": "basket.title",
+    "x-translation-status": "Draft"
+  },
+  "basket_editDeadline": "",
+  "@basket_editDeadline": {
+    "description": "basket.editDeadline",
+    "x-translation-status": "Draft"
+  },
+  "basket_deliveryDate": "",
+  "@basket_deliveryDate": {
+    "description": "basket.deliveryDate",
+    "x-translation-status": "Draft"
+  },
+  "basket_total": "",
+  "@basket_total": {
+    "description": "basket.total",
+    "x-translation-status": "Draft"
+  },
+  "basket_skip": "",
+  "@basket_skip": {
+    "description": "basket.skip",
+    "x-translation-status": "Draft"
+  },
+  "basket_confirmAndPay": "",
+  "@basket_confirmAndPay": {
+    "description": "basket.confirmAndPay",
+    "x-translation-status": "Draft"
+  },
+  "product_inStock": "",
+  "@product_inStock": {
+    "description": "product.inStock",
+    "x-translation-status": "Draft"
+  },
+  "product_lowStock": "",
+  "@product_lowStock": {
+    "description": "product.lowStock",
+    "x-translation-status": "Draft"
+  },
+  "product_outOfStock": "",
+  "@product_outOfStock": {
+    "description": "product.outOfStock",
+    "x-translation-status": "Draft"
+  },
+  "product_notifyMe": "",
+  "@product_notifyMe": {
+    "description": "product.notifyMe",
+    "x-translation-status": "Draft"
+  },
+  "payment_method_mtn": "",
+  "@payment_method_mtn": {
+    "description": "payment.method.mtn",
+    "x-translation-status": "Draft"
+  },
+  "payment_method_airtel": "",
+  "@payment_method_airtel": {
+    "description": "payment.method.airtel",
+    "x-translation-status": "Draft"
+  },
+  "payment_method_card": "",
+  "@payment_method_card": {
+    "description": "payment.method.card",
+    "x-translation-status": "Draft"
+  },
+  "payment_status_pending": "",
+  "@payment_status_pending": {
+    "description": "payment.status.pending",
+    "x-translation-status": "Draft"
+  },
+  "payment_status_paid": "",
+  "@payment_status_paid": {
+    "description": "payment.status.paid",
+    "x-translation-status": "Draft"
+  },
+  "payment_status_failed": "",
+  "@payment_status_failed": {
+    "description": "payment.status.failed",
+    "x-translation-status": "Draft"
+  },
+  "payment_status_refunded": "",
+  "@payment_status_refunded": {
+    "description": "payment.status.refunded",
+    "x-translation-status": "Draft"
+  },
+  "payment_approveOnPhone": "",
+  "@payment_approveOnPhone": {
+    "description": "payment.approveOnPhone",
+    "x-translation-status": "Draft"
+  },
+  "order_status_confirmed": "",
+  "@order_status_confirmed": {
+    "description": "order.status.confirmed",
+    "x-translation-status": "Draft"
+  },
+  "order_status_packed": "",
+  "@order_status_packed": {
+    "description": "order.status.packed",
+    "x-translation-status": "Draft"
+  },
+  "order_status_outForDelivery": "",
+  "@order_status_outForDelivery": {
+    "description": "order.status.outForDelivery",
+    "x-translation-status": "Draft"
+  },
+  "order_status_delivered": "",
+  "@order_status_delivered": {
+    "description": "order.status.delivered",
+    "x-translation-status": "Draft"
+  },
+  "order_status_cancelled": "",
+  "@order_status_cancelled": {
+    "description": "order.status.cancelled",
+    "x-translation-status": "Draft"
+  },
+  "travel_bookNow": "",
+  "@travel_bookNow": {
+    "description": "travel.bookNow",
+    "x-translation-status": "Draft"
+  },
+  "travel_requestAvailability": "",
+  "@travel_requestAvailability": {
+    "description": "travel.requestAvailability",
+    "x-translation-status": "Draft"
+  },
+  "travel_requestQuote": "",
+  "@travel_requestQuote": {
+    "description": "travel.requestQuote",
+    "x-translation-status": "Draft"
+  },
+  "tracking_lastUpdate": "",
+  "@tracking_lastUpdate": {
+    "description": "tracking.lastUpdate",
+    "x-translation-status": "Draft"
+  },
+  "tracking_nextStop": "",
+  "@tracking_nextStop": {
+    "description": "tracking.nextStop",
+    "x-translation-status": "Draft"
+  },
+  "common_illustrative": "",
+  "@common_illustrative": {
+    "description": "common.illustrative",
+    "x-translation-status": "Draft"
+  },
+  "common_retry": "",
+  "@common_retry": {
+    "description": "common.retry",
+    "x-translation-status": "Draft"
+  },
+  "common_cancel": "",
+  "@common_cancel": {
+    "description": "common.cancel",
+    "x-translation-status": "Draft"
+  }
+}

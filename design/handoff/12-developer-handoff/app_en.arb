@@ -1,0 +1,183 @@
+{
+  "@@locale": "en",
+  "nav_home": "Home",
+  "@nav_home": {
+    "description": "nav.home",
+    "x-translation-status": "Approved"
+  },
+  "nav_shop": "Shop",
+  "@nav_shop": {
+    "description": "nav.shop",
+    "x-translation-status": "Approved"
+  },
+  "nav_travel": "Travel",
+  "@nav_travel": {
+    "description": "nav.travel",
+    "x-translation-status": "Approved"
+  },
+  "nav_orders": "Orders",
+  "@nav_orders": {
+    "description": "nav.orders",
+    "x-translation-status": "Approved"
+  },
+  "nav_account": "Account",
+  "@nav_account": {
+    "description": "nav.account",
+    "x-translation-status": "Approved"
+  },
+  "basket_title": "Your weekly basket",
+  "@basket_title": {
+    "description": "basket.title",
+    "x-translation-status": "Approved"
+  },
+  "basket_editDeadline": "Edit until {deadline}",
+  "@basket_editDeadline": {
+    "description": "basket.editDeadline",
+    "x-translation-status": "Approved"
+  },
+  "basket_deliveryDate": "Delivery {date}",
+  "@basket_deliveryDate": {
+    "description": "basket.deliveryDate",
+    "x-translation-status": "Approved"
+  },
+  "basket_total": "Estimated total",
+  "@basket_total": {
+    "description": "basket.total",
+    "x-translation-status": "Approved"
+  },
+  "basket_skip": "Skip this delivery",
+  "@basket_skip": {
+    "description": "basket.skip",
+    "x-translation-status": "Approved"
+  },
+  "basket_confirmAndPay": "Confirm and pay",
+  "@basket_confirmAndPay": {
+    "description": "basket.confirmAndPay",
+    "x-translation-status": "Approved"
+  },
+  "product_inStock": "In stock",
+  "@product_inStock": {
+    "description": "product.inStock",
+    "x-translation-status": "Approved"
+  },
+  "product_lowStock": "Only {count} left",
+  "@product_lowStock": {
+    "description": "product.lowStock",
+    "x-translation-status": "Approved"
+  },
+  "product_outOfStock": "Out of stock",
+  "@product_outOfStock": {
+    "description": "product.outOfStock",
+    "x-translation-status": "Approved"
+  },
+  "product_notifyMe": "Notify me",
+  "@product_notifyMe": {
+    "description": "product.notifyMe",
+    "x-translation-status": "Approved"
+  },
+  "payment_method_mtn": "MTN Mobile Money",
+  "@payment_method_mtn": {
+    "description": "payment.method.mtn",
+    "x-translation-status": "Approved"
+  },
+  "payment_method_airtel": "Airtel Money",
+  "@payment_method_airtel": {
+    "description": "payment.method.airtel",
+    "x-translation-status": "Approved"
+  },
+  "payment_method_card": "Card",
+  "@payment_method_card": {
+    "description": "payment.method.card",
+    "x-translation-status": "Approved"
+  },
+  "payment_status_pending": "Payment pending",
+  "@payment_status_pending": {
+    "description": "payment.status.pending",
+    "x-translation-status": "Approved"
+  },
+  "payment_status_paid": "Paid",
+  "@payment_status_paid": {
+    "description": "payment.status.paid",
+    "x-translation-status": "Approved"
+  },
+  "payment_status_failed": "Payment failed",
+  "@payment_status_failed": {
+    "description": "payment.status.failed",
+    "x-translation-status": "Approved"
+  },
+  "payment_status_refunded": "Refunded",
+  "@payment_status_refunded": {
+    "description": "payment.status.refunded",
+    "x-translation-status": "Approved"
+  },
+  "payment_approveOnPhone": "Approve the payment on your phone",
+  "@payment_approveOnPhone": {
+    "description": "payment.approveOnPhone",
+    "x-translation-status": "Approved"
+  },
+  "order_status_confirmed": "Confirmed",
+  "@order_status_confirmed": {
+    "description": "order.status.confirmed",
+    "x-translation-status": "Approved"
+  },
+  "order_status_packed": "Packed",
+  "@order_status_packed": {
+    "description": "order.status.packed",
+    "x-translation-status": "Approved"
+  },
+  "order_status_outForDelivery": "Out for delivery",
+  "@order_status_outForDelivery": {
+    "description": "order.status.outForDelivery",
+    "x-translation-status": "Approved"
+  },
+  "order_status_delivered": "Delivered",
+  "@order_status_delivered": {
+    "description": "order.status.delivered",
+    "x-translation-status": "Approved"
+  },
+  "order_status_cancelled": "Cancelled",
+  "@order_status_cancelled": {
+    "description": "order.status.cancelled",
+    "x-translation-status": "Approved"
+  },
+  "travel_bookNow": "Book now",
+  "@travel_bookNow": {
+    "description": "travel.bookNow",
+    "x-translation-status": "Approved"
+  },
+  "travel_requestAvailability": "Request availability",
+  "@travel_requestAvailability": {
+    "description": "travel.requestAvailability",
+    "x-translation-status": "Approved"
+  },
+  "travel_requestQuote": "Request a quote",
+  "@travel_requestQuote": {
+    "description": "travel.requestQuote",
+    "x-translation-status": "Approved"
+  },
+  "tracking_lastUpdate": "Last updated {time}",
+  "@tracking_lastUpdate": {
+    "description": "tracking.lastUpdate",
+    "x-translation-status": "Approved"
+  },
+  "tracking_nextStop": "Your order is the next stop",
+  "@tracking_nextStop": {
+    "description": "tracking.nextStop",
+    "x-translation-status": "Approved"
+  },
+  "common_illustrative": "Illustrative",
+  "@common_illustrative": {
+    "description": "common.illustrative",
+    "x-translation-status": "Approved"
+  },
+  "common_retry": "Try again",
+  "@common_retry": {
+    "description": "common.retry",
+    "x-translation-status": "Approved"
+  },
+  "common_cancel": "Cancel",
+  "@common_cancel": {
+    "description": "common.cancel",
+    "x-translation-status": "Approved"
+  }
+}

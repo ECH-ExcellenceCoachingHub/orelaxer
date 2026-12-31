@@ -1,0 +1,258 @@
+id,area,platform,screen,components,flutter_entry,web_entry,check
+ON-001,"Launch, onboarding and sign-in",Mobile app,Android splash screen,Design asset (no component),,,Keyword-mapped starting point; confirm against the canvas
+ON-002,"Launch, onboarding and sign-in",Mobile app,iOS launch screen,Design asset (no component),,,Keyword-mapped starting point; confirm against the canvas
+ON-003,"Launch, onboarding and sign-in",Mobile app,Android app icon,Design asset (no component),,,Keyword-mapped starting point; confirm against the canvas
+ON-004,"Launch, onboarding and sign-in",Mobile app,iOS app icon,Design asset (no component),,,Keyword-mapped starting point; confirm against the canvas
+ON-005,"Launch, onboarding and sign-in",Mobile app,Language selection (first launch),AppBar; TextField; Button,lib/screens/on_005.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-006,"Launch, onboarding and sign-in",Mobile app,Short introduction,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/on_006.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-007,"Launch, onboarding and sign-in",Mobile app,Welcome,AppBar; TextField; Button,lib/screens/on_007.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-008,"Launch, onboarding and sign-in",Mobile app,Sign in,AppBar; TextField; Button,lib/screens/on_008.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-009,"Launch, onboarding and sign-in",Mobile app,Create account,AppBar; TextField; Button,lib/screens/on_009.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-010,"Launch, onboarding and sign-in",Mobile app,Phone verification (OTP),AppBar; OtpInput; Button,lib/screens/on_010.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-011,"Launch, onboarding and sign-in",Mobile app,Email verification,AppBar; Button; Banner,lib/screens/on_011.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-012,"Launch, onboarding and sign-in",Mobile app,Forgot password,AppBar; TextField; Button,lib/screens/on_012.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-013,"Launch, onboarding and sign-in",Mobile app,Reset password,AppBar; OtpInput; Button,lib/screens/on_013.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-014,"Launch, onboarding and sign-in",Mobile app,Code expired or wrong,AppBar; OtpInput; Button,lib/screens/on_014.dart,,Keyword-mapped starting point; confirm against the canvas
+ON-015,"Launch, onboarding and sign-in",Mobile app,Guest browsing prompt,AppBar; TextField; Button,lib/screens/on_015.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-001,Main experience,Mobile app,Home,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/hm_001.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-002,Main experience,Mobile app,Shopping Mall landing,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/hm_002.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-003,Main experience,Mobile app,Travel landing,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/hm_003.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-004,Main experience,Mobile app,Global search,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/hm_004.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-005,Main experience,Mobile app,Search suggestions,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/hm_005.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-006,Main experience,Mobile app,Search results,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/hm_006.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-007,Main experience,Mobile app,Notifications,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/hm_007.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-008,Main experience,Mobile app,Saved items,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/hm_008.dart,,Keyword-mapped starting point; confirm against the canvas
+HM-009,Main experience,Mobile app,Help and support,AppBar; Button; Banner,lib/screens/hm_009.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-001,Shopping Mall,Mobile app,Shopping Mall home,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_001.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-002,Shopping Mall,Mobile app,Category listing,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_002.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-003,Shopping Mall,Mobile app,Subcategory listing,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_003.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-004,Shopping Mall,Mobile app,Product search results,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_004.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-005,Shopping Mall,Mobile app,Filters and sorting sheet,AppBar; Button; Banner,lib/screens/sh_005.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-006,Shopping Mall,Mobile app,Product details,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_006.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-007,Shopping Mall,Mobile app,Product image gallery,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_007.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-008,Shopping Mall,Mobile app,Variant and pack size selector,AppBar; Button; Banner,lib/screens/sh_008.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-009,Shopping Mall,Mobile app,Quantity selection,AppBar; Button; Banner,lib/screens/sh_009.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-010,Shopping Mall,Mobile app,Availability and delivery zone notice,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/sh_010.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-011,Shopping Mall,Mobile app,Recommendations,EmptyState; Button,lib/screens/sh_011.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-012,Shopping Mall,Mobile app,Family baskets and bundles,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/sh_012.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-013,Shopping Mall,Mobile app,Shopping basket,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_013.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-014,Shopping Mall,Mobile app,Edit basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/sh_014.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-015,Shopping Mall,Mobile app,Saved for later,AppBar; Button; Banner,lib/screens/sh_015.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-016,Shopping Mall,Mobile app,Promotion code,AppBar; OtpInput; Button,lib/screens/sh_016.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-017,Shopping Mall,Mobile app,Order summary,AppBar; BasketLine; Price; Banner; Button,lib/screens/sh_017.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-018,Shopping Mall,Mobile app,Checkout,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_018.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-019,Shopping Mall,Mobile app,Payment method selection,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_019.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-020,Shopping Mall,Mobile app,Payment processing,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_020.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-021,Shopping Mall,Mobile app,Payment successful,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_021.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-022,Shopping Mall,Mobile app,Payment pending,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_022.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-023,Shopping Mall,Mobile app,Payment failed,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/sh_023.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-024,Shopping Mall,Mobile app,Order confirmation,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/sh_024.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-025,Shopping Mall,Mobile app,Order details,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_025.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-026,Shopping Mall,Mobile app,Order history,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sh_026.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-027,Shopping Mall,Mobile app,Cancellation request,AppBar; Button; Banner,lib/screens/sh_027.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-028,Shopping Mall,Mobile app,Return or refund request,AppBar; Price; StatusChip; Banner; Button,lib/screens/sh_028.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-029,Shopping Mall,Mobile app,Substitution approval,AppBar; Button; Banner,lib/screens/sh_029.dart,,Keyword-mapped starting point; confirm against the canvas
+SH-030,Shopping Mall,Mobile app,Reorder previous basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/sh_030.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-001,Weekly household basket,Mobile app,Weekly basket introduction,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/wb_001.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-002,Weekly household basket,Mobile app,Create recurring basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/wb_002.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-003,Weekly household basket,Mobile app,Select products and quantities,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/wb_003.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-004,Weekly household basket,Mobile app,Choose frequency,AppBar; DateStrip; Banner; Button,lib/screens/wb_004.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-005,Weekly household basket,Mobile app,Choose delivery day,AppBar; DateStrip; Banner; Button,lib/screens/wb_005.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-006,Weekly household basket,Mobile app,Choose delivery address,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/wb_006.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-007,Weekly household basket,Mobile app,Review estimated total,AppBar; BasketLine; Price; Banner; Button,lib/screens/wb_007.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-008,Weekly household basket,Mobile app,Confirm recurring basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/wb_008.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-009,Weekly household basket,Mobile app,Manage recurring baskets,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/wb_009.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-010,Weekly household basket,Mobile app,Edit upcoming delivery,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/wb_010.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-011,Weekly household basket,Mobile app,Skip a delivery,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/wb_011.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-012,Weekly household basket,Mobile app,Pause recurring basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/wb_012.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-013,Weekly household basket,Mobile app,Cancel recurring basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/wb_013.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-014,Weekly household basket,Mobile app,Upcoming delivery reminder,AppBar; Price; StatusChip; Banner; Button,lib/screens/wb_014.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-015,Weekly household basket,Mobile app,Price change confirmation,AppBar; Button; Banner,lib/screens/wb_015.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-016,Weekly household basket,Mobile app,Procurement deadline notice,AppBar; Button; Banner,lib/screens/wb_016.dart,,Keyword-mapped starting point; confirm against the canvas
+WB-017,Weekly household basket,Mobile app,Recurring payment status,AppBar; Price; StatusChip; Banner; Button,lib/screens/wb_017.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-001,Delivery and location,Mobile app,Add delivery address,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_001.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-002,Delivery and location,Mobile app,Administrative location picker,AppBar; Button; Banner,lib/screens/dl_002.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-003,Delivery and location,Mobile app,Pin on map,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_003.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-004,Delivery and location,Mobile app,Landmark and instructions,AppBar; Button; Banner,lib/screens/dl_004.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-005,Delivery and location,Mobile app,Saved addresses,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_005.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-006,Delivery and location,Mobile app,Delivery zone availability,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_006.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-007,Delivery and location,Mobile app,Available delivery dates,AppBar; DateStrip; Banner; Button,lib/screens/dl_007.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-008,Delivery and location,Mobile app,Delivery fee summary,AppBar; BasketLine; Price; Banner; Button,lib/screens/dl_008.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-009,Delivery and location,Mobile app,Delivery schedule confirmation,AppBar; DateStrip; Banner; Button,lib/screens/dl_009.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-010,Delivery and location,Mobile app,Order tracking,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_010.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-011,Delivery and location,Mobile app,Delivery status timeline,AppBar; Price; StatusChip; Banner; Button,lib/screens/dl_011.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-012,Delivery and location,Mobile app,Contact delivery person,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_012.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-013,Delivery and location,Mobile app,Delivery confirmation,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_013.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-014,Delivery and location,Mobile app,Failed delivery,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_014.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-015,Delivery and location,Mobile app,Reschedule delivery,AppBar; DateStrip; Banner; Button,lib/screens/dl_015.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-016,Delivery and location,Mobile app,Live delivery map,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_016.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-017,Delivery and location,Mobile app,Driver arriving notice,AppBar; Button; Banner,lib/screens/dl_017.dart,,Keyword-mapped starting point; confirm against the canvas
+DL-018,Delivery and location,Mobile app,Tracking paused,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dl_018.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-001,Travel and Lifestyle,Mobile app,Travel home,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/tr_001.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-002,Travel and Lifestyle,Mobile app,Destinations list,AppBar; Button; Banner,lib/screens/tr_002.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-003,Travel and Lifestyle,Mobile app,Destination details,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_003.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-004,Travel and Lifestyle,Mobile app,Tour package listing,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_004.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-005,Travel and Lifestyle,Mobile app,Tour package details,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_005.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-006,Travel and Lifestyle,Mobile app,Tour itinerary,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_006.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-007,Travel and Lifestyle,Mobile app,Accommodation listing,AppBar; StayCard; DateStrip; Price; Button,lib/screens/tr_007.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-008,Travel and Lifestyle,Mobile app,Accommodation details,AppBar; StayCard; DateStrip; Price; Button,lib/screens/tr_008.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-009,Travel and Lifestyle,Mobile app,Travel service details,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_009.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-010,Travel and Lifestyle,Mobile app,Corporate travel request,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_010.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-011,Travel and Lifestyle,Mobile app,Custom trip request,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/tr_011.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-012,Travel and Lifestyle,Mobile app,Travel consultation request,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_012.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-013,Travel and Lifestyle,Mobile app,Booking form,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_013.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-014,Travel and Lifestyle,Mobile app,Traveller information,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_014.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-015,Travel and Lifestyle,Mobile app,Travel dates selection,AppBar; DateStrip; Banner; Button,lib/screens/tr_015.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-016,Travel and Lifestyle,Mobile app,Booking review,AppBar; BasketLine; Price; Banner; Button,lib/screens/tr_016.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-017,Travel and Lifestyle,Mobile app,Payment or deposit,AppBar; Price; StatusChip; Banner; Button,lib/screens/tr_017.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-018,Travel and Lifestyle,Mobile app,Booking confirmation,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_018.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-019,Travel and Lifestyle,Mobile app,My travel bookings,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_019.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-020,Travel and Lifestyle,Mobile app,Booking details,AppBar; Price; StatusChip; Banner; Button,lib/screens/tr_020.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-021,Travel and Lifestyle,Mobile app,Quotation view and accept,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_021.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-022,Travel and Lifestyle,Mobile app,Concierge request,AppBar; Button; Banner,lib/screens/tr_022.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-023,Travel and Lifestyle,Mobile app,Contact ORELAXER,AppBar; Button; Banner,lib/screens/tr_023.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-024,Travel and Lifestyle,Mobile app,WhatsApp handoff,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/tr_024.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-025,Travel and Lifestyle,Mobile app,Accommodation search,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/tr_025.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-026,Travel and Lifestyle,Mobile app,Availability results,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/tr_026.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-027,Travel and Lifestyle,Mobile app,Room selection,AppBar; StayCard; DateStrip; Price; Button,lib/screens/tr_027.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-028,Travel and Lifestyle,Mobile app,No availability,EmptyState; Button,lib/screens/tr_028.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-029,Travel and Lifestyle,Mobile app,Vehicle selection,AppBar; Button; Banner,lib/screens/tr_029.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-030,Travel and Lifestyle,Mobile app,Vehicle details,AppBar; Button; Banner,lib/screens/tr_030.dart,,Keyword-mapped starting point; confirm against the canvas
+TR-031,Travel and Lifestyle,Mobile app,Rental dates and pickup,AppBar; DateStrip; Banner; Button,lib/screens/tr_031.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-001,Customer account,Mobile app,Profile,AppBar; TextField; Button,lib/screens/ac_001.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-002,Customer account,Mobile app,Edit profile,AppBar; TextField; Button,lib/screens/ac_002.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-003,Customer account,Mobile app,Saved addresses,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/ac_003.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-004,Customer account,Mobile app,Language preferences,AppBar; TextField; Button,lib/screens/ac_004.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-005,Customer account,Mobile app,Notification preferences,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/ac_005.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-006,Customer account,Mobile app,Shopping order history,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/ac_006.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-007,Customer account,Mobile app,Travel booking history,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,lib/screens/ac_007.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-008,Customer account,Mobile app,Recurring baskets,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/ac_008.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-009,Customer account,Mobile app,Saved items,AppBar; Button; Banner,lib/screens/ac_009.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-010,Customer account,Mobile app,Payment history,AppBar; Price; StatusChip; Banner; Button,lib/screens/ac_010.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-011,Customer account,Mobile app,Support requests,AppBar; Button; Banner,lib/screens/ac_011.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-012,Customer account,Mobile app,Privacy and terms,AppBar; Button; Banner,lib/screens/ac_012.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-013,Customer account,Mobile app,Delete account,AppBar; OtpInput; Button,lib/screens/ac_013.dart,,Keyword-mapped starting point; confirm against the canvas
+AC-014,Customer account,Mobile app,Sign out,AppBar; TextField; Button,lib/screens/ac_014.dart,,Keyword-mapped starting point; confirm against the canvas
+SY-001,System states (mobile and web),Mobile app + web,Loading skeletons,AppBar; Button; Banner,lib/screens/sy_001.dart,src/pages/sy-001.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-002,System states (mobile and web),Mobile app + web,No internet connection,EmptyState; Button,lib/screens/sy_002.dart,src/pages/sy-002.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-003,System states (mobile and web),Mobile app + web,Slow connection,AppBar; Button; Banner,lib/screens/sy_003.dart,src/pages/sy-003.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-004,System states (mobile and web),Mobile app + web,Empty basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,lib/screens/sy_004.dart,src/pages/sy-004.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-005,System states (mobile and web),Mobile app + web,No search results,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sy_005.dart,src/pages/sy-005.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-006,System states (mobile and web),Mobile app + web,Product out of stock,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sy_006.dart,src/pages/sy-006.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-007,System states (mobile and web),Mobile app + web,Product unavailable in zone,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,lib/screens/sy_007.dart,src/pages/sy-007.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-008,System states (mobile and web),Mobile app + web,Delivery unavailable,AppBar; TextField; Button,lib/screens/sy_008.dart,src/pages/sy-008.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-009,System states (mobile and web),Mobile app + web,Payment pending,AppBar; Price; StatusChip; Banner; Button,lib/screens/sy_009.dart,src/pages/sy-009.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-010,System states (mobile and web),Mobile app + web,Payment unsuccessful,AppBar; Price; StatusChip; Banner; Button,lib/screens/sy_010.dart,src/pages/sy-010.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-011,System states (mobile and web),Mobile app + web,Session expired,AppBar; TextField; Button,lib/screens/sy_011.dart,src/pages/sy-011.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-012,System states (mobile and web),Mobile app + web,Server error,AppBar; Tabs; Banner,lib/screens/sy_012.dart,src/pages/sy-012.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-013,System states (mobile and web),Mobile app + web,Location permission denied,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/sy_013.dart,src/pages/sy-013.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-014,System states (mobile and web),Mobile app + web,Notification permission denied,AppBar; Tabs; Banner,lib/screens/sy_014.dart,src/pages/sy-014.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-015,System states (mobile and web),Mobile app + web,Maintenance mode,AppBar; Button; Banner,lib/screens/sy_015.dart,src/pages/sy-015.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-016,System states (mobile and web),Mobile app + web,Success toast and banner,AppBar; Button; Banner,lib/screens/sy_016.dart,src/pages/sy-016.tsx,Keyword-mapped starting point; confirm against the canvas
+SY-017,System states (mobile and web),Mobile app + web,App update required,AppBar; DateStrip; Banner; Button,lib/screens/sy_017.dart,src/pages/sy-017.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-001,"Website (desktop, tablet, mobile)",Next.js website,Home,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,,src/pages/web-001.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-002,"Website (desktop, tablet, mobile)",Next.js website,Shopping Mall home,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,,src/pages/web-002.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-003,"Website (desktop, tablet, mobile)",Next.js website,Product category,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,,src/pages/web-003.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-004,"Website (desktop, tablet, mobile)",Next.js website,Product details,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,,src/pages/web-004.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-005,"Website (desktop, tablet, mobile)",Next.js website,Basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,,src/pages/web-005.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-006,"Website (desktop, tablet, mobile)",Next.js website,Checkout,AppBar; Price; StatusChip; Banner; Button,,src/pages/web-006.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-007,"Website (desktop, tablet, mobile)",Next.js website,Weekly basket,AppBar; BasketLine; QuantityStepper; Price; DateStrip; Banner; Button,,src/pages/web-007.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-008,"Website (desktop, tablet, mobile)",Next.js website,Delivery tracking,AppBar; DeliveryTimeline; StatusChip; Banner; Button,,src/pages/web-008.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-009,"Website (desktop, tablet, mobile)",Next.js website,Travel and tourism home,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,,src/pages/web-009.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-010,"Website (desktop, tablet, mobile)",Next.js website,Destination detail,AppBar; Button; Banner,,src/pages/web-010.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-011,"Website (desktop, tablet, mobile)",Next.js website,Experience detail,AppBar; Button; Banner,,src/pages/web-011.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-012,"Website (desktop, tablet, mobile)",Next.js website,Tour packages,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,,src/pages/web-012.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-013,"Website (desktop, tablet, mobile)",Next.js website,Accommodation,AppBar; Button; Banner,,src/pages/web-013.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-014,"Website (desktop, tablet, mobile)",Next.js website,Transport and transfers,AppBar; Button; Banner,,src/pages/web-014.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-015,"Website (desktop, tablet, mobile)",Next.js website,Corporate travel and events,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,,src/pages/web-015.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-016,"Website (desktop, tablet, mobile)",Next.js website,Concierge services,AppBar; Button; Banner,,src/pages/web-016.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-017,"Website (desktop, tablet, mobile)",Next.js website,Travel inquiry and plan a trip,AppBar; DeliveryTimeline; StatusChip; Banner; Button,,src/pages/web-017.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-018,"Website (desktop, tablet, mobile)",Next.js website,Sign in and register,AppBar; TextField; Button,,src/pages/web-018.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-019,"Website (desktop, tablet, mobile)",Next.js website,Customer account,AppBar; TextField; Button,,src/pages/web-019.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-020,"Website (desktop, tablet, mobile)",Next.js website,Order history,AppBar; Tabs; StatusChip; Price; DeliveryTimeline,,src/pages/web-020.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-021,"Website (desktop, tablet, mobile)",Next.js website,Booking history,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,,src/pages/web-021.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-022,"Website (desktop, tablet, mobile)",Next.js website,About ORELAXER,AppBar; Button; Banner,,src/pages/web-022.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-023,"Website (desktop, tablet, mobile)",Next.js website,Contact and support,AppBar; Button; Banner,,src/pages/web-023.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-024,"Website (desktop, tablet, mobile)",Next.js website,Language switcher,AppBar; TextField; Button,,src/pages/web-024.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-025,"Website (desktop, tablet, mobile)",Next.js website,Privacy and terms,AppBar; Button; Banner,,src/pages/web-025.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-026,"Website (desktop, tablet, mobile)",Next.js website,Error and not-found pages,EmptyState; Button,,src/pages/web-026.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-027,"Website (desktop, tablet, mobile)",Next.js website,Accommodation availability search,AppBar; ProductCard; Price; QuantityStepper; CategoryTile; Skeleton,,src/pages/web-027.tsx,Keyword-mapped starting point; confirm against the canvas
+WEB-028,"Website (desktop, tablet, mobile)",Next.js website,Car hire fleet and selection,AppBar; TravelCard; DateStrip; Price; StatusChip; Button,,src/pages/web-028.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-001,Administration dashboard,Web dashboard,Sign in and role landing,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-001.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-002,Administration dashboard,Web dashboard,Overview,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-002.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-003,Administration dashboard,Web dashboard,Products list,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-003.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-004,Administration dashboard,Web dashboard,Product create and edit,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-004.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-005,Administration dashboard,Web dashboard,Categories,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-005.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-006,Administration dashboard,Web dashboard,Product variants,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-006.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-007,Administration dashboard,Web dashboard,Supplier pricing,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-007.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-008,Administration dashboard,Web dashboard,Inventory,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-008.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-009,Administration dashboard,Web dashboard,Stock adjustments,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-009.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-010,Administration dashboard,Web dashboard,Promotions,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-010.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-011,Administration dashboard,Web dashboard,Orders list,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-011.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-012,Administration dashboard,Web dashboard,Order details,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-012.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-013,Administration dashboard,Web dashboard,Returns and refunds,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-013.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-014,Administration dashboard,Web dashboard,Recurring baskets,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-014.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-015,Administration dashboard,Web dashboard,Consolidated demand,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-015.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-016,Administration dashboard,Web dashboard,Demand by supplier,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-016.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-017,Administration dashboard,Web dashboard,Available inventory vs demand,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-017.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-018,Administration dashboard,Web dashboard,Supplier quotations,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-018.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-019,Administration dashboard,Web dashboard,Create purchase order,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-019.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-020,Administration dashboard,Web dashboard,Purchase orders list,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-020.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-021,Administration dashboard,Web dashboard,Purchase order details,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-021.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-022,Administration dashboard,Web dashboard,Procurement approval,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-022.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-023,Administration dashboard,Web dashboard,Goods received,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-023.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-024,Administration dashboard,Web dashboard,Quantity discrepancies,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-024.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-025,Administration dashboard,Web dashboard,Procurement cost comparison,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-025.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-026,Administration dashboard,Web dashboard,Supplier payment status,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-026.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-027,Administration dashboard,Web dashboard,Delivery zones,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-027.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-028,Administration dashboard,Web dashboard,Delivery schedules,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-028.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-029,Administration dashboard,Web dashboard,Orders grouped by location,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-029.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-030,Administration dashboard,Web dashboard,Delivery assignment,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-030.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-031,Administration dashboard,Web dashboard,Delivery personnel,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-031.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-032,Administration dashboard,Web dashboard,Route overview,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-032.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-033,Administration dashboard,Web dashboard,Dispatch board,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-033.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-034,Administration dashboard,Web dashboard,Proof of delivery review,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-034.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-035,Administration dashboard,Web dashboard,Failed deliveries,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-035.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-036,Administration dashboard,Web dashboard,Travel packages,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-036.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-037,Administration dashboard,Web dashboard,Destinations,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-037.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-038,Administration dashboard,Web dashboard,Accommodation listings,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-038.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-039,Administration dashboard,Web dashboard,Travel services,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-039.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-040,Administration dashboard,Web dashboard,Booking requests,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-040.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-041,Administration dashboard,Web dashboard,Quotation builder,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-041.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-042,Administration dashboard,Web dashboard,Booking confirmation,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-042.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-043,Administration dashboard,Web dashboard,Travel payment status,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-043.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-044,Administration dashboard,Web dashboard,Customer communication,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-044.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-045,Administration dashboard,Web dashboard,Customers,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-045.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-046,Administration dashboard,Web dashboard,Staff and roles,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-046.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-047,Administration dashboard,Web dashboard,Suppliers,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-047.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-048,Administration dashboard,Web dashboard,Payment reconciliation,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-048.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-049,Administration dashboard,Web dashboard,Reports,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-049.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-050,Administration dashboard,Web dashboard,Notifications centre,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-050.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-051,Administration dashboard,Web dashboard,Translation management,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-051.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-052,Administration dashboard,Web dashboard,Website content,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-052.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-053,Administration dashboard,Web dashboard,Brand and app settings,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-053.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-054,Administration dashboard,Web dashboard,Activity history,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-054.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-055,Administration dashboard,Web dashboard,Live fleet map,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-055.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-056,Administration dashboard,Web dashboard,Delivery vehicles,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-056.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-057,Administration dashboard,Web dashboard,Rental car fleet,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-057.tsx,Keyword-mapped starting point; confirm against the canvas
+ADM-058,Administration dashboard,Web dashboard,Accommodation availability,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/adm-058.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-001,Supplier portal,"Web, responsive",Sign in,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-001.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-002,Supplier portal,"Web, responsive",Purchase orders list,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-002.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-003,Supplier portal,"Web, responsive",Purchase order detail,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-003.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-004,Supplier portal,"Web, responsive",Confirm availability and quantities,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-004.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-005,Supplier portal,"Web, responsive",Update agreed prices,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-005.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-006,Supplier portal,"Web, responsive",Collection schedule,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-006.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-007,Supplier portal,"Web, responsive",Confirm order ready,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-007.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-008,Supplier portal,"Web, responsive",Payment status,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-008.tsx,Keyword-mapped starting point; confirm against the canvas
+SUP-009,Supplier portal,"Web, responsive",Profile and documents,KPI; DataTable; StatusChip; Tabs; Button; TextField,,src/pages/sup-009.tsx,Keyword-mapped starting point; confirm against the canvas
+DLV-001,Delivery personnel interface,Mobile,Sign in,AppBar; OtpInput; Button,lib/screens/dlv_001.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-002,Delivery personnel interface,Mobile,Today's deliveries,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dlv_002.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-003,Delivery personnel interface,Mobile,Delivery details,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dlv_003.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-004,Delivery personnel interface,Mobile,Customer contact,AppBar; Button; Banner,lib/screens/dlv_004.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-005,Delivery personnel interface,Mobile,Directions,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dlv_005.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-006,Delivery personnel interface,Mobile,Update status,AppBar; DateStrip; Banner; Button,lib/screens/dlv_006.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-007,Delivery personnel interface,Mobile,Proof of delivery,AppBar; OtpInput; Button,lib/screens/dlv_007.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-008,Delivery personnel interface,Mobile,Report failed delivery,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dlv_008.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-009,Delivery personnel interface,Mobile,Offline queue,EmptyState; Button,lib/screens/dlv_009.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-010,Delivery personnel interface,Mobile,Start trip and location sharing,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dlv_010.dart,,Keyword-mapped starting point; confirm against the canvas
+DLV-011,Delivery personnel interface,Mobile,Trip in progress,AppBar; DeliveryTimeline; StatusChip; Banner; Button,lib/screens/dlv_011.dart,,Keyword-mapped starting point; confirm against the canvas
