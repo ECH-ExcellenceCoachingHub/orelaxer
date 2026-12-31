@@ -8,7 +8,10 @@ export default defineConfig({
   migrations: {
     path: 'prisma/migrations',
   },
+  // Used by the Prisma CLI (migrate deploy), not by the running API. Migrations
+  // take a Postgres advisory lock, which Neon's pooled (-pooler) address can't
+  // hold, so DIRECT_URL (the same address without -pooler) wins when set.
   datasource: {
-    url: process.env['DATABASE_URL'],
+    url: process.env['DIRECT_URL'] || process.env['DATABASE_URL'],
   },
 });
