@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon for notifications: the Smart Market stall, white on clear
+     (Android tints it). Same geometry as tool/make_brand_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group android:translateY="-2">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M10,22 Q10,18 14,18 H86 Q90,18 90,22 V34 A10,10 0 0 1 70,34 A10,10 0 0 1 50,34 A10,10 0 0 1 30,34 A10,10 0 0 1 10,34 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M16,54 H84 A4,4 0 0 1 84,62 H16 A4,4 0 0 1 16,54 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M23.5,66 H76.5 A4,4 0 0 1 76.5,74 H23.5 A4,4 0 0 1 23.5,66 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M42,78 H58 A4,4 0 0 1 58,86 H42 A4,4 0 0 1 42,78 Z"/>
+    </group>
+</vector>

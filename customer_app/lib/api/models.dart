@@ -26,6 +26,9 @@ class Product {
     this.description,
     this.imageUrl,
     this.sizes = const [],
+    this.store,
+    this.media = const [],
+    this.isNew = false,
   });
 
   final String id, slug, name, unit, categorySlug;
@@ -37,6 +40,15 @@ class Product {
   final List<ProductSize> sizes;
 
   bool get hasSizes => sizes.length > 1;
+
+  /// The store selling it; null when the store isn't shown to customers.
+  final StoreRef? store;
+
+  /// Extra photos and the video, after [imageUrl]. Only on the product page; empty in lists.
+  final List<ProductMedia> media;
+
+  /// Added to the shop in the last few days.
+  final bool isNew;
 
   /// In stock in at least one size.
   bool get anyInStock => hasSizes ? sizes.any((s) => s.inStock) : inStock;
@@ -55,6 +67,9 @@ class Product {
     description: description,
     imageUrl: imageUrl,
     sizes: sizes,
+    store: store,
+    media: media,
+    isNew: isNew,
   );
 
   factory Product.fromJson(Json j) => Product(
@@ -68,6 +83,71 @@ class Product {
         description: j['description'] as String?,
         imageUrl: j['imageUrl'] as String?,
         sizes: [for (final s in j['sizes'] as List? ?? const []) ProductSize.fromJson(s as Json)],
+        store: j['store'] == null ? null : StoreRef.fromJson(j['store'] as Json),
+        media: [for (final m in j['media'] as List? ?? const []) ProductMedia.fromJson(m as Json)],
+        isNew: j['isNew'] as bool? ?? false,
+      );
+}
+
+/// The store selling a product, as products carry it.
+class StoreRef {
+  const StoreRef({required this.slug, required this.name, this.logoUrl});
+  final String slug, name;
+  final String? logoUrl;
+
+  factory StoreRef.fromJson(Json j) => StoreRef(slug: j['slug'] as String, name: j['name'] as String, logoUrl: j['logoUrl'] as String?);
+}
+
+/// A store that provides the goods: its page in the app.
+class Store extends StoreRef {
+  const Store({required super.slug, required super.name, super.logoUrl, this.area, this.coverUrl, this.description, this.productCount = 0});
+  final String? area, coverUrl, description;
+  final int productCount;
+
+  factory Store.fromJson(Json j) => Store(
+        slug: j['slug'] as String,
+        name: j['name'] as String,
+        logoUrl: j['logoUrl'] as String?,
+        area: j['area'] as String?,
+        coverUrl: j['coverUrl'] as String?,
+        description: j['description'] as String?,
+        productCount: j['productCount'] as int? ?? 0,
+      );
+}
+
+/// One extra photo, or the product's video, on its page.
+class ProductMedia {
+  const ProductMedia({required this.id, required this.isVideo, required this.url, this.durationSec, this.bytes});
+  final String id, url;
+  final bool isVideo;
+  final int? durationSec, bytes;
+
+  factory ProductMedia.fromJson(Json j) => ProductMedia(
+        id: j['id'] as String,
+        isVideo: j['kind'] == 'video',
+        url: j['url'] as String,
+        durationSec: j['durationSec'] as int?,
+        bytes: j['bytes'] as int?,
+      );
+}
+
+/// A notification in the app's inbox: a new product, or news about one of the customer's orders.
+class InboxItem {
+  const InboxItem({required this.id, required this.isOrder, required this.title, required this.body, required this.createdAt, this.imageUrl, this.productSlug, this.orderId});
+  final String id, title, body;
+  final bool isOrder;
+  final String? imageUrl, productSlug, orderId;
+  final DateTime createdAt;
+
+  factory InboxItem.fromJson(Json j) => InboxItem(
+        id: j['id'] as String,
+        isOrder: j['kind'] == 'order',
+        title: j['title'] as String,
+        body: j['body'] as String,
+        imageUrl: j['imageUrl'] as String?,
+        productSlug: j['productSlug'] as String?,
+        orderId: j['orderId'] as String?,
+        createdAt: DateTime.parse(j['createdAt'] as String),
       );
 }
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kivu Blue: the notification icon's accent. -->
+    <color name="notification_color">#2F5F73</color>
+    <!-- Android notification channels; people can mute each one in the phone's settings.
+         The ids match the API (backend/src/notifications/push-sender.ts). -->
+    <string name="channel_orders_name">Order updates</string>
+    <string name="channel_orders_description">Payment received, on its way with your delivery code, and delivered.</string>
+    <string name="channel_new_products_name">New products</string>
+    <string name="channel_new_products_description">When the shop adds something worth a look.</string>
+</resources>

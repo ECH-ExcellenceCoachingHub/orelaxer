@@ -44,6 +44,21 @@ class FakeBackend {
   String signIn = 'sms';
   bool accountDeleted = false;
 
+  /// GET /v1/stores, in the API's shape. Products name theirs under 'store'.
+  final stores = <Map<String, Object?>>[];
+
+  /// Extra photos and video by product slug, as GET /v1/products/{slug} sends them.
+  final media = <String, List<Map<String, Object?>>>{};
+
+  /// Announcements everyone sees in the inbox, newest first.
+  final announcements = <Map<String, Object?>>[];
+
+  /// Order updates for the signed-in customer, newest first.
+  final orderUpdates = <Map<String, Object?>>[];
+
+  /// Each POST to /v1/devices or /v1/me/devices: the body, plus 'signedIn'.
+  final devices = <Map<String, Object?>>[];
+
   /// What GET /v1/orders/{id}/tracking answers, by order id; a missing entry is 404.
   final tracking = <String, Map<String, Object?>>{};
   final _refresh = <String, bool>{}; // token -> still valid
@@ -109,10 +124,33 @@ class FakeBackend {
     if (r.method == 'GET' && path == '/v1/categories') return json(categories);
     if (r.method == 'GET' && path == '/v1/delivery-zones') return json(zones);
     if (r.method == 'GET' && path == '/v1/settings') return json(settings);
+    if (r.method == 'GET' && path == '/v1/stores') return json(stores);
+    if (r.method == 'GET' && path.startsWith('/v1/stores/')) {
+      final found = stores.where((x) => x['slug'] == path.split('/').last);
+      return found.isEmpty ? error(404, 'Store not found') : json(found.first);
+    }
+    if (r.method == 'POST' && (path == '/v1/devices' || path == '/v1/me/devices')) {
+      if (path == '/v1/me/devices' && !authed) return error(401, 'Sign in');
+      devices.add({...body, 'signedIn': path == '/v1/me/devices'});
+      return http.Response('', 204);
+    }
+    if (r.method == 'GET' && path == '/v1/notifications') return json(announcements);
+    if (r.method == 'GET' && path == '/v1/me/notifications') {
+      if (!authed) return error(401, 'Sign in');
+      final all = [...announcements, ...orderUpdates]..sort((a, b) => (b['createdAt'] as String).compareTo(a['createdAt'] as String));
+      return json(all);
+    }
     if (r.method == 'GET' && path == '/v1/products') {
       final q = r.url.queryParameters;
       // One entry per product: sizes come inside their main product.
-      var items = products.where((p) => p['parentId'] == null && (q['category'] == null || p['categorySlug'] == q['category']));
+      var items = products.where(
+        (p) =>
+            p['parentId'] == null &&
+            (q['category'] == null || p['categorySlug'] == q['category']) &&
+            (q['store'] == null || (p['store'] as Map?)?['slug'] == q['store']),
+      );
+      // Newest first: the fixtures list oldest first.
+      if (q['sort'] == 'new') items = items.toList().reversed;
       // Like the API: search matches the English and the Kinyarwanda name.
       if (q['q'] != null) {
         final term = q['q']!.toLowerCase();
@@ -124,7 +162,7 @@ class FakeBackend {
     if (r.method == 'GET' && path.startsWith('/v1/products/')) {
       final slug = path.split('/').last;
       final p = products.where((p) => p['slug'] == slug);
-      return p.isEmpty ? error(404, 'Not found') : json(_shown(p.first, lastLanguage));
+      return p.isEmpty ? error(404, 'Not found') : json({..._shown(p.first, lastLanguage), 'media': media[slug] ?? const []});
     }
 
     // Auth

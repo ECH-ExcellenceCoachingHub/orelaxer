@@ -1773,4 +1773,139 @@ class LRw extends L {
   String chooseSizeOf(String name) {
     return 'Hitamo ingano ya $name';
   }
+
+  @override
+  String get newTag => 'New';
+
+  @override
+  String get newArrivals => 'New arrivals';
+
+  @override
+  String get storesTitle => 'Stores';
+
+  @override
+  String get storesIntro => 'The shops and farms our goods come from.';
+
+  @override
+  String soldBy(String store) {
+    return 'Sold by $store';
+  }
+
+  @override
+  String storeProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storeNotFound => 'This store isn\'t in the app any more.';
+
+  @override
+  String get storeEmpty => 'Nothing on sale from this store right now.';
+
+  @override
+  String get storeProducts => 'On sale';
+
+  @override
+  String photoOfTotal(int n, int total) {
+    return 'Photo $n of $total';
+  }
+
+  @override
+  String get playVideo => 'Play video';
+
+  @override
+  String videoDetails(String duration, String size) {
+    return 'Video, $duration, $size';
+  }
+
+  @override
+  String videoDataHint(String size) {
+    return 'Uses about $size of mobile data.';
+  }
+
+  @override
+  String get videoUnavailable =>
+      'This video can\'t play right now. Check your connection and try again.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count new',
+      one: 'Notifications, 1 new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxEmpty => 'No notifications yet';
+
+  @override
+  String get inboxEmptyHint =>
+      'New products and news about your orders show up here.';
+
+  @override
+  String get inboxSignInHint =>
+      'Sign in to see news about your orders here too.';
+
+  @override
+  String get notificationSettings => 'Notification settings';
+
+  @override
+  String get settingNewProducts => 'New products';
+
+  @override
+  String get settingNewProductsHint =>
+      'When the shop adds something worth a look. Never at night.';
+
+  @override
+  String get settingOrderUpdates => 'Order updates';
+
+  @override
+  String get settingOrderUpdatesHint =>
+      'Payment received, on its way with your delivery code, and delivered.';
+
+  @override
+  String get notificationsOff => 'Notifications are off';
+
+  @override
+  String get notificationsOffHint =>
+      'Turn them on to hear when your order is on its way.';
+
+  @override
+  String get notificationsBlocked =>
+      'Notifications are blocked on this phone. To turn them on, open your phone\'s Settings, then Apps, Smart Market, Notifications.';
+
+  @override
+  String get notificationsUnavailable =>
+      'Notifications aren\'t available in this version of the app.';
+
+  @override
+  String get turnOnNotifications => 'Turn on notifications';
+
+  @override
+  String get askNotificationsTitle => 'Know when your order is on its way?';
+
+  @override
+  String get askNotificationsBody =>
+      'We\'ll tell you when your payment arrives, when the driver sets off (with your delivery code) and when it\'s delivered.';
+
+  @override
+  String get askNotificationsAllow => 'Turn on';
+
+  @override
+  String get askNotificationsLater => 'Not now';
+
+  @override
+  String get view => 'View';
 }

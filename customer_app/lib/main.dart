@@ -11,6 +11,10 @@ import 'home_shell.dart';
 import 'language.dart';
 import 'l10n/app_localizations.dart';
 import 'mall/basket_controller.dart';
+import 'mall/order_screen.dart';
+import 'mall/product_screen.dart';
+import 'notifications/notifications_controller.dart';
+import 'notifications/push_service.dart';
 import 'travel/travel_repository.dart';
 
 void main() {
@@ -20,19 +24,87 @@ void main() {
   final api = ApiClient(session: Session(SecureTokenStore()), phoneVerifier: FirebasePhoneVerifier());
   api.restore();
   final language = LanguageController(SecureLanguageStore())..restore();
-  runApp(OrelaxerCustomerApp(api: api, basket: BasketController(api), travel: TravelRepository(), language: language));
+  final notifications = NotificationsController(api: api, push: FirebasePushService(), store: SecureNotificationPrefsStore());
+  runApp(OrelaxerCustomerApp(api: api, basket: BasketController(api), travel: TravelRepository(), language: language, notifications: notifications));
 }
 
 /// Smart Market (shopping) and ORELAXER Travel: the customer app. Services come in from main() (or a test).
-class OrelaxerCustomerApp extends StatelessWidget {
-  OrelaxerCustomerApp({super.key, required this.api, required this.basket, TravelRepository? travel, LanguageController? language})
+class OrelaxerCustomerApp extends StatefulWidget {
+  OrelaxerCustomerApp({super.key, required this.api, required this.basket, TravelRepository? travel, LanguageController? language, NotificationsController? notifications})
     : travel = travel ?? TravelRepository(),
-      language = language ?? LanguageController(MemoryLanguageStore());
+      language = language ?? LanguageController(MemoryLanguageStore()),
+      notifications = notifications ?? NotificationsController(api: api, push: const NoPushService(), store: MemoryNotificationPrefsStore());
 
   final ApiClient api;
   final BasketController basket;
   final TravelRepository travel;
   final LanguageController language;
+  final NotificationsController notifications;
+
+  @override
+  State<OrelaxerCustomerApp> createState() => _OrelaxerCustomerAppState();
+}
+
+class _OrelaxerCustomerAppState extends State<OrelaxerCustomerApp> with WidgetsBindingObserver {
+  final _navigator = GlobalKey<NavigatorState>();
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  ApiClient get api => widget.api;
+  BasketController get basket => widget.basket;
+  TravelRepository get travel => widget.travel;
+  LanguageController get language => widget.language;
+  NotificationsController get notifications => widget.notifications;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    notifications
+      ..onOpen = _open
+      ..onForeground = _showInApp;
+    // After the first frame, so the language (and with it the topic) is known.
+    WidgetsBinding.instance.addPostFrameCallback((_) => notifications.start());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Back from the phone's settings: notifications may have been turned on there.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) notifications.recheckPermission();
+  }
+
+  /// A tapped notification opens the product or the order it is about.
+  void _open(PushMessage m) {
+    final nav = _navigator.currentState;
+    if (nav == null) return;
+    if (m.productSlug != null) {
+      nav.push(MaterialPageRoute<void>(builder: (_) => ProductScreen(slug: m.productSlug!)));
+    } else if (m.orderId != null) {
+      nav.push(MaterialPageRoute<void>(builder: (_) => OrderScreen(orderId: m.orderId!)));
+    }
+  }
+
+  /// Phones don't show a notification while its app is open, so the app does.
+  void _showInApp(PushMessage m) {
+    final messenger = _messenger.currentState;
+    final context = _navigator.currentContext;
+    if (messenger == null || context == null || (m.title == null && m.body == null)) return;
+    final opens = m.productSlug != null || m.orderId != null;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text([m.title, m.body].whereType<String>().join('\n')),
+          duration: const Duration(seconds: 6),
+          action: opens ? SnackBarAction(label: L.of(context).view, onPressed: () => _open(m)) : null,
+        ),
+      );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +113,13 @@ class OrelaxerCustomerApp extends StatelessWidget {
       basket: basket,
       travel: travel,
       language: language,
+      notifications: notifications,
       child: ValueListenableBuilder<Locale?>(
         valueListenable: language,
         builder: (context, locale, _) => MaterialApp(
           title: 'Smart Market',
+          navigatorKey: _navigator,
+          scaffoldMessengerKey: _messenger,
           debugShowCheckedModeBanner: false,
           theme: orxTheme(),
           // English and each language with an approved app_xx.arb (made by
@@ -67,7 +142,12 @@ class OrelaxerCustomerApp extends StatelessWidget {
             final code = Localizations.localeOf(context).languageCode;
             if (api.language != code) {
               api.language = code;
-              WidgetsBinding.instance.addPostFrameCallback((_) => basket.load());
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                basket.load();
+                // New-product notifications come in the app's language.
+                notifications.sync();
+                notifications.refreshInbox();
+              });
             }
             return child!;
           },

@@ -262,6 +262,8 @@ class _ProductTile extends StatelessWidget {
       image: productImage(p.imageUrl),
       outOfStockLabel: l.outOfStock,
       weeklyLabel: l.weekly,
+      isNew: p.isNew,
+      newLabel: l.newTag,
       action: !p.anyInStock
           ? null
           : p.hasSizes
@@ -314,6 +316,117 @@ class AmountRow extends StatelessWidget {
           Expanded(child: Text(label, style: strong ? style : style?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant))),
           Text(value, style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
         ],
+      ),
+    );
+  }
+}
+
+/// Stands in for a missing product photo.
+class NoPhoto extends StatelessWidget {
+  const NoPhoto({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Icon(Icons.shopping_basket_outlined, size: OrxSpace.s16, color: Theme.of(context).colorScheme.outlineVariant),
+  );
+}
+
+/// A row of products side by side: related products, new arrivals, a store's goods.
+class ProductStrip extends StatelessWidget {
+  const ProductStrip({super.key, required this.title, required this.products, this.onSeeAll});
+  final String title;
+  final List<Product> products;
+
+  /// Shows "See all" beside the title.
+  final VoidCallback? onSeeAll;
+
+  static const tileWidth = 156.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final textHeight = MediaQuery.textScalerOf(context).scale(1) * 84;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(OrxSpace.s4, OrxSpace.s2, onSeeAll == null ? OrxSpace.s4 : OrxSpace.s1, onSeeAll == null ? OrxSpace.s3 : 0),
+          child: Row(
+            children: [
+              Expanded(child: Semantics(header: true, child: Text(title, style: theme.textTheme.titleMedium))),
+              if (onSeeAll != null) TextButton(onPressed: onSeeAll, child: Text(L.of(context).seeAll)),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: tileWidth + textHeight,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: OrxSpace.s4),
+            itemCount: products.length,
+            separatorBuilder: (_, _) => const SizedBox(width: OrxSpace.s3),
+            itemBuilder: (context, i) => _StripTile(product: products[i]),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StripTile extends StatelessWidget {
+  const _StripTile({required this.product});
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final image = productImage(product.imageUrl);
+    return SizedBox(
+      width: ProductStrip.tileWidth,
+      child: Material(
+        color: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(OrxRadius.md),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => ProductScreen(slug: product.slug, initial: product),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AspectRatio(
+                aspectRatio: 1,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    image != null ? Image(image: image, fit: BoxFit.cover, errorBuilder: (_, _, _) => const NoPhoto()) : const NoPhoto(),
+                    if (product.isNew)
+                      Positioned(top: OrxSpace.s2, left: OrxSpace.s2, child: OrxTag(tone: OrxTone.info, icon: OrxStatusIcon.dot, label: L.of(context).newTag)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(OrxSpace.s2),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(product.name, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text(product.unit, style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      const Spacer(),
+                      Text(formatRwf(product.priceRwf), style: OrxTypography.of(context).price, maxLines: 1),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

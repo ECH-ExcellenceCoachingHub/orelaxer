@@ -6,6 +6,8 @@ import '../api/models.dart';
 import '../app_scope.dart';
 import '../l10n/app_localizations.dart';
 import 'common.dart';
+import 'product_gallery.dart';
+import 'store_screen.dart';
 
 /// SH-006 product details (SY-006 when out of stock). Shows what the list
 /// already knew straight away, then the fresh copy from the API.
@@ -140,15 +142,17 @@ class _DetailsState extends State<_Details> {
                 children: [
                   ColoredBox(
                     color: theme.colorScheme.surface,
-                    child: image != null ? Image(image: image, fit: BoxFit.cover, errorBuilder: (_, _, _) => _NoPhoto()) : _NoPhoto(),
+                    child: ProductGallery(items: GalleryItem.of(widget.product), name: p.name, bottomInset: OrxSpace.s6),
                   ),
                   if (image != null)
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: const Alignment(0, -0.4),
-                          colors: [OrxColors.volcanicInk.withValues(alpha: 0.4), OrxColors.volcanicInk.withValues(alpha: 0)],
+                    IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: const Alignment(0, -0.4),
+                            colors: [OrxColors.volcanicInk.withValues(alpha: 0.4), OrxColors.volcanicInk.withValues(alpha: 0)],
+                          ),
                         ),
                       ),
                     ),
@@ -181,6 +185,7 @@ class _DetailsState extends State<_Details> {
                         },
                       ),
                     ),
+                    if (p.isNew) ...[OrxTag(tone: OrxTone.info, icon: OrxStatusIcon.dot, label: l.newTag), const SizedBox(width: OrxSpace.s2)],
                     p.inStock
                         ? OrxTag(tone: OrxTone.success, icon: OrxStatusIcon.check, label: l.inStock)
                         : OrxTag(tone: OrxTone.error, icon: OrxStatusIcon.cross, label: l.outOfStock),
@@ -188,6 +193,7 @@ class _DetailsState extends State<_Details> {
                 ),
                 const SizedBox(height: OrxSpace.s2),
                 Text(p.name, style: theme.textTheme.titleLarge),
+                if (p.store != null) _SoldBy(store: p.store!),
                 const SizedBox(height: OrxSpace.s1),
                 if (p.hasSizes) ...[
                   const SizedBox(height: OrxSpace.s3),
@@ -237,7 +243,7 @@ class _DetailsState extends State<_Details> {
                 ];
                 if (others.isEmpty) return const SizedBox.shrink();
                 final category = _categoryName(snap.data?.$2, p.categorySlug);
-                return _Related(title: category != null ? l.moreFrom(category) : l.moreProducts, products: others);
+                return ProductStrip(title: category != null ? l.moreFrom(category) : l.moreProducts, products: others);
               },
             ),
           ),
@@ -252,6 +258,44 @@ class _DetailsState extends State<_Details> {
       if (c.slug == slug) return c.name;
     }
     return null;
+  }
+}
+
+/// "Sold by" and the store's logo; opens the store's page.
+class _SoldBy extends StatelessWidget {
+  const _SoldBy({required this.store});
+  final StoreRef store;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(OrxRadius.full),
+        onTap: () => openStore(context, store),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: OrxSize.touchMin),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: OrxSpace.s1),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StoreLogo(store: store, size: 28),
+                const SizedBox(width: OrxSpace.s2),
+                Flexible(
+                  child: Text(
+                    L.of(context).soldBy(store.name),
+                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 20, color: theme.colorScheme.primary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -295,13 +339,6 @@ class _CollapsedTitle extends StatelessWidget {
       child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
   }
-}
-
-class _NoPhoto extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Icon(Icons.shopping_basket_outlined, size: OrxSpace.s16, color: Theme.of(context).colorScheme.outlineVariant),
-  );
 }
 
 /// Delivery and payment, said once in plain words.
@@ -348,92 +385,6 @@ class _Promises extends StatelessWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// Other products in the same category, side by side.
-class _Related extends StatelessWidget {
-  const _Related({required this.title, required this.products});
-  final String title;
-  final List<Product> products;
-
-  static const tileWidth = 156.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final textHeight = MediaQuery.textScalerOf(context).scale(1) * 84;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(OrxSpace.s4, OrxSpace.s2, OrxSpace.s4, OrxSpace.s3),
-          child: Text(title, style: theme.textTheme.titleMedium),
-        ),
-        SizedBox(
-          height: tileWidth + textHeight,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: OrxSpace.s4),
-            itemCount: products.length,
-            separatorBuilder: (_, _) => const SizedBox(width: OrxSpace.s3),
-            itemBuilder: (context, i) => _RelatedTile(product: products[i]),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _RelatedTile extends StatelessWidget {
-  const _RelatedTile({required this.product});
-  final Product product;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final image = productImage(product.imageUrl);
-    return SizedBox(
-      width: _Related.tileWidth,
-      child: Material(
-        color: theme.colorScheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(OrxRadius.md),
-          side: BorderSide(color: theme.colorScheme.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => ProductScreen(slug: product.slug, initial: product),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AspectRatio(
-                aspectRatio: 1,
-                child: image != null ? Image(image: image, fit: BoxFit.cover, errorBuilder: (_, _, _) => _NoPhoto()) : _NoPhoto(),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(OrxSpace.s2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(product.name, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text(product.unit, style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      const Spacer(),
-                      Text(formatRwf(product.priceRwf), style: OrxTypography.of(context).price, maxLines: 1),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

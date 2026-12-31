@@ -3192,6 +3192,210 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Choose a size of {name}'**
   String chooseSizeOf(String name);
+
+  /// No description provided for @newTag.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newTag;
+
+  /// No description provided for @newArrivals.
+  ///
+  /// In en, this message translates to:
+  /// **'New arrivals'**
+  String get newArrivals;
+
+  /// No description provided for @storesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores'**
+  String get storesTitle;
+
+  /// No description provided for @storesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The shops and farms our goods come from.'**
+  String get storesIntro;
+
+  /// No description provided for @soldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by {store}'**
+  String soldBy(String store);
+
+  /// No description provided for @storeProductCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 product} other{{count} products}}'**
+  String storeProductCount(int count);
+
+  /// No description provided for @storeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This store isn\'t in the app any more.'**
+  String get storeNotFound;
+
+  /// No description provided for @storeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on sale from this store right now.'**
+  String get storeEmpty;
+
+  /// No description provided for @storeProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'On sale'**
+  String get storeProducts;
+
+  /// No description provided for @photoOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n} of {total}'**
+  String photoOfTotal(int n, int total);
+
+  /// No description provided for @playVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get playVideo;
+
+  /// No description provided for @videoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Video, {duration}, {size}'**
+  String videoDetails(String duration, String size);
+
+  /// No description provided for @videoDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses about {size} of mobile data.'**
+  String videoDataHint(String size);
+
+  /// No description provided for @videoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This video can\'t play right now. Check your connection and try again.'**
+  String get videoUnavailable;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Notifications, 1 new} other{Notifications, {count} new}}'**
+  String notificationsUnread(int count);
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New products and news about your orders show up here.'**
+  String get inboxEmptyHint;
+
+  /// No description provided for @inboxSignInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see news about your orders here too.'**
+  String get inboxSignInHint;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettings;
+
+  /// No description provided for @settingNewProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'New products'**
+  String get settingNewProducts;
+
+  /// No description provided for @settingNewProductsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When the shop adds something worth a look. Never at night.'**
+  String get settingNewProductsHint;
+
+  /// No description provided for @settingOrderUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Order updates'**
+  String get settingOrderUpdates;
+
+  /// No description provided for @settingOrderUpdatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received, on its way with your delivery code, and delivered.'**
+  String get settingOrderUpdatesHint;
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsOff;
+
+  /// No description provided for @notificationsOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn them on to hear when your order is on its way.'**
+  String get notificationsOffHint;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked on this phone. To turn them on, open your phone\'s Settings, then Apps, Smart Market, Notifications.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @notificationsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications aren\'t available in this version of the app.'**
+  String get notificationsUnavailable;
+
+  /// No description provided for @turnOnNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get turnOnNotifications;
+
+  /// No description provided for @askNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Know when your order is on its way?'**
+  String get askNotificationsTitle;
+
+  /// No description provided for @askNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll tell you when your payment arrives, when the driver sets off (with your delivery code) and when it\'s delivered.'**
+  String get askNotificationsBody;
+
+  /// No description provided for @askNotificationsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get askNotificationsAllow;
+
+  /// No description provided for @askNotificationsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get askNotificationsLater;
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

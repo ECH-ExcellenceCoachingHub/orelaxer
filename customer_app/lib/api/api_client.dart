@@ -75,10 +75,13 @@ class ApiClient {
 
   Future<List<Category>> categories() async => [for (final c in await _get('/v1/categories') as List) Category.fromJson(c as Json)];
 
-  Future<ProductPage> products({String? category, String? query, int page = 1, int pageSize = 24}) async {
+  /// [newest] lists the most recently added first ("New arrivals").
+  Future<ProductPage> products({String? category, String? query, String? store, bool newest = false, int page = 1, int pageSize = 24}) async {
     final qs = {
       'category': ?category,
+      'store': ?store,
       if (query != null && query.isNotEmpty) 'q': query,
+      if (newest) 'sort': 'new',
       'page': '$page',
       'pageSize': '$pageSize',
     };
@@ -93,6 +96,36 @@ class ApiClient {
       if (e.status == 404) return null;
       rethrow;
     }
+  }
+
+  /// The stores customers can see, each with at least one product on sale.
+  Future<List<Store>> stores() async => [for (final x in await _get('/v1/stores') as List) Store.fromJson(x as Json)];
+
+  /// null when there is no such store (or it's hidden).
+  Future<Store?> store(String slug) async {
+    try {
+      return Store.fromJson(await _get('/v1/stores/${Uri.encodeComponent(slug)}') as Json);
+    } on ApiException catch (e) {
+      if (e.status == 404) return null;
+      rethrow;
+    }
+  }
+
+  /// Tells the shop where to send notifications. Signed in, the phone is linked to the account
+  /// for order updates; signed out (also right after signing out) it is unlinked.
+  Future<void> registerDevice({required String token, required String language, required bool orderUpdates, String platform = 'android'}) async {
+    final body = {'token': token, 'platform': platform, 'language': language, 'orderUpdates': orderUpdates};
+    if (session.signedIn) {
+      await _authed('POST', '/v1/me/devices', body: body);
+    } else {
+      await _send('POST', '/v1/devices', body: body);
+    }
+  }
+
+  /// New products, and when signed in this customer's order updates. Newest first.
+  Future<List<InboxItem>> inbox() async {
+    final raw = session.signedIn ? await _authed('GET', '/v1/me/notifications') : await _get('/v1/notifications');
+    return [for (final x in raw as List) InboxItem.fromJson(x as Json)];
   }
 
   Future<List<DeliveryZone>> deliveryZones() async => [for (final z in await _get('/v1/delivery-zones') as List) DeliveryZone.fromJson(z as Json)];

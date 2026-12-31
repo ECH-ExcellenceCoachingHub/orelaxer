@@ -103,6 +103,13 @@ Firebase needs `android/app/google-services.json` (committed; the values are not
 
 For testing, add numbers under Firebase console → Authentication → Sign-in method → Phone → Phone numbers for testing. They get a fixed code and never send an SMS.
 
+## Stores, photos and notifications
+
+- **Stores.** The Shop home shows *New arrivals* (added in the last 7 days) and *Stores*; each product page says *Sold by* and links to the store's page (`lib/mall/store_screen.dart`). Staff add stores, logos and covers in the website's admin (*Stores*).
+- **Gallery.** After the main photo, a product can have up to 10 more photos and one MP4 video (`lib/mall/product_gallery.dart`). The video never plays by itself: its tile shows length and size, and it loads only when tapped.
+- **Notifications** (Firebase Cloud Messaging, `lib/notifications/`). The app asks once, right after the first payment goes through, and from the bell's inbox. It registers its token with the API (`POST /v1/devices` signed out, `/v1/me/devices` signed in) and follows the topic `new-products-en` or `new-products-rw` for the app's language. Staff announce a product from its admin page; order updates (paid, on its way with the code, driver heading over, delivered, couldn't deliver) are sent by the API on their own. Tapping one opens the product or the order.
+- Android channels `orders` and `new_products` are created in `MainActivity.kt`; the status-bar icon is `res/drawable/ic_stat_notify.xml` (the stall mark). The API needs `FIREBASE_SERVICE_ACCOUNT` to send.
+
 ## Release (Google Play)
 
 1. The upload key lives outside the repo, in `D:\orelaxer-secrets\orelaxer-customer-upload.jks`, with its passwords in `android/key.properties` (git ignores it; a copy sits next to the key). Keep both safe: every update must be signed with this key. Without `key.properties`, release builds fall back to the debug key, which the Play Store refuses.

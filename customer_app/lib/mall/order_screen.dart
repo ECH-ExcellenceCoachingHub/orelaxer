@@ -8,6 +8,7 @@ import '../api/models.dart';
 import '../app_scope.dart';
 import '../l10n/app_localizations.dart';
 import '../weekly/schedule.dart';
+import '../notifications/inbox_screen.dart';
 import 'common.dart';
 import 'order_tracking.dart';
 
@@ -107,7 +108,10 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
 
   void _set(Order o) {
     if (!mounted) return;
+    final justPaid = _order?.paymentStatus != PaymentStatus.paid && o.paymentStatus == PaymentStatus.paid;
     setState(() => _order = o);
+    // The payment went through: the moment to offer "tell me when it's on its way" (once).
+    if (justPaid) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? offerNotifications(context) : null);
     _syncPolling();
     if (_tracked) _loadTracking();
   }

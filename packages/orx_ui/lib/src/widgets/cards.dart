@@ -10,12 +10,15 @@ import 'status.dart';
 Widget _image(ImageProvider? image, {BoxFit fit = BoxFit.cover, Color? background}) => Builder(
       builder: (context) => Container(
         color: background ?? Theme.of(context).colorScheme.surfaceContainer,
-        // No photo yet: a quiet placeholder rather than an empty square.
+        // No photo yet, or it won't load: a quiet placeholder rather than an empty square.
         child: image == null
-            ? Center(child: Icon(Icons.shopping_basket_outlined, size: OrxSpace.s8, color: Theme.of(context).colorScheme.outlineVariant))
-            : Image(image: image, fit: fit, excludeFromSemantics: true),
+            ? _placeholder(context)
+            : Image(image: image, fit: fit, excludeFromSemantics: true, errorBuilder: (context, error, stack) => _placeholder(context)),
       ),
     );
+
+Widget _placeholder(BuildContext context) =>
+    Center(child: Icon(Icons.shopping_basket_outlined, size: OrxSpace.s8, color: Theme.of(context).colorScheme.outlineVariant));
 
 /// Mall product tile: white image surface, hairline border, no shadow.
 /// `action` is an add button or OrxQuantityStepper supplied by the screen.
@@ -31,10 +34,12 @@ class OrxProductCard extends StatelessWidget {
     this.was,
     this.estimate = false,
     this.weekly = false,
+    this.isNew = false,
     this.action,
     this.outOfStockLabel = 'Out of stock',
     this.weeklyLabel = 'Weekly',
     this.estimateLabel = 'Estimated',
+    this.newLabel = 'New',
   });
 
   final String name;
@@ -46,8 +51,11 @@ class OrxProductCard extends StatelessWidget {
   final int? was;
   final bool estimate;
   final bool weekly;
+
+  /// Recently added to the shop. Out of stock and weekly take the corner first.
+  final bool isNew;
   final Widget? action;
-  final String outOfStockLabel, weeklyLabel, estimateLabel;
+  final String outOfStockLabel, weeklyLabel, estimateLabel, newLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +86,9 @@ class OrxProductCard extends StatelessWidget {
                         ? OrxTag(tone: OrxTone.error, icon: OrxStatusIcon.cross, label: outOfStockLabel)
                         : weekly
                             ? OrxTag(tone: OrxTone.recurring, icon: OrxStatusIcon.repeat, label: weeklyLabel)
-                            : const SizedBox.shrink(),
+                            : isNew
+                                ? OrxTag(tone: OrxTone.info, icon: OrxStatusIcon.dot, label: newLabel)
+                                : const SizedBox.shrink(),
                   ),
                 ],
               ),

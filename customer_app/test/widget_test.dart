@@ -297,22 +297,6 @@ void main() {
   });
 }
 
-/// Places an unpaid order for Rice to Kicukiro and stays on its screen.
-Future<void> placeOrder(WidgetTester tester, FakeBackend backend) async {
-  backend.basket['p3'] = 1;
-  await tester.tap(find.text('Basket').last);
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Go to checkout'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byWidgetPredicate((w) => w is DropdownButtonFormField));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Kigali: Kicukiro · RWF 2,000').last);
-  await tester.pumpAndSettle();
-  await tester.enterText(find.descendant(of: find.widgetWithText(OrxTextField, 'Delivery address'), matching: find.byType(TextField)), 'KN 5 Rd, Remera');
-  await tester.tap(find.text('Place order'));
-  await tester.pumpAndSettle();
-}
-
 /// What pulling the order screen down does.
 Future<void> pullToRefresh(WidgetTester tester) async {
   tester.state<RefreshIndicatorState>(find.byType(RefreshIndicator).last).show();
