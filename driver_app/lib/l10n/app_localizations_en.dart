@@ -9,7 +9,7 @@ class LEn extends L {
   LEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'ORELAXER Driver';
+  String get appTitle => 'Smart Market Driver';
 
   @override
   String get signIn => 'Sign in';
@@ -19,7 +19,7 @@ class LEn extends L {
 
   @override
   String get signInIntro =>
-      'Use the mobile number ORELAXER registered for you. We\'ll text you a code.';
+      'Use the mobile number the dispatch team registered for you. We\'ll text you a code.';
 
   @override
   String get phone => 'Mobile number';
@@ -53,11 +53,11 @@ class LEn extends L {
   String get sessionEnded => 'You were signed out. Sign in again to continue.';
 
   @override
-  String get notDriverTitle => 'This app is for ORELAXER drivers';
+  String get notDriverTitle => 'This app is for Smart Market drivers';
 
   @override
   String notDriverBody(String phone) {
-    return '$phone isn\'t set up as a driver. Ask the dispatch team to add you, or use the ORELAXER app to shop.';
+    return '$phone isn\'t set up as a driver. Ask the dispatch team to add you, or use the Smart Market app to shop.';
   }
 
   @override
@@ -274,7 +274,7 @@ class LEn extends L {
   String get gpsSettings => 'Open settings';
 
   @override
-  String get trackingNoticeTitle => 'ORELAXER trip in progress';
+  String get trackingNoticeTitle => 'Smart Market delivery in progress';
 
   @override
   String get trackingNoticeText =>

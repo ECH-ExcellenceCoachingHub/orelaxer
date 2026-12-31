@@ -1,6 +1,6 @@
-# ORELAXER driver app
+# Smart Market driver app
 
-The Flutter app for ORELAXER delivery drivers. A driver signs in with their phone number, sees the trips dispatch has planned for them, and works through each trip stop by stop. While a trip is on the road, the app shares the driver's position with dispatch and with the next customer.
+The Flutter app for ORELAXER's delivery drivers, shown as **SMF Driver** under the icon and **Smart Market Driver** inside. Its icon and launch screen come from `customer_app/tool/make_brand_icons.py` (the Smart Market mark on Volcanic Ink). A driver signs in with their phone number, sees the trips dispatch has planned for them, and works through each trip stop by stop. While a trip is on the road, the app shares the driver's position with dispatch and with the next customer.
 
 It uses the shared design system in `../packages/orx_ui` and talks to the API in `../backend`.
 

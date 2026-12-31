@@ -100,13 +100,13 @@ abstract class L {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'ORELAXER'**
+  /// **'Smart Market'**
   String get appName;
 
   /// No description provided for @mallName.
   ///
   /// In en, this message translates to:
-  /// **'ORELAXER Mall'**
+  /// **'Smart Market'**
   String get mallName;
 
   /// No description provided for @navShop.
@@ -280,7 +280,7 @@ abstract class L {
   /// No description provided for @productNotFoundHint.
   ///
   /// In en, this message translates to:
-  /// **'It may have been removed from the Mall.'**
+  /// **'It may have been removed from Smart Market.'**
   String get productNotFoundHint;
 
   /// No description provided for @signInToBuy.
@@ -742,7 +742,7 @@ abstract class L {
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to the Mall'**
+  /// **'Sign in to Smart Market'**
   String get signInTitle;
 
   /// No description provided for @signInIntro.

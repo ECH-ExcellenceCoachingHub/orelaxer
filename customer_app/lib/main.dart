@@ -23,7 +23,7 @@ void main() {
   runApp(OrelaxerCustomerApp(api: api, basket: BasketController(api), travel: TravelRepository(), language: language));
 }
 
-/// ORELAXER Mall & Travel customer app. Services come in from main() (or a test).
+/// Smart Market (shopping) and ORELAXER Travel: the customer app. Services come in from main() (or a test).
 class OrelaxerCustomerApp extends StatelessWidget {
   OrelaxerCustomerApp({super.key, required this.api, required this.basket, TravelRepository? travel, LanguageController? language})
     : travel = travel ?? TravelRepository(),
@@ -44,7 +44,7 @@ class OrelaxerCustomerApp extends StatelessWidget {
       child: ValueListenableBuilder<Locale?>(
         valueListenable: language,
         builder: (context, locale, _) => MaterialApp(
-          title: 'ORELAXER',
+          title: 'Smart Market',
           debugShowCheckedModeBanner: false,
           theme: orxTheme(),
           // English and each language with an approved app_xx.arb (made by

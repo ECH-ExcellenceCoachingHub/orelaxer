@@ -1,7 +1,7 @@
-# ORELAXER customer app
+# Smart Market customer app
 
-The Flutter app for ORELAXER customers. It has two sides:
-- **Mall**: browse, basket, checkout, mobile-money payment, orders, weekly baskets and delivery tracking.
+The Flutter app for customers, published as **Smart Market Fair** ("Smart Market" under the icon), by ORELAXER. Inside the code the shopping side is still called the Mall (`lib/mall/`), and package IDs keep the `orelaxer` name. It has two sides:
+- **Smart Market** (shopping): browse, basket, checkout, mobile-money payment, orders, weekly baskets and delivery tracking.
 - **Travel**: the website's travel side (destinations, experiences, stays, transport, stories and the journey planner). Every travel request goes to the team on WhatsApp, as on the website.
 
 It uses the shared design system in `../packages/orx_ui` and talks to the API in `../backend`.

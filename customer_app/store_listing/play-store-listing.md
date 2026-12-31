@@ -1,4 +1,6 @@
-# ORELAXER: Google Play listing
+# Smart Market Fair: Google Play listing
+
+The customer app. On the phone it shows as **Smart Market**; the developer name stays **ORELAXER**. Shopping is Smart Market; travel inside the app stays ORELAXER Travel. Icon, feature graphic and the logos in the screenshots come from `tool/make_brand_icons.py`.
 
 Files in this folder:
 - `icon-512.png`: app icon (512 × 512)
@@ -8,26 +10,26 @@ Files in this folder:
 ## Main store listing
 
 **App name** (30 characters max)
-ORELAXER
+Smart Market Fair by ORELAXER
 
 **Short description** (80 characters max)
-Groceries delivered in Kigali, and help planning your trip to Rwanda.
+Groceries delivered in Kigali, and trip planning in Rwanda with ORELAXER Travel.
 
 **Full description**
 
-ORELAXER brings your groceries to your door in Kigali, and helps you plan your journey in Rwanda.
+Smart Market Fair brings your groceries to your door in Kigali. It is made by ORELAXER, so you can also plan your journey in Rwanda in the same app.
 
 Shop fresh produce, pantry staples and household essentials, then pay securely with MTN MoMo or Airtel Money. No card needed.
 
 What you can do:
-• Browse the Mall by category, or search for what you need
+• Browse Smart Market by category, or search for what you need
 • Choose your delivery zone and day; the delivery fee is shown before you pay
 • Pay with mobile money: approve the prompt on your phone and you're done
 • Follow your order from preparation to your door: see your driver, call them, and know how many stops are before yours
 • Give your delivery code to the driver, so your order goes to the right person
 • Set up a weekly basket for the things you buy every week, fortnight or month. Change it, skip a delivery or pause any time before the deadline, and pay each delivery when it is ready. Nothing is charged automatically.
 
-Planning a trip to Rwanda?
+Planning a trip to Rwanda? ORELAXER Travel is in the app too:
 • Discover the destinations: Volcanoes, Akagera, Nyungwe, Lake Kivu, Kigali and more
 • Read about gorilla trekking, safaris, lake escapes and cultural experiences
 • Find the right kind of stay, and request transport from the airport or across the country

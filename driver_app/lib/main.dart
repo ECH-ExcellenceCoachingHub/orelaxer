@@ -33,7 +33,7 @@ class OrelaxerDriverApp extends StatelessWidget {
       api: api,
       tracker: tracker,
       child: MaterialApp(
-        title: 'ORELAXER Driver',
+        title: 'Smart Market Driver',
         debugShowCheckedModeBanner: false,
         theme: orxTheme(),
         // English only until French and Kinyarwanda strings are reviewed and approved.

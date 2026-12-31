@@ -9,10 +9,10 @@ class LEn extends L {
   LEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'ORELAXER';
+  String get appName => 'Smart Market';
 
   @override
-  String get mallName => 'ORELAXER Mall';
+  String get mallName => 'Smart Market';
 
   @override
   String get navShop => 'Shop';
@@ -110,7 +110,8 @@ class LEn extends L {
   String get productNotFound => 'We couldn\'t find that product';
 
   @override
-  String get productNotFoundHint => 'It may have been removed from the Mall.';
+  String get productNotFoundHint =>
+      'It may have been removed from Smart Market.';
 
   @override
   String get signInToBuy => 'Sign in to add items to your basket.';
@@ -370,7 +371,7 @@ class LEn extends L {
       'Enter the mobile money number that will pay.';
 
   @override
-  String get signInTitle => 'Sign in to the Mall';
+  String get signInTitle => 'Sign in to Smart Market';
 
   @override
   String get signInIntro => 'We\'ll send a code by SMS. No password needed.';

@@ -41,7 +41,7 @@ void main() {
 
   testWidgets('a customer account is turned away', (tester) async {
     await startApp(tester, phone: '0788123456');
-    expect(find.text('This app is for ORELAXER drivers'), findsOneWidget);
+    expect(find.text('This app is for Smart Market drivers'), findsOneWidget);
     await tapText(tester, 'Sign out');
     expect(find.text('Sign in to start your trips'), findsOneWidget);
   });

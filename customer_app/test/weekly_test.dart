@@ -48,7 +48,7 @@ void main() {
     expect(find.text('Sign in to plan a weekly basket and manage your deliveries.'), findsOneWidget);
 
     await tapText(tester, 'Start a weekly basket');
-    expect(find.text('Sign in to the Mall'), findsOneWidget);
+    expect(find.text('Sign in to Smart Market'), findsOneWidget);
   });
 
   testWidgets('admin can turn new weekly baskets off', (tester) async {

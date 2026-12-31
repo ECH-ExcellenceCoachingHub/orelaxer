@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
 
-  "appName": "ORELAXER",
-  "mallName": "ORELAXER Mall",
+  "appName": "Smart Market",
+  "mallName": "Smart Market",
   "navShop": "Shop",
   "navBasket": "Basket",
   "navOrders": "Orders",
@@ -37,7 +37,7 @@
   "outOfStockHint": "This item is out of stock. We'll show it as available again as soon as we can buy it.",
   "weekly": "Weekly",
   "productNotFound": "We couldn't find that product",
-  "productNotFoundHint": "It may have been removed from the Mall.",
+  "productNotFoundHint": "It may have been removed from Smart Market.",
   "signInToBuy": "Sign in to add items to your basket.",
 
   "basketTitle": "Your basket",
@@ -127,7 +127,7 @@
   "refundedTitle": "Payment refunded",
   "payerPhoneRequired": "Enter the mobile money number that will pay.",
 
-  "signInTitle": "Sign in to the Mall",
+  "signInTitle": "Sign in to Smart Market",
   "signInIntro": "We'll send a code by SMS. No password needed.",
   "phone": "Mobile number",
   "phoneHint": "e.g. 078 123 4567",

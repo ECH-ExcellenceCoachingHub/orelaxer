@@ -1,4 +1,5 @@
-# App icon from the brand's Kivu Blue icon tile (ORELAXER BRAND IDENTITY/03_LOGO/Icon).
+# Smart Market Fair app icon: the market-stall mark on Kivu Blue.
+# Artwork comes from tool/make_brand_icons.py (run it first if the mark changes).
 # Regenerate with: dart run flutter_launcher_icons
 flutter_launcher_icons:
   image_path: "assets/brand/app_icon.png"
@@ -6,4 +7,5 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   adaptive_icon_background: "#2F5F73"
-  adaptive_icon_foreground: "assets/brand/app_icon.png"
+  adaptive_icon_foreground: "assets/brand/app_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/brand/app_icon_monochrome.png"

@@ -198,7 +198,7 @@ class ApiClient {
     try {
       res = await http.Response.fromStream(await _http.send(request).timeout(_timeout));
     } on Exception {
-      throw const ApiException(0, "We couldn't reach ORELAXER. Check your connection and try again.");
+      throw const ApiException(0, "We couldn't reach Smart Market. Check your connection and try again.");
     }
     final decoded = res.body.isEmpty ? null : _tryDecode(res.body);
     if (res.statusCode >= 200 && res.statusCode < 300) return decoded;

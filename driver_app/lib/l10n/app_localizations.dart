@@ -96,7 +96,7 @@ abstract class L {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'ORELAXER Driver'**
+  /// **'Smart Market Driver'**
   String get appTitle;
 
   /// No description provided for @signIn.
@@ -114,7 +114,7 @@ abstract class L {
   /// No description provided for @signInIntro.
   ///
   /// In en, this message translates to:
-  /// **'Use the mobile number ORELAXER registered for you. We\'ll text you a code.'**
+  /// **'Use the mobile number the dispatch team registered for you. We\'ll text you a code.'**
   String get signInIntro;
 
   /// No description provided for @phone.
@@ -174,13 +174,13 @@ abstract class L {
   /// No description provided for @notDriverTitle.
   ///
   /// In en, this message translates to:
-  /// **'This app is for ORELAXER drivers'**
+  /// **'This app is for Smart Market drivers'**
   String get notDriverTitle;
 
   /// No description provided for @notDriverBody.
   ///
   /// In en, this message translates to:
-  /// **'{phone} isn\'t set up as a driver. Ask the dispatch team to add you, or use the ORELAXER app to shop.'**
+  /// **'{phone} isn\'t set up as a driver. Ask the dispatch team to add you, or use the Smart Market app to shop.'**
   String notDriverBody(String phone);
 
   /// No description provided for @signOut.
@@ -510,7 +510,7 @@ abstract class L {
   /// No description provided for @trackingNoticeTitle.
   ///
   /// In en, this message translates to:
-  /// **'ORELAXER trip in progress'**
+  /// **'Smart Market delivery in progress'**
   String get trackingNoticeTitle;
 
   /// No description provided for @trackingNoticeText.

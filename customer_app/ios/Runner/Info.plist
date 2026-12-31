@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>ORELAXER</string>
+	<string>Smart Market</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>

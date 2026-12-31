@@ -5,7 +5,7 @@ import 'package:orx_ui/orx_ui.dart';
 import 'helpers.dart';
 
 void main() {
-  testWidgets('app starts on the Mall with the ORELAXER theme', (tester) async {
+  testWidgets('app starts on Smart Market with the ORELAXER theme', (tester) async {
     await startApp(tester, tall: true);
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.theme!.colorScheme.primary, OrxColors.kivuBlue);
@@ -19,7 +19,7 @@ void main() {
 
     await tester.tap(addButtonFor('Rice'));
     await tester.pumpAndSettle();
-    expect(find.text('Sign in to the Mall'), findsOneWidget);
+    expect(find.text('Sign in to Smart Market'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), '0788 123 456');
     await tester.tap(find.text('Send code'));

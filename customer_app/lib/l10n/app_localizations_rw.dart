@@ -9,10 +9,10 @@ class LRw extends L {
   LRw([String locale = 'rw']) : super(locale);
 
   @override
-  String get appName => 'ORELAXER';
+  String get appName => 'Smart Market';
 
   @override
-  String get mallName => 'ORELAXER Mall';
+  String get mallName => 'Smart Market';
 
   @override
   String get navShop => 'Iduka';
@@ -112,7 +112,8 @@ class LRw extends L {
   String get productNotFound => 'Ntitwabonye icyo gicuruzwa';
 
   @override
-  String get productNotFoundHint => 'Gishobora kuba cyarakuwe muri Mall.';
+  String get productNotFoundHint =>
+      'Gishobora kuba cyarakuwe muri Smart Market.';
 
   @override
   String get signInToBuy =>
@@ -376,7 +377,7 @@ class LRw extends L {
       'Andika nimero ya mobile money iri bwishyure.';
 
   @override
-  String get signInTitle => 'Injira muri Mall';
+  String get signInTitle => 'Injira muri Smart Market';
 
   @override
   String get signInIntro =>

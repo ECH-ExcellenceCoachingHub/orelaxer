@@ -1,4 +1,7 @@
-"""Compose Google Play phone screenshots: brand background, headline, phone frame."""
+"""Compose Google Play phone screenshots: brand background, headline, phone frame.
+
+LOGOS is assets/brand/smart-market (the Smart Market lockups from make_brand_icons.py).
+"""
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -20,13 +23,17 @@ THEMES = {
 }
 
 SLIDES = [
-    ("03-travel", "kivu", "GROCERIES · TRAVEL · RWANDA", "Rwanda,\nbeautifully arranged.", "Groceries in Kigali and journeys across\nRwanda, in one app."),
-    ("01-shop", "sand", "ORELAXER MALL", "Groceries delivered\nin Kigali.", "Pay with MTN MoMo or Airtel Money.\nNo card needed."),
+    ("01-shop", "sand", "SMART MARKET FAIR", "Groceries delivered\nin Kigali.", "Pay with MTN MoMo or Airtel Money.\nNo card needed."),
+    ("03-travel", "kivu", "ORELAXER TRAVEL", "Rwanda,\nbeautifully arranged.", "Groceries in Kigali and journeys across\nRwanda, in one app."),
     ("05-experiences", "ink", "EXPERIENCES", "Gorillas, safaris\nand lake escapes.", "We take care of permits, guides\nand transfers."),
     ("06-planner", "sand", "SMART JOURNEY PLANNER", "Plan your trip\nin a few steps.", "Our travel team replies on WhatsApp\nwith options and a quotation."),
     ("04-services", "kivu", "ONE LOCAL TEAM", "Everything you need\nfor Rwanda.", "Where to go, what to do, where to stay\nand how to get there."),
     ("07-signin", "sand", "SIMPLE SIGN-IN", "No password\nto remember.", "Sign in with your mobile number\nand a code by SMS."),
     ("08-kinyarwanda", "ink", "ENGLISH · IKINYARWANDA", "Speaks your\nlanguage.", "Use the app in English or Kinyarwanda."),
+    ("09-sizes", "kivu", "CHOOSE YOUR SIZE", "1 L, 3 L or 5 L.\nYou choose.", "Pick the size that fits your home.\nThe price updates as you choose."),
+    ("10-search", "sand", "SMART SEARCH", "Find it\nas you type.", "Suggestions appear letter by letter,\nin English or Kinyarwanda."),
+    ("11-weekly", "ink", "WEEKLY BASKET", "Your groceries,\nevery week.", "Same day each week. Change, skip or pause\nbefore the deadline."),
+    ("12-ikinyarwanda", "sand", "MU KINYARWANDA", "Ibiribwa\nbikugezwaho.", "Products, sizes and prices\nin Kinyarwanda."),
 ]
 
 
@@ -55,7 +62,7 @@ def gradient(top, bottom):
 def clean_status_bar(shot):
     """Paint out the emulator's VPN shield next to the clock."""
     shot = shot.copy()
-    bg = shot.getpixel((300, 30))
+    bg = shot.getpixel((212, 31))
     ImageDraw.Draw(shot).rectangle([148, 0, 205, 62], fill=bg)
     return shot
 
@@ -104,7 +111,7 @@ def compose(name, theme, eyebrow, title, sub):
     canvas = Image.alpha_composite(canvas, glow)
 
     d = ImageDraw.Draw(canvas)
-    logo = Image.open(LOGOS / f"ORELAXER_Horizontal_{t['logo']}.png").convert("RGBA")
+    logo = Image.open(LOGOS / f"SMF_Horizontal_{t['logo']}.png").convert("RGBA")
     lw = 330
     logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
     canvas.alpha_composite(logo, ((W - lw) // 2, 110))
