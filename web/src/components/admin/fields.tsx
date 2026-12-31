@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Banner } from "@/components/orx";
 import type { FormState } from "@/lib/admin/actions";
 
@@ -27,6 +27,31 @@ export function CheckField({ name, label, hint, defaultChecked }: { name: string
           </p>
         )}
       </div>
+    </div>
+  );
+}
+
+/** A labelled multi-line text box with an optional hint. */
+export function TextAreaField({ label, hint, id: idProp, ...area }: ComponentProps<"textarea"> & { label: string; hint?: string }) {
+  const auto = useId();
+  const id = idProp ?? auto;
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-body-small font-semibold text-fg">
+        {label}
+      </label>
+      <textarea
+        id={id}
+        rows={3}
+        {...area}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+        className="min-h-24 w-full resize-y rounded-sm border border-control-border bg-card px-4 py-3 text-body text-fg focus:border-focus focus:outline-2 focus:-outline-offset-1 focus:outline-focus"
+      />
+      {hint && (
+        <p id={`${id}-hint`} className="text-caption text-fg-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

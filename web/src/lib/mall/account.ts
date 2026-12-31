@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { api } from "./api";
 import { ACCESS_COOKIE, ENDED_COOKIE } from "./cookies";
 import type { SitePhoto } from "@/lib/site-photo";
-import type { AdminCategory, AdminDriver, AdminProductDetail, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, DeliveryRun, DispatchBoard, User, WebOrder, WebOrderPage } from "./types";
+import type { AdminCategory, Announcement, AnnouncementStatus, AdminDriver, AdminProductDetail, AdminProductPage, AdminSupplier, AdminRecurringBasket, AdminSettings, AdminZone, DeliveryRun, DispatchBoard, User, WebOrder, WebOrderPage } from "./types";
 
 /**
  * Signed-in reads (staff in /admin). Never cached: they depend on the session cookie, so
@@ -50,6 +50,17 @@ export function getAdminRecurring(status?: string, page = 1) {
 
 export const getAdminCategories = () => read<AdminCategory[]>("/v1/admin/categories");
 export const getAdminSuppliers = () => read<AdminSupplier[]>("/v1/admin/suppliers");
+export const getAdminAnnouncements = () => read<Announcement[]>("/v1/admin/announcements");
+/** undefined when signed out; null when the product doesn't exist. */
+export async function getAnnouncementStatus(productId: string): Promise<AnnouncementStatus | null | undefined> {
+  const token = await accessToken();
+  if (!token) return undefined;
+  const res = await api<AnnouncementStatus>(`/v1/admin/products/${encodeURIComponent(productId)}/announcement`, { token });
+  if (res.status === 401) return undefined;
+  if (res.status === 404 || res.status === 400) return null;
+  if (!res.ok) throw new Error(`Account request failed (${res.status}): announcement`);
+  return res.data;
+}
 /** undefined when signed out; null when there is no such product. */
 export async function getAdminProduct(id: string): Promise<AdminProductDetail | null | undefined> {
   const token = await accessToken();

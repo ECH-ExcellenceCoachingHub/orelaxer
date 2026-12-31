@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import Link from "next/link";
+import { AnnouncePanel } from "@/components/admin/AnnouncePanel";
 import { Section } from "@/components/admin/fields";
+import { ProductGallery } from "@/components/admin/ProductGallery";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { ProductPhotoForm } from "@/components/admin/ProductPhotoForm";
 import { SizeForm } from "@/components/admin/SizeForm";
 import { Banner, Button, EmptyState, Price, Skeleton, Tag } from "@/components/orx";
-import { getAdminCategories, getAdminProduct, getAdminSuppliers } from "@/lib/mall/account";
+import { getAdminCategories, getAdminProduct, getAdminSuppliers, getAnnouncementStatus } from "@/lib/mall/account";
 import { adminText, fill, productImage } from "@/lib/mall/text";
 import type { AdminProduct } from "@/lib/mall/types";
 
@@ -31,7 +33,7 @@ export default function ProductPage({ params, searchParams }: PageProps<"/admin/
 
 async function ProductBody({ params, searchParams }: PageProps<"/admin/products/[id]">) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const [product, categories, suppliers] = await Promise.all([getAdminProduct(id), getAdminCategories(), getAdminSuppliers()]);
+  const [product, categories, suppliers, announcement] = await Promise.all([getAdminProduct(id), getAdminCategories(), getAdminSuppliers(), getAnnouncementStatus(id)]);
   if (product === undefined || !categories || !suppliers) return null;
   if (product === null) {
     return <EmptyState title={p.notFound} action={<Button href="/admin/products">{p.back}</Button>} />;
@@ -62,6 +64,14 @@ async function ProductBody({ params, searchParams }: PageProps<"/admin/products/
           </div>
         </div>
       </Section>
+      <Section title={t.gallery.section}>
+        <ProductGallery productId={product.id} name={product.name} media={product.media} />
+      </Section>
+      {announcement && (
+        <Section title={t.announce.section}>
+          <AnnouncePanel key={announcement.productAnnouncedAt ?? "never"} productId={product.id} name={product.name} status={announcement} />
+        </Section>
+      )}
       <Section title={p.details}>
         <ProductForm key={product.id} product={product} categories={categories} suppliers={suppliers} t={t} />
       </Section>

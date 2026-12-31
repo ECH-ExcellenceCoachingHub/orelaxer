@@ -34,6 +34,22 @@ export function productImage(url: string | null, alt: string) {
   return ours ? { src: url, alt } : undefined;
 }
 
+/** A store's logo or cover from our photo storage; anything else is not shown. */
+export function storeImage(url: string | null, alt: string) {
+  if (!url || PRODUCT_IMAGE_BASE === "" || !url.startsWith(`${PRODUCT_IMAGE_BASE}/stores/`)) return undefined;
+  return { src: url, alt };
+}
+
+/** "12.4 MB", for video sizes. */
+export function formatBytes(bytes: number): string {
+  return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+/** 75 → "1:15". */
+export function formatDuration(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 /** "22 Dec 2026, 14:05" in Kigali time, whatever the server's zone. */
 export function formatDateTime(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", {

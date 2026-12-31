@@ -283,13 +283,53 @@ export type AdminProduct = {
 export type AdminProductListItem = AdminProduct & { sizeCount: number };
 
 /** One product with its other sizes (empty for a size itself). */
-export type AdminProductDetail = AdminProduct & { sizes: AdminProduct[] };
+/** A product's extra photo or video (after its main photo). */
+export type AdminMedia = { id: string; kind: "image" | "video"; url: string; durationSec: number | null; bytes: number | null; sortOrder: number };
+
+export type AdminProductDetail = AdminProduct & { sizes: AdminProduct[]; media: AdminMedia[] };
+
+/** Whether a product can be announced now, and the suggested wording. */
+export type AnnouncementStatus = {
+  suggestedTitle: string;
+  suggestedBody: string;
+  imageUrl: string | null;
+  canAnnounce: boolean;
+  blockedReason: string | null;
+  quietHours: boolean;
+  warning: "same_product" | "recent" | null;
+  lastAnnouncementAt: string | null;
+  productAnnouncedAt: string | null;
+};
+
+export type Announcement = {
+  id: string;
+  title: string;
+  body: string;
+  imageUrl: string | null;
+  productId: string | null;
+  productName: string | null;
+  sentBy: string | null;
+  createdAt: string;
+};
 
 export type AdminProductPage = { items: AdminProductListItem[]; total: number; page: number; pageSize: number };
 
 export type AdminCategory = { id: string; slug: string; name: string; nameRw: string | null; sortOrder: number; active: boolean };
 
-export type AdminSupplier = { id: string; name: string; phone: string | null; active: boolean };
+/** A store that provides the goods; customers see active ones in the app. */
+export type AdminSupplier = {
+  id: string;
+  slug: string;
+  name: string;
+  phone: string | null;
+  description: string | null;
+  descriptionRw: string | null;
+  area: string | null;
+  logoUrl: string | null;
+  coverUrl: string | null;
+  active: boolean;
+  productCount: number;
+};
 
 /* ── Website orders (sent by WhatsApp or email, no account) ───────────── */
 

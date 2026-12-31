@@ -5,7 +5,7 @@ import { refresh, updateTag } from "next/cache";
 import { API_URL, api } from "@/lib/mall/api";
 import { accessToken } from "@/lib/mall/account";
 import { SLUG, adminText, slugify } from "@/lib/mall/text";
-import type { AdminCategory, AdminDriver, AdminProduct, AdminSettings, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
+import type { AdminCategory, AdminDriver, AdminMedia, AdminProduct, AdminSettings, AdminSupplier, AdminZone, DeliveryRun, RunResult } from "@/lib/mall/types";
 
 /**
  * Admin Server Actions. The API checks the admin role on every call; these
@@ -335,4 +335,139 @@ export async function restoreSitePhoto(key: string): Promise<ActionResult> {
   updateTag("site-photos");
   refresh();
   return null;
+}
+
+/* ── Stores ─────────────────────────────────────────────────────────────── */
+
+/** Adds a store when `id` is null, otherwise edits it. A new store opens on its own page, ready for its logo. */
+export async function saveStore(id: string | null, _prev: FormState, form: FormData): Promise<FormState> {
+  const s = t.stores;
+  const name = text(form, "name");
+  const slug = text(form, "slug").toLowerCase();
+  if (name.length < 2) return { error: s.needName };
+  if (slug && (slug.length < 2 || !SLUG.test(slug))) return { error: s.badSlug };
+  const body = {
+    name,
+    ...(slug ? { slug } : {}),
+    phone: text(form, "phone") || undefined,
+    area: orNull(text(form, "area")),
+    description: orNull(text(form, "description")),
+    descriptionRw: orNull(text(form, "descriptionRw")),
+    active: form.get("active") === "on",
+  };
+  const res = id
+    ? await call<AdminSupplier>(`/v1/admin/suppliers/${encodeURIComponent(id)}`, "PATCH", body)
+    : await call<AdminSupplier>("/v1/admin/suppliers", "POST", body);
+  if (!res.ok) return { error: res.status === 409 ? s.slugTaken : res.status === 403 ? t.forbidden : res.message };
+  updateTag("catalogue");
+  if (!id) redirect(`/admin/stores/${res.data.id}?added=1`);
+  refresh();
+  return { ok: true, message: s.saved };
+}
+
+/** Posts one photo as multipart form data; the API checks its type and size. */
+async function sendPhoto(path: string, form: FormData, back: string): Promise<FormState> {
+  const file = form.get("file");
+  if (!(file instanceof File) || file.size === 0) return { error: t.products.choose };
+  if (file.size > MAX_PHOTO_BYTES) return { error: t.products.tooBig };
+  const token = await accessToken();
+  if (!token) redirect(`/sign-in?next=${back}`);
+  const body = new FormData();
+  body.set("file", file, file.name || "photo");
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, accept: "application/json" },
+      body,
+      cache: "no-store",
+      signal: AbortSignal.timeout(60_000),
+    });
+  } catch {
+    return { error: t.products.unreachable };
+  }
+  if (res.status === 401) redirect(`/sign-in?next=${back}`);
+  if (!res.ok) {
+    const parsed = (await res.json().catch(() => null)) as { message?: unknown } | null;
+    const message = typeof parsed?.message === "string" ? parsed.message : res.status === 413 ? t.products.tooBig : t.products.failed;
+    return { error: res.status === 403 ? t.forbidden : message };
+  }
+  updateTag("catalogue");
+  refresh();
+  return { ok: true };
+}
+
+export async function uploadStoreImage(storeId: string, image: "logo" | "cover", _prev: FormState, form: FormData): Promise<FormState> {
+  const res = await sendPhoto(`/v1/admin/suppliers/${encodeURIComponent(storeId)}/${image}`, form, "/admin/stores");
+  return res?.ok ? { ok: true, message: t.products.saved } : res;
+}
+
+export async function removeStoreImage(storeId: string, image: "logo" | "cover"): Promise<ActionResult> {
+  const res = await call<AdminSupplier>(`/v1/admin/suppliers/${encodeURIComponent(storeId)}/${image}`, "DELETE");
+  if (!res.ok) return failed(res);
+  updateTag("catalogue");
+  refresh();
+  return null;
+}
+
+/* ── Product gallery (extra photos and one video) ───────────────────────── */
+
+const media = (productId: string, rest = "") => `/v1/admin/products/${encodeURIComponent(productId)}/media${rest}`;
+
+export async function addGalleryPhoto(productId: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const res = await sendPhoto(media(productId, "/photos"), form, "/admin/products");
+  return res?.ok ? { ok: true, message: t.gallery.added } : res;
+}
+
+export type VideoUpload = { uploadUrl: string; key: string; contentType: string };
+
+/** Step 1 of a video: a short-lived link the browser uploads the file to, straight to storage. */
+export async function requestVideoUpload(productId: string, bytes: number): Promise<{ upload?: VideoUpload; error?: string }> {
+  const res = await call<VideoUpload>(media(productId, "/video-upload"), "POST", { contentType: "video/mp4", bytes });
+  if (!res.ok) return { error: res.status === 409 ? t.gallery.oneVideo : res.status === 403 ? t.forbidden : res.message };
+  return { upload: res.data };
+}
+
+/** Step 2: once the upload finished, add the video to the gallery. */
+export async function addVideo(productId: string, key: string, durationSec: number): Promise<ActionResult> {
+  const res = await call<AdminMedia[]>(media(productId, "/videos"), "POST", { key, durationSec });
+  if (!res.ok) return failed(res);
+  updateTag("catalogue");
+  refresh();
+  return null;
+}
+
+export async function reorderMedia(productId: string, ids: string[]): Promise<ActionResult> {
+  const res = await call<AdminMedia[]>(media(productId, "/order"), "PUT", { ids });
+  if (!res.ok) return failed(res);
+  updateTag("catalogue");
+  refresh();
+  return null;
+}
+
+export async function removeMedia(productId: string, mediaId: string): Promise<ActionResult> {
+  const res = await call<AdminMedia[]>(media(productId, `/${encodeURIComponent(mediaId)}`), "DELETE");
+  if (!res.ok) return failed(res);
+  updateTag("catalogue");
+  refresh();
+  return null;
+}
+
+/* ── New-product notifications ──────────────────────────────────────────── */
+
+export async function announceProduct(productId: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const title = text(form, "title");
+  const body = text(form, "body");
+  if (title.length < 3 || title.length > 65) return { error: t.announce.titleHint };
+  if (body.length < 3 || body.length > 180) return { error: t.announce.bodyHint };
+  const res = await call(`/v1/admin/products/${encodeURIComponent(productId)}/announcement`, "POST", {
+    title,
+    body,
+    titleRw: orNull(text(form, "titleRw")),
+    bodyRw: orNull(text(form, "bodyRw")),
+    confirmRepeat: form.get("confirmRepeat") === "on",
+  });
+  if (!res.ok) return { error: res.status === 403 ? t.forbidden : res.message };
+  refresh();
+  return { ok: true, message: t.announce.sent };
 }

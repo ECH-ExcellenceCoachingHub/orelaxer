@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       ? [
           { protocol: "https", hostname: productImages.hostname, pathname: `${uploads}/products/**` },
           { protocol: "https", hostname: productImages.hostname, pathname: `${uploads}/site-photos/**` },
+          { protocol: "https", hostname: productImages.hostname, pathname: `${uploads}/stores/**` },
         ]
       : [],
   },
