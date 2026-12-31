@@ -64,10 +64,18 @@ export const envSchema = z
     /**
      * Where text messages go (sign-in codes when SIGN_IN=sms, delivery and
      * weekly basket messages). "console" logs them and is refused in
-     * production. "none" drops them, which suits SIGN_IN=firebase until an
-     * SMS company is connected.
+     * production. "none" drops them. "pindo" sends them through Pindo
+     * (pindo.io): needs PINDO_API_TOKEN and PINDO_SENDER.
      */
-    SMS_PROVIDER: z.enum(['console', 'none']).default('console'),
+    SMS_PROVIDER: z.enum(['console', 'none', 'pindo']).default('console'),
+    /** Pindo API token (Pindo dashboard). */
+    PINDO_API_TOKEN: z.string().min(1).optional(),
+    /**
+     * Sender ID on customers' phones, up to 11 letters, approved by Pindo
+     * first (e.g. SmartMarket). "PindoTest" works for testing.
+     */
+    PINDO_SENDER: z.string().min(1).max(11).optional(),
+    PINDO_BASE_URL: z.string().url().default('https://api.pindo.io'),
 
     /**
      * Who collects payments. "fake" approves in development and tests (a payer
@@ -130,6 +138,17 @@ export const envSchema = z
         path: ['SMS_PROVIDER'],
         message:
           'The console SMS provider prints sign-in codes to the log and cannot run in production.',
+      });
+    }
+    if (
+      env.SMS_PROVIDER === 'pindo' &&
+      (!env.PINDO_API_TOKEN || !env.PINDO_SENDER)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SMS_PROVIDER'],
+        message:
+          'SMS_PROVIDER=pindo needs PINDO_API_TOKEN and PINDO_SENDER (a sender ID Pindo has approved).',
       });
     }
     if (env.SIGN_IN === 'sms' && env.SMS_PROVIDER === 'none') {

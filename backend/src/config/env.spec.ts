@@ -103,4 +103,24 @@ describe('validateEnv', () => {
     });
     expect(env.S3_BUCKET_NAME).toBe('bucket');
   });
+
+  it('sends texts through Pindo in production once it has a token and sender', () => {
+    expect(() =>
+      validateEnv({
+        ...TEST_ENV,
+        NODE_ENV: 'production',
+        SMS_PROVIDER: 'pindo',
+      }),
+    ).toThrow(/PINDO_API_TOKEN/);
+    const env = validateEnv({
+      ...TEST_ENV,
+      NODE_ENV: 'production',
+      SMS_PROVIDER: 'pindo',
+      PINDO_API_TOKEN: 'token',
+      PINDO_SENDER: 'SmartMarket',
+      PAYMENT_PROVIDER: 'itecpay',
+      ITECPAY_API_KEY_MOBILE_MONEY: 'k',
+    });
+    expect(env.PINDO_BASE_URL).toBe('https://api.pindo.io');
+  });
 });
